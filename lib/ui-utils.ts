@@ -5,10 +5,125 @@ import type { EvRow, OilRow } from "@/lib/data";
 
 export const HEADER_HEIGHT_PX = 96;
 
-export const CHART_TEXT = "#64748b";
-export const GRID_STROKE = "#e2e8f0";
-export const TICK_DOT_FILL = "#fff";
-export const FORECAST_DASH = "6 3";
+// Safe-area-aware left/right gutter, shared wherever a layout needs the same
+// inset-respecting side padding as PAGE_CONTAINER_CLASS without its max-width constraint
+// (e.g. the full-bleed header bar).
+export const SAFE_AREA_PL = "pl-[max(20px,env(safe-area-inset-left,0px))]";
+export const SAFE_AREA_PR = "pr-[max(20px,env(safe-area-inset-right,0px))]";
+export const SAFE_AREA_RIGHT_INSET_CLASS = "right-[max(20px,env(safe-area-inset-right,0px))]";
+
+// Centered 860px column with safe-area-aware side padding, shared by the home page
+// sections and the footer.
+export const PAGE_CONTAINER_CLASS = `max-w-[860px] mx-auto ${SAFE_AREA_PL} ${SAFE_AREA_PR}`;
+
+// Shared border/divide-color tokens for a "continuous stat bar" row of bare StatCards
+// (see StatCard's `variant="bare"` doc comment). Callers add their own grid-cols and
+// divide-x/y direction classes, which differ per chart's column count and responsive
+// stacking, on top of this.
+export const STAT_BAR_CLASS = "border-t border-neutral-900 border-b border-neutral-300 divide-neutral-300";
+
+// CHART_TEXT/GRID_STROKE intentionally match --color-muted/--color-grid in globals.css.
+// Kept as separate literals, not var(...), because SVG fill/stroke attributes can't read
+// CSS custom properties — update both together if either token changes.
+export const CHART_TEXT = "#5B5B5B";
+export const GRID_STROKE = "#DCDCDC";
+export const FORECAST_DASH = "5 4";
+export const INK = "#141414";
+
+// Position-based palette (navy, gold, muted-teal, then a gray ramp) used wherever a chart
+// colors series by rank/value order rather than by fixed country identity. Clamped at the
+// last entry for selections larger than the ramp — those overflow entries share one gray,
+// still distinguishable by label/position, same graceful-degradation tradeoff used everywhere
+// this ramp applies. The gray ramp's steps shrink toward the floor (front-loaded spacing):
+// higher, more-likely-to-matter ranks stay clearly distinct from their neighbors, while the
+// least important ranks near the floor are allowed to compress. The floor itself is kept at a
+// visible mid-gray rather than fading to near-white, since several charts default to selecting
+// more entries than the ramp has colors for and a near-white line/fill on white is invisible.
+// RANK_COLORS[0]/[1] intentionally match --color-navy-600/--color-gold-500 in globals.css.
+// Kept as separate literals, not var(...), because SVG fill attributes can't read CSS custom
+// properties — update both together if either brand color changes.
+export const RANK_COLORS = ["#0B5EA8", "#F2A71B", "#4A7A94", "#5F656B", "#787E84", "#8C9298", "#9EA4AA", "#ABB1B7", "#B2B8BE", "#B7BDC3"];
+export const colorForRank = (rank: number): string => RANK_COLORS[Math.max(0, Math.min(rank - 1, RANK_COLORS.length - 1))];
+
+// Shared fallback swatch for a country/region with no entry in a color map.
+export const DEFAULT_COUNTRY_COLOR = "#A3A3A3";
+
+// Picks the rank-1 (leader) entry off an already-ranked array, guarded against -Infinity
+// (no row at the chart's latest year) so an item with no real data can't still land "rank 1"
+// purely by sort position and get bolded/highlighted as the leader.
+export function leaderFromRanked<T extends { value: number }>(ranked: T[]): T | undefined {
+  return isFinite(ranked[0]?.value ?? -Infinity) ? ranked[0] : undefined;
+}
+
+// Builds a rank (1st, 2nd, ...) -> color lookup from an array already sorted by rank.
+// overflowColorFn lets a caller fall back to a stable per-item color (e.g. a fixed
+// country palette) past RANK_COLORS' last entry, instead of every overflow item sharing
+// one gray — important when the chart draws each item as its own line/shape with no
+// other way to tell them apart (unlike e.g. a labeled bar chart, where the shared-gray
+// default below is fine). Omit it to keep the plain clamp-to-last-gray behavior.
+export function buildRankColorMap<T>(
+  ranked: T[],
+  keyFn: (item: T) => string,
+  overflowColorFn?: (item: T) => string
+): Record<string, string> {
+  return Object.fromEntries(ranked.map((item, i) => {
+    const rank = i + 1;
+    const color = rank > RANK_COLORS.length && overflowColorFn ? overflowColorFn(item) : colorForRank(rank);
+    return [keyFn(item), color];
+  }));
+}
+
+// Shared wiring for the two forecast charts' "color/highlight by current rank" behavior:
+// rank the items by latest-year value, build the rank -> color lookup, and pick out the
+// leader. mapFn reshapes {item, value} into each chart's own row shape (EvRow's region vs
+// OilRow's country), since that shape — and the rest of the chart (aria-label wording, tick
+// extraction, drawLeaderCallout call) — stays chart-specific. overflowColorFn is forwarded
+// to buildRankColorMap as-is; see its doc comment above.
+export function useRankedLeader<T, R extends { value: number }>(
+  items: T[],
+  valueFn: (item: T) => number,
+  mapFn: (item: T, value: number) => R,
+  keyFn: (item: R) => string,
+  useAbs = false,
+  overflowColorFn?: (item: R) => string
+): { ranked: R[]; rankColorMap: Record<string, string>; leaderPoint: R | undefined } {
+  const ranked = useMemo(
+    () => rankByLatestValue(items, valueFn, useAbs).map(({ item, value }) => mapFn(item, value)),
+    [items, valueFn, mapFn, useAbs]
+  );
+  const rankColorMap = useMemo(
+    () => buildRankColorMap(ranked, keyFn, overflowColorFn),
+    [ranked, keyFn, overflowColorFn]
+  );
+  // Rank-1 (the leader) draws thicker. valueFn ranks at whichever year it looks up (both
+  // callers use the chart's final/projected year, matching the mock's right-edge visual
+  // ordering) — this is NOT necessarily "who leads today"; callers that show this ranking
+  // alongside a different current-year stat should label the year explicitly so the two
+  // can't read as contradicting each other.
+  const leaderPoint = useMemo(() => leaderFromRanked(ranked), [ranked]);
+  return { ranked, rankColorMap, leaderPoint };
+}
+
+// Ranks items by a value looked up at the chart's latest year (e.g. to find the current
+// leader). useAbs compares by magnitude, for series that can be negative (net importers) -
+// Math.abs() only applies to finite values, since abs(-Infinity) is +Infinity and would sort
+// a missing-data item to the top instead of the bottom.
+export function rankByLatestValue<T>(
+  items: T[],
+  valueFn: (item: T) => number,
+  useAbs = false
+): { item: T; value: number }[] {
+  return items
+    .map((item) => ({ item, value: valueFn(item) }))
+    .sort((a, b) => {
+      const av = useAbs ? (Number.isFinite(a.value) ? Math.abs(a.value) : -Infinity) : a.value;
+      const bv = useAbs ? (Number.isFinite(b.value) ? Math.abs(b.value) : -Infinity) : b.value;
+      // Two missing-data items are both -Infinity, and -Infinity - (-Infinity) is NaN,
+      // an invalid sort comparator result - treat them as equal instead.
+      if (!Number.isFinite(av) && !Number.isFinite(bv)) return 0;
+      return bv - av;
+    });
+}
 
 // Counts client-side pushState/replaceState calls since module init. Resets to 0 on every
 // hard page reload (the module re-initialises). Stays > 0 through any client-side navigation.
@@ -80,7 +195,9 @@ export function drawHorizontalGridLines(
   gridSel.enter().append("line").attr("class", "grid-h").merge(gridSel)
     .attr("x1", 0).attr("x2", width)
     .attr("y1", (d) => yScale(d)).attr("y2", (d) => yScale(d))
-    .attr("stroke", GRID_STROKE).attr("stroke-dasharray", "3").attr("opacity", 0.7);
+    .attr("stroke", GRID_STROKE)
+    .attr("stroke-dasharray", (d) => d === 0 ? null : "3 3")
+    .attr("opacity", 0.7);
 }
 
 export function drawForecastBoundary(
@@ -89,17 +206,21 @@ export function drawForecastBoundary(
   boundary: number,
   height: number
 ): void {
-  const color = CHART_TEXT;
   g.append("line")
     .attr("class", "chart-forecast-boundary")
     .attr("x1", x(boundary)).attr("x2", x(boundary))
     .attr("y1", 0).attr("y2", height)
-    .attr("stroke", color).attr("stroke-dasharray", FORECAST_DASH).attr("stroke-width", 1);
+    .attr("stroke", GRID_STROKE).attr("stroke-dasharray", "2 4").attr("stroke-width", 1);
+  // Sits above the plot (negative y, in the margin) rather than inside the data area —
+  // a data line (always drawn within [0, height]) can never run through it. A fixed
+  // positive y here used to collide with a leading series riding near the domain max
+  // right at the boundary year, since scaleLinear().nice() only pads the domain a
+  // little above the real max.
   g.append("text")
     .attr("class", "chart-forecast-boundary")
-    .attr("x", x(boundary) + 4).attr("y", 12)
-    .attr("font-size", "10px")
-    .attr("fill", color)
+    .attr("x", x(boundary) + 4).attr("y", -4)
+    .attr("font-size", "10.5px")
+    .attr("fill", CHART_TEXT)
     .text("Forecast →");
 }
 
@@ -129,6 +250,64 @@ export function useDataFetch<T>(fn: () => Promise<T>, initial: T): { data: T; er
   return { data, error };
 }
 
+// Preview height matches the mock's own fixed 800x220 chart aspect ratio (0.275), with a
+// floor so it stays usable at phone widths where a literal ratio match would be too short.
+export function previewHeight(totalW: number): number {
+  return Math.max(240, Math.round(totalW * (220 / 800)));
+}
+
+// Left-align tick labels flush with the margin's own edge (matching the mock), rather than
+// D3's default of right-aligning them against the plot line, which leaves the margin's
+// left portion empty and makes the axis read as indented relative to the figure title above.
+export function leftAlignYAxisLabels(
+  yAxis: GSelection,
+  marginLeft: number
+): void {
+  yAxis.selectAll("text").attr("text-anchor", "start").attr("x", -marginLeft + 2);
+}
+
+// Leading-value callout: pinned beside the leader's final point, matching the mock.
+// maxWidth truncates with an ellipsis so a long country name can't overflow its margin.
+export function drawLeaderCallout(
+  g: GSelection,
+  x: number,
+  y: number,
+  color: string,
+  text: string,
+  maxWidth?: number
+): void {
+  const label = g.append("text")
+    .attr("x", x)
+    .attr("y", y)
+    .attr("font-size", "10.5px")
+    .attr("font-weight", "700")
+    .attr("fill", color)
+    .text(text);
+
+  if (maxWidth === undefined) return;
+  const node = label.node();
+  if (!node || node.getComputedTextLength() <= maxWidth) return;
+
+  // Binary search the longest fitting prefix instead of trimming one character at a
+  // time — getComputedTextLength() forces a layout flush, so this cuts that from O(n)
+  // calls down to O(log n) for long names.
+  let lo = 1, hi = text.length - 1, best = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    label.text(`${text.slice(0, mid)}…`);
+    if (node.getComputedTextLength() <= maxWidth) {
+      best = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  // best stays 0 if even a single character + ellipsis can't fit maxWidth — drop the label
+  // rather than render text we never confirmed fits.
+  if (best > 0) label.text(`${text.slice(0, best)}…`);
+  else label.remove();
+}
+
 export function drawCrosshair(
   g: GSelection,
   height: number
@@ -136,8 +315,8 @@ export function drawCrosshair(
   return g.append("line")
     .attr("class", "chart-crosshair")
     .attr("y1", 0).attr("y2", height)
-    .attr("stroke", CHART_TEXT)
-    .attr("stroke-width", 1).attr("stroke-dasharray", "4 2")
+    .attr("stroke", INK)
+    .attr("stroke-width", 1).attr("stroke-dasharray", "2 3").attr("opacity", 0.45)
     .style("visibility", "hidden").style("pointer-events", "none");
 }
 
@@ -146,14 +325,13 @@ export function drawTickDot(
   cx: number,
   cy: number,
   color: string,
-  extraClass?: string,
-  opacity?: number
+  options?: { extraClass?: string; opacity?: number; large?: boolean }
 ): void {
+  const { extraClass, opacity, large } = options ?? {};
   const dot = g.append("circle")
     .attr("class", extraClass ? `tick-dot ${extraClass}` : "tick-dot")
-    .attr("cx", cx).attr("cy", cy).attr("r", 3)
-    .attr("fill", TICK_DOT_FILL)
-    .attr("stroke", color).attr("stroke-width", 2)
+    .attr("cx", cx).attr("cy", cy).attr("r", large ? 3.5 : 2.25)
+    .attr("fill", color)
     .style("pointer-events", "none");
   if (opacity !== undefined) dot.attr("opacity", opacity);
 }

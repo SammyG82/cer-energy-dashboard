@@ -6,7 +6,6 @@ import type { EvRow } from "@/lib/data";
 import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
 import { useContainerSize, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH } from "@/lib/ui-utils";
 import ForecastBadge from "@/components/ui/ForecastBadge";
-import ChartLegend from "@/components/ui/ChartLegend";
 import StatCard from "@/components/ui/StatCard";
 import Select from "@/components/ui/Select";
 
@@ -195,8 +194,6 @@ export default function EvTrendChart({ data }: Props) {
         <StatCard size="xl" label="Growth Rate (CAGR)" value={cagr ? `${cagr}%` : "—"} accent="amber" />
         <StatCard size="xl" label={`${FORECAST_TARGET_YEAR} Forecast`} value={forecast2030 ? fmtEvSales(forecast2030.ev_sales) : "—"} accent="teal" />
       </div>
-
-      <ChartLegend forecastLabel="IEA STEPS Forecast" />
 
       <div ref={containerRef} className="w-full" style={{ touchAction: "pan-y" }}>
         <svg ref={svgRef} className="w-full" role="img" aria-label={ariaLabel} />

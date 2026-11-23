@@ -216,7 +216,7 @@ export default function EvGdpImpactCharts({ evData, gdpMeta, oilPrices, oilPrice
       tickYears.forEach((yr) => {
         const row = tickByYear.get(yr);
         if (!row || row[nomKey] === null) return;
-        drawTickDot(g, x(yr), y(row[nomKey] as number), color, `oil-tick-${label}`, active ? 1 : 0.3);
+        drawTickDot(g, x(yr), y(row[nomKey] as number), color, { extraClass: `oil-tick-${label}`, opacity: active ? 1 : 0.3 });
       });
     }
 

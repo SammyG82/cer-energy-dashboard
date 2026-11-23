@@ -1,19 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo, useId } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback, useId } from "react";
 import * as d3 from "d3";
 import type { OilRow } from "@/lib/data";
 import { COUNTRY_COLORS } from "@/lib/data";
 import RegionPicker, { PresetItem } from "@/components/ui/RegionPicker";
-import { tooltipStyle, useContainerSize, toggleSelection, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useOilForecastBoundary, FORECAST_DASH } from "@/lib/ui-utils";
+import { tooltipStyle, useContainerSize, toggleSelection, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useOilForecastBoundary, FORECAST_DASH, useRankedLeader, previewHeight, leftAlignYAxisLabels, drawLeaderCallout, DEFAULT_COUNTRY_COLOR, STAT_BAR_CLASS } from "@/lib/ui-utils";
 import StatCard from "@/components/ui/StatCard";
 import ChartLegend from "@/components/ui/ChartLegend";
 import PreviewTooltip from "@/components/ui/PreviewTooltip";
 import PinnedPanel from "@/components/ui/PinnedPanel";
+import RankedLegend from "@/components/ui/RankedLegend";
 import { OIL_IMPORT_PRESETS } from "@/lib/oil-presets";
 
 const OIL_DISPLAY: Record<string, string> = { Korea: "South Korea" };
 const dnOil = (c: string) => OIL_DISPLAY[c] ?? c;
+
+// Net Trade values can be negative (a net importer), so a bare signed number reads as a typo
+// or error. Spell out what the sign means instead; other datasets are never negative so this
+// is a no-op for them.
+function fmtKbd(value: number, datasetLabel: string): string {
+  const rounded = Math.round(value);
+  if (datasetLabel !== "Net Trade (KBD)" || rounded === 0) return `${Math.abs(rounded).toLocaleString()} KBD`;
+  return `${Math.abs(rounded).toLocaleString()} KBD (${rounded < 0 ? "net importer" : "net exporter"})`;
+}
 
 interface Props {
   data: OilRow[];
@@ -78,14 +88,6 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
     return { latestTotal: total, leader: top };
   }, [data, selectedSet, statDisplayYear]);
 
-  const ariaLabel = useMemo(() => {
-    if (!selected.length || !data.length) return `${datasetLabel}: no countries selected.`;
-    const regionNames = selected.map(dnOil).join(", ");
-    const maxDataYear = data.reduce((m, d) => d.Year > m ? d.Year : m, 0);
-    if (!leader) return `${datasetLabel} for ${regionNames}. Forecast with 95% confidence intervals through ${maxDataYear}.`;
-    return `${datasetLabel} for ${regionNames}: ${dnOil(leader.Country)} leads at ${leader.value.toLocaleString()} KBD in ${statDisplayYear}. Forecast with 95% confidence intervals through ${maxDataYear}.`;
-  }, [datasetLabel, selected, leader, statDisplayYear, data]);
-
   const { netLargestImporter, netLargestExporter, netImporterBaseYear, netExporterBaseYear, staticNetDeficit, staticNetSurplus } = useMemo(() => {
     const historical = data.filter((d) => d.Type === "Historical" && selectedSet.has(d.Country) && d.Year <= statDisplayYear);
     const importerRows = historical.filter((d) => d.value < 0);
@@ -102,9 +104,63 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
 
   // 10-year intervals: oil chart spans ~1971–2030 (60 years); 5-year would be too dense
   const tickYears = useMemo(
-    () => Array.from(new Set(data.map((d) => d.Year))).filter((yr) => yr % 10 === 0),
+    () => Array.from(new Set(data.map((d) => d.Year))).filter((yr) => yr % 10 === 0).sort((a, b) => a - b),
     [data]
   );
+
+  const maxYear = useMemo(() => d3.extent(data, (d) => d.Year)[1] ?? 2030, [data]);
+
+  // Lines/dots/legend/tooltip are colored by rank at maxYear (the chart's final, projected
+  // year), not fixed per-country identity and not the StatCard's `statDisplayYear` (the latest
+  // historical year) above — matches the mock's right-edge visual ordering, which is why the
+  // RankedLegend caption below names maxYear explicitly, so this projected ranking can't be
+  // mistaken for the StatCard's current-year "Largest Importer/Exporter". Absolute value since
+  // net-trade can be negative (importers). RegionPicker's picker-list swatches intentionally
+  // keep the separate, stable `COUNTRY_COLORS` below (browsing all countries by a changing rank
+  // color would be confusing there).
+  const countryItems = useMemo(() => allCountries.filter((c) => selectedSet.has(c)), [allCountries, selectedSet]);
+
+  // Indexed once per [data, maxYear] change rather than scanning the whole dataset per
+  // country inside countryValueFn below.
+  const maxYearValueByCountry = useMemo(
+    () => new Map(data.filter((d) => d.Year === maxYear).map((d) => [d.Country, d.value])),
+    [data, maxYear]
+  );
+  // useCallback keeps these stable across renders - useRankedLeader memoizes its result on
+  // these functions' identity, and that result feeds the draw effect's deps below, so fresh
+  // arrow functions here would retrigger a full redraw on every render (e.g. every pointermove
+  // while hovering the chart in preview mode).
+  const countryValueFn = useCallback(
+    (country: string) => maxYearValueByCountry.get(country) ?? -Infinity,
+    [maxYearValueByCountry]
+  );
+  const countryMapFn = useCallback((country: string, value: number) => ({ country, value }), []);
+  const countryKeyFn = useCallback((r: { country: string }) => r.country, []);
+  // Past RANK_COLORS' 10 entries, fall back to the stable per-country palette instead of
+  // collapsing every remaining country into one gray — Net Trade and Exports each select
+  // 20 countries by default, twice the ramp's length, and unlike EvShareChart's labeled
+  // bars this chart has no other way to tell overflow lines apart.
+  const countryOverflowColorFn = useCallback((r: { country: string }) => COUNTRY_COLORS[r.country] ?? DEFAULT_COUNTRY_COLOR, []);
+
+  const { ranked: rankedCountries, rankColorMap, leaderPoint } = useRankedLeader(
+    countryItems,
+    countryValueFn,
+    countryMapFn,
+    countryKeyFn,
+    true,
+    countryOverflowColorFn
+  );
+
+  // Names the same leader the chart highlights (rank-1 at maxYear, the projected final year —
+  // not the StatCard's current-year leader above), so a screen reader never announces a
+  // different "leader" than the one drawn bold/navy on screen.
+  const ariaLabel = useMemo(() => {
+    if (!selected.length || !data.length) return `${datasetLabel}, no countries selected.`;
+    const regionNames = selected.map(dnOil).join(", ");
+    const maxDataYear = data.reduce((m, d) => d.Year > m ? d.Year : m, 0);
+    if (!leaderPoint) return `${datasetLabel} for ${regionNames}. Forecast with 95% confidence intervals through ${maxDataYear}.`;
+    return `${datasetLabel} for ${regionNames}. ${dnOil(leaderPoint.country)} leads at ${fmtKbd(leaderPoint.value, datasetLabel)} in ${maxYear}. Forecast with 95% confidence intervals through ${maxDataYear}.`;
+  }, [datasetLabel, selected, leaderPoint, maxYear, data]);
 
   const toggle = (c: string) => setSelected((prev) => toggleSelection(prev, c));
 
@@ -135,20 +191,23 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
     const svg = d3.select(svgRef.current);
     svg.selectAll("*").remove();
 
-    const activeCountries = allCountries.filter((c) => selectedSet.has(c));
+    const activeCountries = countryItems;
     const activeData = data.filter((d) => selectedSet.has(d.Country));
     if (activeCountries.length === 0 || activeData.length === 0) return;
 
     const totalW = containerWidth;
-    const margin = { top: 12, right: 24, bottom: 32, left: containerWidth < 380 ? 44 : 60 };
-    const totalH = preview ? 300 : (containerWidth < 480 ? 280 : 360);
+    // Right margin is sized to fit the longest leader-callout country name ("Saudi Arabia",
+    // "South Korea") at desktop widths; on narrow mobile widths there isn't room for the full
+    // name, so drawLeaderCallout's own ellipsis truncation (lib/ui-utils.ts) takes over there.
+    const margin = { top: 16, right: containerWidth < 380 ? 54 : 92, bottom: 32, left: containerWidth < 380 ? 44 : 60 };
+    const totalH = preview ? previewHeight(totalW) : (containerWidth < 480 ? 280 : 360);
     const width = totalW - margin.left - margin.right;
     const height = totalH - margin.top - margin.bottom;
 
     svg.attr("width", totalW).attr("height", totalH);
     const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
 
-    const [minYear = 1971, maxYear = 2030] = d3.extent(data, (d) => d.Year);
+    const [minYear = 1971] = d3.extent(data, (d) => d.Year);
     const x = d3.scaleLinear()
       .domain([minYear, maxYear])
       .range([0, width]);
@@ -181,9 +240,13 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
     // Keyed lookup reused by both the tick-dot loop and the pointermove handler below.
     const dataIndex = new Map(activeData.map((d) => [`${d.Country}|${d.Year}`, d]));
 
+    const leaderCountry = leaderPoint?.country;
+    const lastTickYear = tickYears[tickYears.length - 1];
+
     activeCountries.forEach((country) => {
       const rows = countryRows.get(country) ?? [];
-      const color = COUNTRY_COLORS[country] ?? "#64748b";
+      const color = rankColorMap[country] ?? DEFAULT_COUNTRY_COLOR;
+      const strokeWidth = country === leaderCountry ? 2.25 : 1.5;
 
       const history: OilRow[] = [];
       const forecast: OilRow[] = [];
@@ -210,31 +273,37 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
 
       if (history.length >= 2)
         g.append("path").datum(history).attr("fill", "none").attr("stroke", color)
-          .attr("stroke-width", 2).attr("clip-path", `url(#${clipId})`).attr("d", line);
+          .attr("stroke-width", strokeWidth).attr("clip-path", `url(#${clipId})`).attr("d", line);
 
       if (forecast.length >= 2)
         g.append("path").datum(forecast).attr("fill", "none").attr("stroke", color)
-          .attr("stroke-width", 2).attr("stroke-dasharray", FORECAST_DASH).attr("clip-path", `url(#${clipId})`).attr("d", line);
+          .attr("stroke-width", strokeWidth).attr("stroke-dasharray", FORECAST_DASH).attr("clip-path", `url(#${clipId})`).attr("d", line);
     });
 
     activeCountries.forEach((country) => {
-      const color = COUNTRY_COLORS[country] ?? "#64748b";
+      const color = rankColorMap[country] ?? DEFAULT_COUNTRY_COLOR;
       tickYears.forEach((yr) => {
         const row = dataIndex.get(`${country}|${yr}`);
         if (!row) return;
-        drawTickDot(g, x(yr), y(row.value), color);
+        drawTickDot(g, x(yr), y(row.value), color, { large: yr === lastTickYear });
       });
     });
+
+    // Leading-value callout: the leader's name pinned beside its final point, matching the mock.
+    if (leaderPoint) {
+      drawLeaderCallout(g, x(maxYear) + 8, y(leaderPoint.value), rankColorMap[leaderPoint.country], dnOil(leaderPoint.country), margin.right - 12);
+    }
 
     g.append("g").attr("class", "chart-axis").attr("transform", `translate(0,${height})`)
       .call(d3.axisBottom(x).tickFormat(d3.format("d")).ticks(containerWidth < 380 ? 4 : 6));
 
-    g.append("g").attr("class", "chart-axis")
+    const yAxis = g.append("g").attr("class", "chart-axis")
       .call(d3.axisLeft(y).tickFormat((v) => {
         const n = +v;
         if (n === 0) return "0";
         return n >= 1000 || n <= -1000 ? `${(n / 1000).toFixed(0)}k` : `${Math.round(n)}`;
       }).ticks(5));
+    leftAlignYAxisLabels(yAxis, margin.left);
 
     const crosshair = drawCrosshair(g, height);
 
@@ -252,7 +321,7 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
           .flatMap((country) => {
             const row = dataIndex.get(`${country}|${year}`);
             if (!row) return [];
-            return [{ country, value: row.value, color: COUNTRY_COLORS[country] ?? "#64748b" }];
+            return [{ country, value: row.value, color: rankColorMap[country] ?? DEFAULT_COUNTRY_COLOR }];
           })
           .sort((a, b) => b.value - a.value);
         if (!entries.length) {
@@ -278,30 +347,28 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
           setPreviewTooltipPos(null);
         }
       });
-  }, [data, allCountries, selectedSet, preview, forecastBoundary, containerWidth, clipId]);
+  }, [data, countryItems, selectedSet, preview, rankColorMap, leaderPoint, maxYear, tickYears, forecastBoundary, containerWidth, clipId]);
 
   return (
     <div className="flex flex-col gap-4">
       {!preview && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className={`grid grid-cols-2 divide-x ${STAT_BAR_CLASS}`}>
             {datasetLabel === "Net Trade (KBD)" ? (
               <>
-                <StatCard size="xl"
+                <StatCard variant="bare" size="xl"
                   label={`${displayIsForecast ? "Projected " : ""}${netDisplayYear} ${hasImporters ? "Import Deficit" : "Export Surplus"}`}
                   value={hasImporters
                     ? (displayNetDeficit > 0 ? `${Math.round(displayNetDeficit).toLocaleString()} KBD` : "—")
-                    : (displayNetSurplus > 0 ? `${Math.round(displayNetSurplus).toLocaleString()} KBD` : "—")}
-                  accent="blue" />
-                <StatCard size="xl"
+                    : (displayNetSurplus > 0 ? `${Math.round(displayNetSurplus).toLocaleString()} KBD` : "—")} />
+                <StatCard variant="bare" size="xl"
                   label={`${displayIsForecast ? "Projected " : ""}${hasImporters ? "Largest Net Importer" : "Largest Net Exporter"}`}
-                  value={hasImporters ? (displayNetImporter ? dnOil(displayNetImporter) : "—") : (displayNetExporterName ? dnOil(displayNetExporterName) : "—")}
-                  accent="teal" />
+                  value={hasImporters ? (displayNetImporter ? dnOil(displayNetImporter) : "—") : (displayNetExporterName ? dnOil(displayNetExporterName) : "—")} />
               </>
             ) : (
               <>
-                <StatCard size="xl" label={`${displayIsForecast ? "Projected " : ""}${displayYear} Total`} value={`${Math.round(displayTotal).toLocaleString()} KBD`} accent="blue" />
-                <StatCard size="xl" label={`${displayIsForecast ? "Projected " : ""}${datasetLabel === "Oil Exports (KBD)" ? "Largest Exporter" : "Largest Importer"}`} value={displayLeader ? dnOil(displayLeader) : "—"} accent="teal" />
+                <StatCard variant="bare" size="xl" label={`${displayIsForecast ? "Projected " : ""}${displayYear} Total`} value={`${Math.round(displayTotal).toLocaleString()} KBD`} />
+                <StatCard variant="bare" size="xl" label={`${displayIsForecast ? "Projected " : ""}${datasetLabel === "Oil Exports (KBD)" ? "Largest Exporter" : "Largest Importer"}`} value={displayLeader ? dnOil(displayLeader) : "—"} />
               </>
             )}
           </div>
@@ -318,10 +385,10 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
         </>
       )}
 
-      <ChartLegend showCI />
+      <ChartLegend />
 
       <div ref={containerRef} className="w-full relative" style={{ touchAction: "pan-y" }}>
-        <svg ref={svgRef} className="w-full" role="img" aria-label={ariaLabel} />
+        <svg ref={svgRef} className="w-full" style={{ overflow: "visible" }} role="img" aria-label={ariaLabel} />
         {preview && previewTooltip && previewTooltipPos && (
           <PreviewTooltip
             year={previewTooltip.year}
@@ -329,8 +396,7 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
             entries={previewTooltip.entries.map(({ country, value, color }) => ({
               key: country,
               label: dnOil(country),
-              value: Math.round(value).toLocaleString(),
-              unit: "KBD",
+              value: fmtKbd(value, datasetLabel),
               color,
             }))}
             footer="KBD = thousands of barrels/day"
@@ -338,6 +404,16 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
           />
         )}
       </div>
+
+      <RankedLegend
+        caption={`Ranked by ${maxYear}`}
+        entries={rankedCountries.map(({ country, value }) => ({
+          key: country,
+          label: dnOil(country),
+          value: isFinite(value) ? fmtKbd(value, datasetLabel) : "—",
+          color: rankColorMap[country],
+        }))}
+      />
 
       {!preview && (
         <PinnedPanel
@@ -350,8 +426,7 @@ export default function OilForecastChart({ data, preview = false, datasetLabel =
             entries: pinned.entries.map(({ country, value, color }) => ({
               key: country,
               label: dnOil(country),
-              value: Math.round(value).toLocaleString(),
-              unit: "KBD",
+              value: fmtKbd(value, datasetLabel),
               color,
             })),
           } : null}

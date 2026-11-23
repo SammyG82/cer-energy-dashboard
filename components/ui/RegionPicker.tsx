@@ -3,6 +3,8 @@
 import { useState, useMemo, useEffect, useRef, useId } from "react";
 import { TOP_5_MARKETS } from "@/lib/data";
 import type { PresetItem } from "@/lib/data";
+import { DEFAULT_COUNTRY_COLOR } from "@/lib/ui-utils";
+import ColorDot from "@/components/ui/ColorDot";
 
 const EUROPE = [
   "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czech Republic",
@@ -126,8 +128,8 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
               }}
               className={`px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 ${
                 isActive
-                  ? "bg-teal-600 text-white border-teal-600"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-teal-400 hover:text-teal-700"
+                  ? "bg-navy-600 text-white border-navy-600"
+                  : "bg-white text-neutral-600 border-neutral-200 hover:border-navy-400 hover:text-navy-700"
               }`}
             >
               {preset.label}
@@ -144,8 +146,8 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
           aria-controls={`${uid}-custom`}
           className={`px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 ${
             showCustom
-              ? "bg-slate-700 text-white border-slate-700"
-              : "bg-white text-slate-400 border-slate-200 hover:border-slate-400 hover:text-slate-600"
+              ? "bg-neutral-700 text-white border-neutral-700"
+              : "bg-white text-neutral-400 border-neutral-200 hover:border-neutral-400 hover:text-neutral-600"
           }`}
         >
           Custom…
@@ -161,8 +163,8 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
           aria-controls={`${uid}-info`}
           className={`w-11 h-11 md:w-8 md:h-8 rounded-full border text-xs font-bold flex items-center justify-center shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 ${
             showInfo
-              ? "bg-teal-600 text-white border-teal-600"
-              : "bg-white text-slate-400 border-slate-300 hover:border-teal-400 hover:text-teal-600"
+              ? "bg-navy-600 text-white border-navy-600"
+              : "bg-white text-neutral-400 border-neutral-300 hover:border-navy-400 hover:text-navy-600"
           }`}
         >
           ?
@@ -170,12 +172,12 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
       </div>
 
       {showInfo && (
-        <div id={`${uid}-info`} role="region" aria-label="Why these groups?" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setShowInfo(false); infoBtnRef.current?.focus(); } }} className="border rounded-xl p-4 flex flex-col gap-3 bg-slate-50 border-slate-200">
-          <p className="text-xs uppercase tracking-widest text-slate-400">Why these groups?</p>
+        <div id={`${uid}-info`} role="region" aria-label="Why these groups?" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setShowInfo(false); infoBtnRef.current?.focus(); } }} className="border rounded-xl p-4 flex flex-col gap-3 bg-neutral-50 border-neutral-200">
+          <p className="text-xs uppercase tracking-widest text-neutral-400">Why these groups?</p>
           {presets.map(({ label, detail }) => (
             <div key={label}>
-              <p className="text-sm font-semibold mb-0.5 text-slate-700">{label}</p>
-              <p className="text-sm leading-relaxed text-slate-500">{detail}</p>
+              <p className="text-sm font-semibold mb-0.5 text-neutral-700">{label}</p>
+              <p className="text-sm leading-relaxed text-neutral-500">{detail}</p>
             </div>
           ))}
         </div>
@@ -191,12 +193,12 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
             onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setShowCustom(false); customBtnRef.current?.focus(); } }}
             placeholder="Search regions…"
             aria-label="Search countries and regions"
-            className="w-full pl-3 pr-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500 bg-white border-slate-200 text-slate-700 placeholder-slate-400"
+            className="w-full pl-3 pr-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500 bg-white border-neutral-200 text-neutral-700 placeholder-neutral-400"
           />
 
           <div
             ref={listRef}
-            className="border rounded-lg overflow-y-auto pb-1.5 border-slate-200 bg-white"
+            className="border rounded-lg overflow-y-auto pb-1.5 border-neutral-200 bg-white"
             style={{ maxHeight: "clamp(150px, 40vh, 250px)" }}
             onKeyDown={(e) => {
               if (e.key === "Escape") { e.preventDefault(); setShowCustom(false); customBtnRef.current?.focus(); return; }
@@ -215,12 +217,12 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
             }}
           >
             {filtered.length === 0 ? (
-              <p role="status" className="text-xs px-3 py-2 text-slate-400">No regions match.</p>
+              <p role="status" className="text-xs px-3 py-2 text-neutral-400">No regions match.</p>
             ) : (
               filtered.map((region) => (
                 <label
                   key={region}
-                  className="flex items-center gap-2.5 px-3 py-1.5 min-h-11 cursor-pointer select-none rounded focus-within:ring-2 focus-within:ring-offset-1 hover:bg-slate-50 focus-within:ring-slate-500 focus-within:ring-offset-white"
+                  className="flex items-center gap-2.5 px-3 py-1.5 min-h-11 cursor-pointer select-none rounded focus-within:ring-2 focus-within:ring-offset-1 hover:bg-neutral-50 focus-within:ring-slate-500 focus-within:ring-offset-white"
                 >
                   <input
                     type="checkbox"
@@ -228,12 +230,8 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
                     onChange={() => onToggle(region)}
                     className="w-3.5 h-3.5 shrink-0 focus:outline-none rounded"
                   />
-                  <span className="text-sm flex-1 text-slate-700">{dn(region)}</span>
-                  <span
-                    aria-hidden="true"
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: colorMap[region] ?? "#94a3b8" }}
-                  />
+                  <span className="text-sm flex-1 text-neutral-700">{dn(region)}</span>
+                  <ColorDot color={colorMap[region] ?? DEFAULT_COUNTRY_COLOR} />
                 </label>
               ))
             )}
@@ -245,7 +243,7 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
       <p
         aria-live="polite"
         aria-atomic="true"
-        className={`text-xs ${!showCustom ? "sr-only" : ""} text-slate-400`}
+        className={`text-xs ${!showCustom ? "sr-only" : ""} text-neutral-400`}
       >
         {showCustom ? `${selected.length} of ${options.length} selected` : ""}
       </p>

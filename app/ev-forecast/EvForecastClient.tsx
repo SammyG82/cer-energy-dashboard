@@ -66,7 +66,7 @@ export default function EvForecastClient() {
         <ChartCard
           id="ev-sales-by-country"
           title="EV Sales Rankings"
-          subtitle="Drag to see how rankings shift from 2010 to 2035. EU shown as a regional aggregate."
+          subtitle="Drag to see how rankings shift from 2010 to 2035."
         >
           {salesData.length > 0 ? (
             <EvShareChart data={salesData} />

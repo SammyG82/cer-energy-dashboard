@@ -1,11 +1,26 @@
-interface Props { isForecast: boolean }
+import { FORECAST_DASH } from "@/lib/ui-utils";
 
-export default function ForecastBadge({ isForecast }: Props) {
+interface Props {
+  isForecast: boolean;
+  /** "line" (default): solid/dashed swatch echoing a line chart's own forecast encoding.
+   * "none": no swatch, for charts with no line to echo (e.g. a bar chart), where the
+   * label stands on color alone. */
+  swatch?: "line" | "none";
+}
+
+// The "line" swatch echoes the chart's own line encoding (solid = recorded, dashed =
+// forecast) rather than a generic status dot, so the label reads as a legend key, not a control.
+export default function ForecastBadge({ isForecast, swatch = "line" }: Props) {
   return (
-    <span className={`text-xs px-2 py-0.5 rounded font-medium whitespace-nowrap ${
-      isForecast ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-600"
+    <span className={`inline-flex items-center gap-1.5 text-[11px] whitespace-nowrap ${
+      isForecast ? "text-gold-700" : "text-muted"
     }`}>
-      {isForecast ? "Forecast" : "Historical data"}
+      {swatch === "line" && (
+        <svg aria-hidden="true" width="14" height="2" className="shrink-0">
+          <line x1="0" y1="1" x2="14" y2="1" stroke="currentColor" strokeWidth="1.5" strokeDasharray={isForecast ? FORECAST_DASH : undefined} />
+        </svg>
+      )}
+      {isForecast ? "Forecast" : "Historical"}
     </span>
   );
 }

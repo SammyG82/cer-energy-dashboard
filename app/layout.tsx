@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter } from "next/font/google";
+import { Public_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageInit from "@/components/ui/PageInit";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 
-const inter = Inter({ subsets: ["latin"] });
+const publicSans = Public_Sans({ subsets: ["latin"] });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'history.scrollRestoration="manual";document.documentElement.classList.add("page-loading");var s=document.createElement("style");s.textContent="html.page-loading header{opacity:0}";s.setAttribute("data-page-init","");document.head.appendChild(s);' }} />
       </head>
-      <body className={`${inter.className} min-h-full flex flex-col bg-white text-slate-900 overscroll-none overflow-x-hidden`}>
+      <body className={`${publicSans.className} min-h-full flex flex-col bg-white text-slate-900 overscroll-none overflow-x-hidden`}>
         <a
           href="#main-content"
           className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-500 focus-visible:ring-offset-white bg-white text-slate-900 border-slate-300 px-4 py-2 text-sm font-semibold rounded-lg border z-[100]"

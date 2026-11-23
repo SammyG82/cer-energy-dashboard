@@ -4,20 +4,23 @@ export interface StatCardProps {
   sub?: string;
   accent?: "blue" | "teal" | "amber";
   size?: "xl" | "2xl";
+  /** "boxed" (default): self-contained bordered panel, used standalone. "bare": no own border —
+   * for use inside a parent that supplies shared border-y + divide-x/y (a continuous stat bar). */
+  variant?: "boxed" | "bare";
 }
 
-export const accentMap = {
-  blue:  "text-blue-600",
-  teal:  "text-teal-600",
-  amber: "text-amber-600",
+const accentMap = {
+  blue:  "text-navy-700",
+  teal:  "text-neutral-900",
+  amber: "text-gold-700",
 };
 
-export default function StatCard({ label, value, sub, accent = "blue", size = "2xl" }: StatCardProps) {
+export default function StatCard({ label, value, sub, accent = "blue", size = "2xl", variant = "boxed" }: StatCardProps) {
   return (
-    <div className="rounded-xl p-4 border transition-colors bg-white border-slate-200 hover:border-slate-300">
-      <p className="text-xs font-medium uppercase tracking-wider mb-1 text-slate-500">{label}</p>
-      <p className={`${size === "xl" ? "text-base sm:text-xl" : "text-xl sm:text-2xl"} leading-none font-bold break-words ${accentMap[accent]}`}>{value}</p>
-      {sub && <p className={`mt-1 ${size === "xl" ? "text-xs" : "text-sm"} text-slate-600`}>{sub}</p>}
+    <div className={variant === "bare" ? "px-3.5 py-2.5" : "p-4 border bg-white border-neutral-300"}>
+      <p className={`font-medium uppercase tracking-wider mb-1 text-muted ${size === "xl" ? "text-[10.5px]" : "text-xs"}`}>{label}</p>
+      <p className={`${size === "xl" ? "text-[13px] sm:text-[15px]" : "text-xl sm:text-2xl"} leading-none font-bold tabular-nums break-words ${variant === "bare" ? "text-neutral-900" : accentMap[accent]}`}>{value}</p>
+      {sub && <p className={`mt-1 ${size === "xl" ? "text-xs" : "text-sm"} text-neutral-600`}>{sub}</p>}
     </div>
   );
 }

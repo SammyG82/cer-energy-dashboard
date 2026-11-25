@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
 import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
-import { tooltipStyle, useContainerSize, useEvForecastBoundary, CHART_TEXT, GRID_STROKE, RANK_COLORS, colorForRank, INK, STAT_BAR_CLASS } from "@/lib/ui-utils";
+import { tooltipStyle, useContainerSize, useEvForecastBoundary, CHART_TEXT, GRID_STROKE, RANK_COLORS, colorForRank, INK, STAT_BAR_CLASS, leftAlignYAxisLabels } from "@/lib/ui-utils";
 import ForecastBadge from "@/components/ui/ForecastBadge";
 import StatCard from "@/components/ui/StatCard";
 import RankedLegend from "@/components/ui/RankedLegend";
@@ -207,16 +207,16 @@ export default function EvShareChart({ data, preview = false }: Props) {
       .attr("x", (d) => x(d.ev_sales) + 5)
       .attr("opacity", 1);
 
-    g.append("g")
+    const yAxis = g.append("g")
       .attr("class", "chart-axis")
       .call(d3.axisLeft(y).tickSize(0))
-      .call((ax) => ax.select(".domain").remove())
-      .selectAll<SVGTextElement, string>("text")
-      .attr("dx", -6)
+      .call((ax) => ax.select(".domain").remove());
+    leftAlignYAxisLabels(yAxis, margin.left - 28);
+    yAxis.selectAll<SVGTextElement, string>("text")
       .style("font-size", axisFontSize)
       .style("font-weight", (countryDisplay) => {
         const r = rankByDisplay.get(countryDisplay);
-        return r !== null && r !== undefined && r <= 2 ? "700" : "400";
+        return r !== null && r !== undefined && r <= 3 ? "700" : "400";
       });
   }, [filtered, preview, containerWidth, total]);
 
@@ -271,7 +271,7 @@ export default function EvShareChart({ data, preview = false }: Props) {
         {tooltip && tooltipPos && (
           <div
             aria-hidden="true"
-            className="absolute px-2.5 py-2 min-w-[138px] pointer-events-none border bg-white border-neutral-300 text-xs leading-normal"
+            className="absolute px-2.5 py-2 min-w-34.5 pointer-events-none border bg-white border-neutral-300 text-xs leading-normal"
             style={tooltipStyle(tooltipPos.x, tooltipPos.y, containerWidth, containerHeight, 110)}
           >
             <div className="font-bold mb-1 text-neutral-900">{tooltip.country}</div>

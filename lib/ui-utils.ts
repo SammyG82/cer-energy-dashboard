@@ -20,7 +20,7 @@ export const PAGE_CONTAINER_CLASS = `max-w-[860px] mx-auto ${SAFE_AREA_PL} ${SAF
 // (see StatCard's `variant="bare"` doc comment). Callers add their own grid-cols and
 // divide-x/y direction classes, which differ per chart's column count and responsive
 // stacking, on top of this.
-export const STAT_BAR_CLASS = "border-t border-neutral-900 border-b border-neutral-300 divide-neutral-300";
+export const STAT_BAR_CLASS = "border-y border-y-neutral-900 divide-neutral-300";
 
 // CHART_TEXT/GRID_STROKE intentionally match --color-muted/--color-grid in globals.css.
 // Kept as separate literals, not var(...), because SVG fill/stroke attributes can't read

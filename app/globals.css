@@ -43,6 +43,10 @@ input[type="range"] {
   background: transparent;
   cursor: pointer;
   outline: none;
+  /* Some browsers paint the native thumb in the OS accent color despite the pseudo-element
+     overrides below (appearance:none doesn't suppress accent-color) — pin it explicitly so
+     the thumb always matches rank 1's color instead of the user's system accent color. */
+  accent-color: var(--color-navy-600);
 }
 
 
@@ -80,6 +84,7 @@ input[type="range"]::-moz-range-thumb {
 
 input[type="range"].range-amber::-webkit-slider-thumb { background: #f59e0b; /* amber-500 */ }
 input[type="range"].range-amber::-moz-range-thumb    { background: #f59e0b; }
+input[type="range"].range-amber { accent-color: #f59e0b; }
 
 @media (max-width: 639px) {
   input[type="range"]::-webkit-slider-thumb {

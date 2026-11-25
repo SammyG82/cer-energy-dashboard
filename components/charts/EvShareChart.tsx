@@ -30,10 +30,7 @@ export default function EvShareChart({ data, preview = false }: Props) {
   const { width: containerWidth, height: containerHeight } = useContainerSize(containerRef);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
-  const [excluded, setExcluded] = useState<Set<string>>(new Set());
-  const prevSvgParamsRef = useRef<{ containerWidth: number; preview: boolean; data: EvRow[]; excluded: Set<string> } | null>(null);
-  const focusIndexAfterRedrawRef = useRef<number | null>(null);
-  const suppressNextFocusTooltipRef = useRef(false);
+  const prevSvgParamsRef = useRef<{ containerWidth: number; preview: boolean; data: EvRow[] } | null>(null);
 
   const topN = preview ? 10 : 20;
 
@@ -50,11 +47,7 @@ export default function EvShareChart({ data, preview = false }: Props) {
   useEffect(() => {
     setTooltip(null);
     setTooltipPos(null);
-  }, [year, data, containerWidth, excluded]);
-
-  useEffect(() => {
-    setExcluded(new Set());
-  }, [data]);
+  }, [year, data, containerWidth]);
 
   // AGGREGATES (EU27, World, Rest of the world, Central and South America) are excluded here —
   // this chart only ever shows individual countries, not regional aggregates.
@@ -62,9 +55,8 @@ export default function EvShareChart({ data, preview = false }: Props) {
     () => data
       .filter((d) => d.year === year && !AGGREGATES.has(d.region_country))
       .sort((a, b) => b.ev_sales - a.ev_sales)
-      .filter((d) => !excluded.has(d.region_country))
       .slice(0, topN),
-    [data, year, topN, excluded]
+    [data, year, topN]
   );
 
   const total = useMemo(() => d3.sum(filtered, (d) => d.ev_sales), [filtered]);
@@ -81,8 +73,8 @@ export default function EvShareChart({ data, preview = false }: Props) {
 
     const prev = prevSvgParamsRef.current;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const animate = !reducedMotion && (!prev || prev.containerWidth !== containerWidth || prev.preview !== preview || prev.data !== data || prev.excluded !== excluded);
-    prevSvgParamsRef.current = { containerWidth, preview, data, excluded };
+    const animate = !reducedMotion && (!prev || prev.containerWidth !== containerWidth || prev.preview !== preview || prev.data !== data);
+    prevSvgParamsRef.current = { containerWidth, preview, data };
 
     const svg = d3.select(svgRef.current);
     svg.selectAll("*").remove();
@@ -153,7 +145,9 @@ export default function EvShareChart({ data, preview = false }: Props) {
 
     let activeBar: string | null = null;
     barsSel
-      .attr("cursor", "pointer")
+      .attr("tabindex", "0")
+      .attr("role", "img")
+      .attr("aria-label", (d) => `${dn(d.region_country)}: ${fmtEvSales(d.ev_sales)} vehicles`)
       .on("pointermove", function (event, d) {
         if (activeBar !== d.region_country) {
           activeBar = d.region_country;
@@ -174,29 +168,8 @@ export default function EvShareChart({ data, preview = false }: Props) {
         setTooltip(null);
         setTooltipPos(null);
       })
-      .on("click", (_event, d) => {
-        setTooltip(null);
-        setTooltipPos(null);
-        setExcluded((prev) => new Set([...prev, d.region_country]));
-      });
-
-    barsSel
-      .attr("tabindex", "0")
-      .attr("role", "button")
-      .attr("aria-label", (d) => `${dn(d.region_country)}: ${fmtEvSales(d.ev_sales)} vehicles — click to hide`)
-      .on("keydown", function (event, d) {
-        const e = event as KeyboardEvent;
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          focusIndexAfterRedrawRef.current = filtered.findIndex((r) => r.region_country === d.region_country);
-          setTooltip(null);
-          setTooltipPos(null);
-          setExcluded((prev) => new Set([...prev, d.region_country]));
-        }
-      })
       .on("focus", function (_, d) {
         d3.select(this).style("outline", `2px solid ${CHART_TEXT}`).style("outline-offset", "2px");
-        if (suppressNextFocusTooltipRef.current) { suppressNextFocusTooltipRef.current = false; return; }
         const rect = (this as SVGRectElement).getBoundingClientRect();
         const containerRect = containerRef.current?.getBoundingClientRect();
         if (containerRect) {
@@ -244,44 +217,8 @@ export default function EvShareChart({ data, preview = false }: Props) {
       .style("font-weight", (countryDisplay) => {
         const r = rankByDisplay.get(countryDisplay);
         return r !== null && r !== undefined && r <= 2 ? "700" : "400";
-      })
-      .attr("cursor", "pointer")
-      .attr("tabindex", "0")
-      .attr("role", "button")
-      .attr("aria-label", (countryDisplay) => `Hide ${countryDisplay}`)
-      .on("click", (_event, countryDisplay) => {
-        const row = filtered.find((d) => dn(d.region_country) === countryDisplay);
-        if (row) {
-          setTooltip(null);
-          setTooltipPos(null);
-          setExcluded((prev) => new Set([...prev, row.region_country]));
-        }
-      })
-      .on("keydown", function (event, countryDisplay) {
-        const e = event as KeyboardEvent;
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          const row = filtered.find((d) => dn(d.region_country) === countryDisplay);
-          if (row) {
-            focusIndexAfterRedrawRef.current = filtered.findIndex((d) => d.region_country === row.region_country);
-            setTooltip(null);
-            setTooltipPos(null);
-            setExcluded((prev) => new Set([...prev, row.region_country]));
-          }
-        }
-      })
-      .on("focus", function () { d3.select(this).style("outline", `2px solid ${CHART_TEXT}`).style("outline-offset", "2px"); })
-      .on("blur", function () { d3.select(this).style("outline", null).style("outline-offset", null); });
-
-    if (focusIndexAfterRedrawRef.current !== null) {
-      const idx = Math.min(focusIndexAfterRedrawRef.current, filtered.length - 1);
-      focusIndexAfterRedrawRef.current = null;
-      if (idx >= 0 && svgRef.current) {
-        const bar = svgRef.current.querySelectorAll<SVGRectElement>(".bar")[idx] as SVGRectElement | undefined;
-        if (bar) { suppressNextFocusTooltipRef.current = true; bar.focus(); }
-      }
-    }
-  }, [filtered, preview, containerWidth, total, excluded]);
+      });
+  }, [filtered, preview, containerWidth, total]);
 
   const leader = filtered[0];
 
@@ -292,7 +229,6 @@ export default function EvShareChart({ data, preview = false }: Props) {
   }, [year, forecastBoundary, leader, topN, total]);
 
   const isProjected = year >= forecastBoundary;
-  const excludedLabel = excluded.size > 0 ? ` (excl. ${excluded.size})` : "";
 
   const yearSlider = years.length > 0 ? (
     <div className="flex flex-col gap-2.5">
@@ -319,39 +255,15 @@ export default function EvShareChart({ data, preview = false }: Props) {
       {yearSlider}
 
       <div className={`grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-x-0 sm:divide-x ${STAT_BAR_CLASS}`}>
-        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Total Sales of Top ${topN}${excludedLabel}`} value={fmtEvSales(total)} />
-        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Leader${excludedLabel}`} value={leader ? dn(leader.region_country) : "—"} />
-        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Leader Share of Top ${topN}${excludedLabel}`} value={leader && total ? ((leader.ev_sales / total) * 100).toFixed(0) + "%" : "—"} />
+        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Total Sales of Top ${topN}`} value={fmtEvSales(total)} />
+        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Leader`} value={leader ? dn(leader.region_country) : "—"} />
+        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Leader Share of Top ${topN}`} value={leader && total ? ((leader.ev_sales / total) * 100).toFixed(0) + "%" : "—"} />
       </div>
-
-      {excluded.size > 0 && (
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs text-muted">
-            {excluded.size} {excluded.size === 1 ? "country" : "countries"} hidden, click a bar or name to hide, or
-          </span>
-          <button
-            type="button"
-            aria-label="Reset all hidden countries"
-            onClick={() => setExcluded(new Set())}
-            className="text-xs font-medium px-2 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-slate-500 bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
-          >
-            Reset
-          </button>
-        </div>
-      )}
 
       <div ref={containerRef} className="w-full relative" style={{ touchAction: "manipulation" }}>
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-16 border border-neutral-300 text-muted">
-            <span className="text-sm">All countries hidden.</span>
-            <button
-              type="button"
-              aria-label="Reset all hidden countries"
-              onClick={() => setExcluded(new Set())}
-              className="text-xs font-medium px-3 py-1 rounded focus:outline-none focus:ring-2 focus:ring-slate-500 bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
-            >
-              Reset
-            </button>
+          <div className="flex items-center justify-center py-16 border border-neutral-300 text-muted">
+            <span className="text-sm">No data available for {year}.</span>
           </div>
         ) : (
           <svg ref={svgRef} className="w-full" role="img" aria-label={ariaLabel} />

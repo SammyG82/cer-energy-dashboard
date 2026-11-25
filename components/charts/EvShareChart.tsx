@@ -147,7 +147,7 @@ export default function EvShareChart({ data, preview = false }: Props) {
     barsSel
       .attr("tabindex", "0")
       .attr("role", "img")
-      .attr("aria-label", (d) => `${dn(d.region_country)}: ${fmtEvSales(d.ev_sales)} vehicles`)
+      .attr("aria-label", (d) => `${dn(d.region_country)}, ${fmtEvSales(d.ev_sales)} vehicles`)
       .on("pointermove", function (event, d) {
         if (activeBar !== d.region_country) {
           activeBar = d.region_country;

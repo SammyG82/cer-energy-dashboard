@@ -120,7 +120,7 @@ export default function Header() {
           {/* Logo */}
           <Link
             href="/"
-            aria-label={pathname === "/" ? "CER Energy Dashboard — scroll to top" : "CER Energy Dashboard — Home"}
+            aria-label={pathname === "/" ? "CER Energy Dashboard, scroll to top" : "CER Energy Dashboard, Home"}
             onClick={(e) => {
               if (pathname === "/") {
                 e.preventDefault();

@@ -1,21 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useMemo, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
 import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
 import { useContainerSize, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH } from "@/lib/ui-utils";
-import ForecastBadge from "@/components/ui/ForecastBadge";
-import StatCard from "@/components/ui/StatCard";
 import Select from "@/components/ui/Select";
 
 const EV_TREND_COLOR = "#0d9488";
 
 interface Props {
   data: EvRow[];
+  onStatsChange?: (stats: TrendStats) => void;
+  /** Reports the pinned detail-panel data so a parent can render it in its own side panel. */
+  onPinnedChange?: (pinned: Pinned | null) => void;
 }
 
-interface Pinned {
+export interface TrendStats {
+  latest: EvRow | null;
+  peak: EvRow | null;
+  cagr: string | null;
+  forecast2030: EvRow | null;
+}
+
+export interface Pinned {
   year: number;
   sales: number;
   yoy: number | null;
@@ -24,7 +32,7 @@ interface Pinned {
 
 const FORECAST_TARGET_YEAR = 2030;
 
-export default function EvTrendChart({ data }: Props) {
+function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { width: containerWidth } = useContainerSize(containerRef);
@@ -181,47 +189,35 @@ export default function EvTrendChart({ data }: Props) {
     return parts.join(", ") + ".";
   }, [country, latest, cagr, peak, forecast2030]);
 
+  // useLayoutEffect, not useEffect: this fires synchronously after DOM mutation but
+  // before the browser paints, so a parent side panel commits its new values in the
+  // same paint as the chart — useEffect would let the panel paint one frame behind.
+  // Deps list the object's primitive fields, not the object literal itself, so this
+  // doesn't refire every render from a fresh object identity. See EvShareChart's
+  // equivalent effect for why this isn't pulled into a shared hook with onPinnedChange below.
+  useLayoutEffect(() => {
+    onStatsChange?.({ latest, peak, cagr, forecast2030 });
+  }, [latest?.year, latest?.ev_sales, peak?.year, peak?.ev_sales, cagr, forecast2030?.ev_sales, onStatsChange]);
+
+  // Same useLayoutEffect-not-useEffect reasoning as above; this one just forwards the
+  // already-stable `pinned` state value, unlike the object literal above.
+  useLayoutEffect(() => {
+    onPinnedChange?.(pinned);
+  }, [pinned, onPinnedChange]);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3 flex-wrap">
-        <label htmlFor="trend-country-select" className="text-xs font-mono uppercase tracking-widest text-slate-400">Country</label>
+        <label htmlFor="trend-country-select" className="text-[11px] font-bold uppercase tracking-[0.06em] text-muted">Country</label>
         <Select id="trend-country-select" value={country} onChange={setCountry} options={countries} displayName={dn} />
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <StatCard size="xl" label={`${latest?.year ?? "—"} Sales`} value={latest ? fmtEvSales(latest.ev_sales) : "—"} accent="teal" />
-        <StatCard size="xl" label="Peak Year" value={peak ? String(peak.year) : "—"} accent="blue" />
-        <StatCard size="xl" label="Growth Rate (CAGR)" value={cagr ? `${cagr}%` : "—"} accent="amber" />
-        <StatCard size="xl" label={`${FORECAST_TARGET_YEAR} Forecast`} value={forecast2030 ? fmtEvSales(forecast2030.ev_sales) : "—"} accent="teal" />
       </div>
 
       <div ref={containerRef} className="w-full" style={{ touchAction: "pan-y" }}>
         <svg ref={svgRef} className="w-full" role="img" aria-label={ariaLabel} />
       </div>
 
-      <div className="border rounded-xl overflow-hidden border-slate-200 bg-white">
-        {pinned ? (
-          <div className="px-4 py-3 flex flex-col gap-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-slate-500">{pinned.year}</span>
-              <ForecastBadge isForecast={pinned.isForecast} />
-            </div>
-            <p className="text-xl font-bold mt-1 text-teal-600">
-              {fmtEvSales(pinned.sales)} <span className="text-sm font-normal text-slate-500">electric vehicles sold</span>
-            </p>
-            {pinned.yoy !== null && (
-              <p className={`text-sm font-semibold ${pinned.yoy >= 0 ? "text-green-500" : "text-red-400"}`}>
-                {pinned.yoy >= 0 ? "↑" : "↓"} {Math.abs(pinned.yoy).toFixed(1)}% vs previous year
-              </p>
-            )}
-          </div>
-        ) : (
-          <p className="text-xs px-4 py-4 text-center text-slate-400">
-            Tap or hover the chart to explore sales by year
-          </p>
-        )}
-      </div>
-
     </div>
   );
 }
+
+export default memo(EvTrendChart);

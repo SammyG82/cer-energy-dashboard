@@ -11,6 +11,8 @@ import ErrorMessage from "@/components/ui/ErrorMessage";
 import LoadingPlaceholder from "@/components/ui/LoadingPlaceholder";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import ChartLoader from "@/components/ui/ChartLoader";
+import SourceNote from "@/components/ui/SourceNote";
+import ChartHeading from "@/components/ui/ChartHeading";
 
 const EvShareChart    = dynamic(() => import("@/components/charts/EvShareChart"),    { ssr: false, loading: ChartLoader });
 const EvForecastChart = dynamic(() => import("@/components/charts/EvForecastChart"), { ssr: false, loading: ChartLoader });
@@ -42,12 +44,9 @@ function Figure({ number, title, subtitle, minHeightClassName, source, href, lin
   return (
     <article className={paddingClassName}>
       <p className="text-xs font-bold tracking-wide text-muted mb-1.5">FIGURE {number}</p>
-      <h3 className="text-balance text-[19px] font-bold text-neutral-900 mb-1">{title}</h3>
-      <p className="text-[13.5px] text-muted mb-[18px]">{subtitle}</p>
+      <ChartHeading level={3} balance title={title} subtitle={subtitle} />
       <div className={minHeightClassName}><ErrorBoundary>{children}</ErrorBoundary></div>
-      <p className="text-[12.5px] text-muted leading-[1.55] mt-[14px] pt-3 border-t border-neutral-200">
-        <span className="font-bold text-neutral-900">Source.</span>{" "}{source}
-      </p>
+      <SourceNote>{source}</SourceNote>
       <Link href={href} scroll={false} className="block mt-2.5 text-[13.5px] text-navy-600 underline decoration-navy-600/40 hover:decoration-navy-600 underline-offset-[3px] focus:outline-none focus:ring-2 focus:ring-slate-500 rounded">
         {linkText} <span aria-hidden="true">→</span>
       </Link>
@@ -115,7 +114,7 @@ export default function HomeClient() {
       <section aria-label="Introduction">
         <div className={`${PAGE_CONTAINER_CLASS} pt-[60px] pb-2 flex flex-col gap-[14px]`}>
           <p className="text-base leading-[1.68] text-body">
-            Rising electric vehicle adoption is often credited with cutting oil demand, but the scale of that effect is rarely quantified at the country level. Electric vehicles now account for more than 20% of new car sales worldwide. This dashboard tracks EV sales across more than 50 countries and oil import volumes across the top importers. It models how the resulting savings, priced against real oil and gross domestic product (GDP) data, could fund clean energy infrastructure.
+            Rising electric vehicle adoption is often credited with cutting oil demand, but the scale of that effect is rarely quantified at the country level. This dashboard tracks battery electric vehicle (BEV) sales across more than 50 countries and oil import volumes across the top importers. It models how the resulting savings, priced against real oil and gross domestic product (GDP) data, could fund clean energy infrastructure.
           </p>
           <p className="text-base leading-[1.68] text-body">
             Oil demand is shaped by industry, heating, and shipping as well as cars, so this analysis cannot prove EVs alone caused any decline it finds. It isolates light-vehicle transport fuel displacement specifically.
@@ -133,9 +132,9 @@ export default function HomeClient() {
           <Figure
             number={1}
             title="EV Sales Rankings (Top 10 Countries)"
-            subtitle="Drag the slider to see how the top 10 reorders and rescales by year. Hover a bar for exact values."
+            subtitle="Ranking reflects annual new EV registrations by country. Drag the slider to see how the top 10 reorders and rescales by year. Hover any bar for exact values."
             minHeightClassName="min-h-64 sm:min-h-125"
-            source="International Energy Agency (IEA) Global EV Outlook 2025. Ranking reflects annual new EV registrations by country. Color marks rank, so it moves with whoever holds that position each year."
+            source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast uses IEA's Stated Policies Scenario (STEPS) projections."
             href="/ev-forecast/#ev-sales-by-country"
             linkText="Open the full ranking explorer"
             paddingClassName="pt-[26px] pb-10"
@@ -152,9 +151,9 @@ export default function HomeClient() {
           <Figure
             number={2}
             title="EV Sales Projections (Top 5 Markets)"
-            subtitle="Projected growth paths through 2035, CER's logistic S-curve forecast."
+            subtitle="Projected growth paths through 2035. Hover to see values for any year."
             minHeightClassName="min-h-60"
-            source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve fit to historical battery electric vehicle (BEV) sales."
+            source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve fit to historical battery electric vehicle (BEV) sales, constrained to 1.2–10× the observed peak."
             href="/ev-forecast/#ev-sales-projections"
             linkText="Open the full forecast explorer"
           >

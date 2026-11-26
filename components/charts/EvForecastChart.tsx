@@ -1,20 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo, useCallback } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
 import { EV_DISPLAY_NAMES, fmtEvSales, COUNTRY_COLORS, dn, TOP_5_MARKETS } from "@/lib/data";
 import { tooltipStyle, useContainerSize, toggleSelection, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH, useRankedLeader, previewHeight, leftAlignYAxisLabels, drawLeaderCallout, DEFAULT_COUNTRY_COLOR } from "@/lib/ui-utils";
 import RegionPicker from "@/components/ui/RegionPicker";
 import PreviewTooltip from "@/components/ui/PreviewTooltip";
-import PinnedPanel from "@/components/ui/PinnedPanel";
 import RankedLegend from "@/components/ui/RankedLegend";
+import type { PinnedPanelData } from "@/components/ui/PinnedPanel";
 
 interface Props {
   data: EvRow[];
   preview?: boolean;
   onYearChange?: (year: number | null) => void;
   onSelectionChange?: (regions: string[]) => void;
+  /** Reports the pinned detail-panel data so a non-preview parent can render it in its own side panel. */
+  onPinnedChange?: (data: PinnedPanelData | null) => void;
 }
 
 interface PinnedState {
@@ -22,8 +24,17 @@ interface PinnedState {
   entries: { region: string; value: number; color: string }[];
 }
 
+function toPanelEntries(entries: { region: string; value: number; color: string }[]) {
+  return entries.map(({ region, value, color }) => ({
+    key: region,
+    label: dn(region),
+    value: fmtEvSales(value),
+    color,
+  }));
+}
 
-export default function EvForecastChart({ data, preview = false, onYearChange, onSelectionChange }: Props) {
+
+function EvForecastChart({ data, preview = false, onYearChange, onSelectionChange, onPinnedChange }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const onYearChangeRef = useRef(onYearChange);
@@ -117,6 +128,19 @@ export default function EvForecastChart({ data, preview = false, onYearChange, o
     if (!leaderPoint) return `EV sales forecast for ${regionNames}. Data from ${minYear ?? 2010}, projected to ${maxYear}.`;
     return `EV sales forecast for ${regionNames}. ${dn(leaderPoint.region)} leads with ${fmtEvSales(leaderPoint.value)} vehicles in ${maxYear}. Data from ${minYear ?? 2010}.`;
   }, [data, selected, leaderPoint, maxYear]);
+
+  const pinnedPanelData = useMemo<PinnedPanelData | null>(() => pinned ? {
+    year: pinned.year,
+    isForecast: pinned.year >= forecastBoundary,
+    entries: toPanelEntries(pinned.entries),
+  } : null, [pinned, forecastBoundary]);
+
+  // useLayoutEffect, not useEffect: this fires synchronously after DOM mutation but
+  // before the browser paints, so a parent side panel commits its new values in the
+  // same paint as the chart — useEffect would let the panel paint one frame behind.
+  useLayoutEffect(() => {
+    onPinnedChange?.(pinnedPanelData);
+  }, [pinnedPanelData, onPinnedChange]);
 
   useEffect(() => {
     if (!defaultRegions.length) return;
@@ -301,19 +325,14 @@ export default function EvForecastChart({ data, preview = false, onYearChange, o
           <PreviewTooltip
             year={previewTooltip.year}
             isForecast={previewTooltip.year >= forecastBoundary}
-            entries={previewTooltip.entries.map(({ region, value, color }) => ({
-              key: region,
-              label: dn(region),
-              value: fmtEvSales(value),
-              color,
-            }))}
+            entries={toPanelEntries(previewTooltip.entries)}
             style={tooltipStyle(previewTooltipPos.x, previewTooltipPos.y, containerWidth, containerHeight, 150, 240)}
           />
         )}
       </div>
 
       <RankedLegend
-        caption={`Ranked by ${maxYear}`}
+        caption={`Ranked by ${maxYear} totals`}
         entries={rankedRegions.map(({ region, value }) => ({
           key: region,
           label: dn(region),
@@ -322,22 +341,8 @@ export default function EvForecastChart({ data, preview = false, onYearChange, o
         }))}
       />
 
-      {!preview && (
-        <PinnedPanel
-          emptyText="Tap or hover the chart to explore values by year"
-          data={pinned ? {
-            year: pinned.year,
-            isForecast: pinned.year >= forecastBoundary,
-            entries: pinned.entries.map(({ region, value, color }) => ({
-              key: region,
-              label: dn(region),
-              value: fmtEvSales(value),
-              color,
-            })),
-          } : null}
-        />
-      )}
-
     </div>
   );
 }
+
+export default memo(EvForecastChart);

@@ -16,6 +16,30 @@ const EUROPE = [
 
 export type { PresetItem } from "@/lib/data";
 
+// Visually compact (not a 44px box) so the tab row stays a tab row, but the actual tap
+// target is widened with an invisible ::before overlay so it still clears the 44px mobile
+// touch target minimum. Shared by every button in the row (presets, "Custom…", "Why these
+// groups?") so they read as one consistent tab bar — sizing up just one would break that.
+// The overlay extends 10px above and below each button, so any row/wrap gap it sits across
+// needs at least 20px of clearance or the invisible targets of adjacent rows overlap and
+// steal each other's taps — hence the gap-5 (20px) spacing around and within the tab rows below.
+const TAB_BUTTON_BASE = "relative text-sm font-medium pb-1 border-b-2 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-1 before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']";
+
+function tabButtonClass(active: boolean, variant: "navy" | "neutral" = "neutral") {
+  if (variant === "navy") {
+    return `${TAB_BUTTON_BASE} ${
+      active
+        ? "text-navy-700 border-navy-600"
+        : "text-neutral-500 border-transparent hover:text-navy-600"
+    }`;
+  }
+  return `${TAB_BUTTON_BASE} ${
+    active
+      ? "text-neutral-700 border-neutral-700"
+      : "text-neutral-400 border-transparent hover:text-navy-600"
+  }`;
+}
+
 const PRESETS: PresetItem[] = [
   {
     label: "Top 5 Markets",
@@ -26,19 +50,19 @@ const PRESETS: PresetItem[] = [
   {
     label: "EV Pioneers",
     description: "Countries with the highest EV share of new car sales",
-    detail: "Norway, Iceland, Sweden, Denmark, Finland, and the Netherlands have some of the world's highest EV shares of new car sales. Norway leads at ~90%. These countries show what a near-fully transitioned market looks like.",
+    detail: "Norway, Iceland, Sweden, Denmark, Finland, and the Netherlands have some of the world's highest EV shares of new car sales. Norway leads at roughly 90%. These countries show what a near-fully transitioned market looks like.",
     regions: ["Norway", "Iceland", "Sweden", "Denmark", "Finland", "Netherlands"],
   },
   {
     label: "Emerging Markets",
     description: "Fast-growing EV adoption in developing economies",
-    detail: "India, Indonesia, Thailand, Brazil, and Viet Nam are large developing economies where EV adoption is growing rapidly from a low base — the fastest-moving part of the global transition.",
+    detail: "India, Indonesia, Thailand, Brazil, and Viet Nam are large developing economies where EV adoption is growing rapidly from a low base. It's the fastest-moving part of the global transition.",
     regions: ["India", "Indonesia", "Thailand", "Brazil", "Viet Nam"],
   },
   {
     label: "Europe",
     description: "All European countries in the dataset",
-    detail: "All 31 European countries in the IEA dataset. Norway stands out despite its small population (~5M) — nearly 90% of new cars sold there are electric, the highest share in the world.",
+    detail: "All 31 European countries in the IEA dataset. Norway stands out despite its small population of about 5 million. Nearly 90% of new cars sold there are electric, the highest share in the world.",
     regions: EUROPE,
   },
   {
@@ -109,8 +133,8 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
   useEffect(() => { if (!showCustom) setQuery(""); }, [showCustom]);
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap gap-2 items-center">
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-5">
         {presets.map((preset) => {
           const isActive = activePreset?.label === preset.label;
           return (
@@ -126,11 +150,7 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
                 onSelectGroup(regions);
                 setShowCustom(false);
               }}
-              className={`px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 ${
-                isActive
-                  ? "bg-navy-600 text-white border-navy-600"
-                  : "bg-white text-neutral-600 border-neutral-200 hover:border-navy-400 hover:text-navy-700"
-              }`}
+              className={tabButtonClass(isActive, "navy")}
             >
               {preset.label}
             </button>
@@ -144,15 +164,13 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
           aria-label="Select custom regions"
           aria-expanded={showCustom}
           aria-controls={`${uid}-custom`}
-          className={`px-3 py-1.5 text-sm font-medium rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 ${
-            showCustom
-              ? "bg-neutral-700 text-white border-neutral-700"
-              : "bg-white text-neutral-400 border-neutral-200 hover:border-neutral-400 hover:text-neutral-600"
-          }`}
+          className={tabButtonClass(showCustom)}
         >
           Custom…
         </button>
+      </div>
 
+      <div>
         <button
           type="button"
           ref={infoBtnRef}
@@ -161,24 +179,18 @@ export default function RegionPicker({ options, selected, onToggle, onSelectGrou
           aria-label="Why these groups?"
           aria-expanded={showInfo}
           aria-controls={`${uid}-info`}
-          className={`w-11 h-11 md:w-8 md:h-8 rounded-full border text-xs font-bold flex items-center justify-center shrink-0 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 ${
-            showInfo
-              ? "bg-navy-600 text-white border-navy-600"
-              : "bg-white text-neutral-400 border-neutral-300 hover:border-navy-400 hover:text-navy-600"
-          }`}
+          className={tabButtonClass(showInfo)}
         >
-          ?
+          Why these groups?
         </button>
       </div>
 
       {showInfo && (
-        <div id={`${uid}-info`} role="region" aria-label="Why these groups?" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setShowInfo(false); infoBtnRef.current?.focus(); } }} className="border rounded-xl p-4 flex flex-col gap-3 bg-neutral-50 border-neutral-200">
-          <p className="text-xs uppercase tracking-widest text-neutral-400">Why these groups?</p>
+        <div id={`${uid}-info`} role="region" aria-label="Why these groups?" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setShowInfo(false); infoBtnRef.current?.focus(); } }} className="flex flex-col gap-3 border-t border-b border-neutral-200 py-4">
           {presets.map(({ label, detail }) => (
-            <div key={label}>
-              <p className="text-sm font-semibold mb-0.5 text-neutral-700">{label}</p>
-              <p className="text-sm leading-relaxed text-neutral-500">{detail}</p>
-            </div>
+            <p key={label} className="text-sm leading-relaxed text-neutral-600">
+              <b className="text-neutral-900">{label}.</b> {detail}
+            </p>
           ))}
         </div>
       )}

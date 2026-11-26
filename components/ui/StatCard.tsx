@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
+
 export interface StatCardProps {
   label: string;
-  value: string;
+  value: ReactNode;
   sub?: string;
   accent?: "blue" | "teal" | "amber";
   size?: "xl" | "2xl";

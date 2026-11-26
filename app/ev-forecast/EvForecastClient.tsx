@@ -1,27 +1,79 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, type ReactNode } from "react";
 import dynamic from "next/dynamic";
-import PageHeader from "@/components/ui/PageHeader";
 import StatCard from "@/components/ui/StatCard";
-import ChartCard from "@/components/ui/ChartCard";
 import { fetchEvData, fetchEvSales, fmtEvSales, dn, AGGREGATES, TOP_5_MARKETS } from "@/lib/data";
-import BehindTheNumbers from "@/components/ui/BehindTheNumbers";
 import type { EvRow } from "@/lib/data";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import LoadingPlaceholder from "@/components/ui/LoadingPlaceholder";
-import { useDataFetch, useEvForecastBoundary, useHashScroll } from "@/lib/ui-utils";
+import ErrorBoundary from "@/components/ui/ErrorBoundary";
+import PinnedPanel, { PinnedPanelShell, PinnedPanelHeader, type PinnedPanelData } from "@/components/ui/PinnedPanel";
+import RankingsStatCells, { type RankingsStats } from "@/components/ui/RankingsStatCells";
+import type { Pinned as TrendPinned, TrendStats } from "@/components/charts/EvTrendChart";
+import { useDataFetch, useEvForecastBoundary, useHashScroll, STAT_BAR_CLASS } from "@/lib/ui-utils";
 import ChartLoader from "@/components/ui/ChartLoader";
+import SourceNote from "@/components/ui/SourceNote";
+import ChartHeading from "@/components/ui/ChartHeading";
+
+const yoyColorClass = (yoy: number) => (yoy >= 0 ? "text-green-700" : "text-red-600");
+const STAT_PANEL_CLASS = `flex flex-col divide-y ${STAT_BAR_CLASS}`;
 
 const EvForecastChart = dynamic(() => import("@/components/charts/EvForecastChart"), { ssr: false, loading: ChartLoader });
 const EvShareChart    = dynamic(() => import("@/components/charts/EvShareChart"),    { ssr: false, loading: ChartLoader });
 const EvTrendChart    = dynamic(() => import("@/components/charts/EvTrendChart"),    { ssr: false, loading: ChartLoader });
+
+function EvForecastHeader() {
+  return (
+    <div className="max-w-[1060px] mx-auto px-4 sm:px-8">
+      <div className="pt-[34px] pb-7 mb-9 border-b border-neutral-900">
+        <h1 className="text-[clamp(1.9rem,1.3rem+2.2vw,2.7rem)] font-bold tracking-[-0.01em] text-neutral-900">EV Forecast</h1>
+        <p className="mt-2.5 max-w-[62ch] text-base leading-[1.6] text-muted">
+          Historical battery electric vehicle (BEV) sales from 2010 across 50+ countries.
+          The Rankings and Trend charts use the International Energy Agency&apos;s (IEA)
+          Stated Policies Scenario (STEPS) projections through 2035, while the Projections
+          chart uses CER&apos;s own independent S-curve model. BEV adoption is accelerating
+          worldwide, and this page tracks which countries are leading that shift and how
+          fast it&apos;s expected to continue.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+interface SectionProps {
+  id: string;
+  title: string;
+  subtitle: string;
+  source: string;
+  statPanel: ReactNode;
+  children: ReactNode;
+}
+
+function Section({ id, title, subtitle, source, statPanel, children }: SectionProps) {
+  return (
+    <section id={id} className="scroll-mt-24 pt-11 first:pt-2">
+      <ChartHeading level={2} title={title} subtitle={subtitle} />
+      <ErrorBoundary>
+        <div className="grid grid-cols-1 min-[860px]:grid-cols-[1fr_280px] gap-7 min-[860px]:gap-10">
+          {children}
+          <div>{statPanel}</div>
+        </div>
+      </ErrorBoundary>
+      <SourceNote>{source}</SourceNote>
+    </section>
+  );
+}
 
 export default function EvForecastClient() {
   const { data, error } = useDataFetch<EvRow[]>(fetchEvData, []);
   const { data: salesData, error: salesError } = useDataFetch<EvRow[]>(fetchEvSales, []);
   const [hoveredYear, setHoveredYear] = useState<number | null>(null);
   const [selectedRegions, setSelectedRegions] = useState<string[]>(TOP_5_MARKETS);
+  const [rankingsStats, setRankingsStats] = useState<RankingsStats | null>(null);
+  const [trendStats, setTrendStats] = useState<TrendStats | null>(null);
+  const [projectionsPinned, setProjectionsPinned] = useState<PinnedPanelData | null>(null);
+  const [trendPinned, setTrendPinned] = useState<TrendPinned | null>(null);
 
   useHashScroll(
     (hash) => {
@@ -44,6 +96,7 @@ export default function EvForecastClient() {
   }, [hoveredYear, worldRows, forecastBoundary]);
 
   const isProjected = effectiveYear >= forecastBoundary;
+  const projectedPrefix = isProjected ? "Projected " : "";
 
   const globalSales = useMemo(() => worldRows.find((d) => d.year === effectiveYear)?.ev_sales ?? null, [worldRows, effectiveYear]);
   const prevSales = useMemo(() => worldRows.find((d) => d.year === effectiveYear - 1)?.ev_sales ?? null, [worldRows, effectiveYear]);
@@ -56,85 +109,111 @@ export default function EvForecastClient() {
 
   return (
     <div className="transition-colors duration-300 bg-white">
-      <PageHeader
-        title="EV"
-        titleAccent="Forecast"
-        subtitle="Historical EV sales from 2010 across 50+ countries, with CER logistic S-curve projections through 2035"
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-10">
+      <EvForecastHeader />
+      <div className="max-w-[1060px] mx-auto px-4 sm:px-8 pb-16">
 
-        <ChartCard
+        <Section
           id="ev-sales-by-country"
-          title="EV Sales Rankings"
-          subtitle="Drag to see how rankings shift from 2010 to 2035."
+          title="EV Sales Rankings (Top 20 Countries)"
+          subtitle="Ranking reflects annual new EV registrations by country. Drag the slider to see how the top 20 reorders and rescales by year. Hover any bar for exact values."
+          source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast uses IEA's Stated Policies Scenario (STEPS) projections."
+          statPanel={
+            <div className={STAT_PANEL_CLASS}>
+              <RankingsStatCells stats={rankingsStats} />
+            </div>
+          }
         >
           {salesData.length > 0 ? (
-            <EvShareChart data={salesData} />
+            <EvShareChart data={salesData} hideStatsRow onStatsChange={setRankingsStats} />
           ) : salesError ? (
             <ErrorMessage message={salesError} />
           ) : (
             <LoadingPlaceholder text="Loading data…" />
           )}
-        </ChartCard>
+        </Section>
 
-        <ChartCard
+        <Section
           id="ev-sales-projections"
           title="EV Sales Projections"
-          subtitle="Compare projected EV growth paths across markets — hover to see values for any year"
+          subtitle="Compare projected EV growth paths across markets. Hover to see values for any year."
+          source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve fit to historical battery electric vehicle (BEV) sales, constrained to 1.2–10× the observed peak."
+          statPanel={
+            <div className="flex flex-col gap-5">
+              <div className={STAT_PANEL_CLASS}>
+                <StatCard variant="bare" size="xl"
+                  label={`${projectedPrefix}Market Leader (${effectiveYear})`}
+                  value={marketLeader !== null ? dn(marketLeader) : "—"} />
+                <StatCard variant="bare" size="xl"
+                  label={`${projectedPrefix}Global EV Sales (${effectiveYear})`}
+                  value={globalSales !== null ? fmtEvSales(globalSales) : "—"} />
+                <StatCard variant="bare" size="xl"
+                  label={`${projectedPrefix}YoY Growth (${effectiveYear - 1}→${effectiveYear})`}
+                  value={yoyGrowth !== null ? (
+                    <span className={yoyColorClass(yoyGrowth)}>
+                      {yoyGrowth >= 0 ? "+" : ""}{yoyGrowth.toFixed(1)}%
+                    </span>
+                  ) : "—"} />
+              </div>
+              <PinnedPanel data={projectionsPinned} emptyText="Tap or hover the chart to explore values by year" />
+            </div>
+          }
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-            <StatCard label={`${isProjected ? "Projected " : ""}Global EV Sales (${effectiveYear})`} value={globalSales !== null ? fmtEvSales(globalSales) : "—"} accent="teal" />
-            <StatCard label={`${isProjected ? "Projected " : ""}YoY Growth (${effectiveYear - 1}→${effectiveYear})`} value={yoyGrowth !== null ? `${yoyGrowth >= 0 ? "+" : ""}${yoyGrowth.toFixed(1)}%` : "—"} accent="amber" />
-            <StatCard label={`${isProjected ? "Projected " : ""}Market Leader (${effectiveYear})`} value={marketLeader !== null ? dn(marketLeader) : "—"} accent="blue" />
-          </div>
           {data.length > 0 ? (
-            <EvForecastChart data={data} onYearChange={setHoveredYear} onSelectionChange={setSelectedRegions} />
+            <EvForecastChart data={data} onYearChange={setHoveredYear} onSelectionChange={setSelectedRegions} onPinnedChange={setProjectionsPinned} />
           ) : error ? (
             <ErrorMessage message={error} />
           ) : (
             <LoadingPlaceholder text="Loading data…" />
           )}
-          <BehindTheNumbers className="mt-6">
-            <h4 className="text-sm font-semibold mb-2 text-slate-900">Forecast Model</h4>
-            <p className="text-sm text-slate-600">
-              CER logistic S-curve model fitted per country to IEA historical BEV sales data, projected through 2035 and constrained to 1.2–10× the observed peak. Historical rows are <em>Actual</em> type; projections are <em>Forecast</em> type. Solid lines show recorded sales; dashed lines show S-curve projections. Uzbekistan is excluded (fewer than 3 data points to fit).
-            </p>
-          </BehindTheNumbers>
-        </ChartCard>
+        </Section>
 
-        <ChartCard
+        <Section
           id="ev-sales-over-time"
           title="EV Sales Over Time"
-          subtitle="Pick a country to see its EV sales history and projected growth through 2035"
+          subtitle="Pick a country to see its EV sales history and projected growth through 2035."
+          source="IEA Global EV Outlook 2025 for recorded sales. The forecast uses IEA's Stated Policies Scenario (STEPS) projections."
+          statPanel={
+            <div className="flex flex-col gap-5">
+              <div className={STAT_PANEL_CLASS}>
+                <StatCard variant="bare" size="xl"
+                  label={`${trendStats?.latest?.year ?? "—"} Sales`}
+                  value={trendStats?.latest ? fmtEvSales(trendStats.latest.ev_sales) : "—"} />
+                <StatCard variant="bare" size="xl" label="Compound Annual Growth Rate (CAGR)"
+                  value={trendStats?.cagr ? `${trendStats.cagr}%` : "—"} />
+                <StatCard variant="bare" size="xl" label="2030 Forecast"
+                  value={trendStats?.forecast2030 ? fmtEvSales(trendStats.forecast2030.ev_sales) : "—"} />
+                <StatCard variant="bare" size="xl" label="Historical Peak Year"
+                  value={trendStats?.peak ? String(trendStats.peak.year) : "—"} />
+              </div>
+              <PinnedPanelShell emptyText="Tap or hover the chart to explore sales by year">
+                {trendPinned && (
+                  <>
+                    <PinnedPanelHeader year={trendPinned.year} isForecast={trendPinned.isForecast} />
+                    <div className="px-4 py-3 flex flex-col gap-1">
+                      <p className="text-xl font-bold text-navy-700">
+                        {fmtEvSales(trendPinned.sales)} <span className="text-sm font-normal text-muted">electric vehicles sold</span>
+                      </p>
+                      {trendPinned.yoy !== null && (
+                        <p className={`text-sm font-semibold ${yoyColorClass(trendPinned.yoy)}`}>
+                          {trendPinned.yoy >= 0 ? "↑" : "↓"} {Math.abs(trendPinned.yoy).toFixed(1)}% vs previous year
+                        </p>
+                      )}
+                    </div>
+                  </>
+                )}
+              </PinnedPanelShell>
+            </div>
+          }
         >
           {salesData.length > 0 ? (
-            <EvTrendChart data={salesData} />
+            <EvTrendChart data={salesData} onStatsChange={setTrendStats} onPinnedChange={setTrendPinned} />
           ) : salesError ? (
             <ErrorMessage message={salesError} />
           ) : (
             <LoadingPlaceholder text="Loading data…" />
           )}
-          <BehindTheNumbers className="mt-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <h4 className="text-sm font-semibold mb-2 text-slate-900">Annual Growth Rate</h4>
-                <p className="text-sm text-slate-600">
-                  Compound annual growth rate (CAGR) from the first year with recorded sales to the most recent historical year. Formula:{" "}
-                  <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200">
-                    ((latest ÷ first)^(1 ÷ years) − 1) × 100
-                  </span>
-                  . It smooths year-to-year swings, so a market that grew slowly then spiked will show a lower rate than the spike alone suggests.
-                </p>
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold mb-2 text-slate-900">Peak Year &amp; 2030 Forecast</h4>
-                <p className="text-sm text-slate-600">
-                  Peak Year excludes projected years — it is based on actual recorded sales only. The 2030 Forecast uses IEA STEPS (Stated Policies Scenario) projections from the IEA Global EV Outlook 2025.
-                </p>
-              </div>
-            </div>
-          </BehindTheNumbers>
-        </ChartCard>
+        </Section>
+
       </div>
     </div>
   );

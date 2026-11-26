@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useMemo, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
 import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
 import { tooltipStyle, useContainerSize, useEvForecastBoundary, CHART_TEXT, GRID_STROKE, RANK_COLORS, colorForRank, INK, STAT_BAR_CLASS, leftAlignYAxisLabels } from "@/lib/ui-utils";
 import ForecastBadge from "@/components/ui/ForecastBadge";
-import StatCard from "@/components/ui/StatCard";
 import RankedLegend from "@/components/ui/RankedLegend";
+import RankingsStatCells, { type RankingsStats } from "@/components/ui/RankingsStatCells";
 import { ForecastStatusRow } from "@/components/ui/PreviewTooltip";
 
 interface Props {
   data: EvRow[];
   preview?: boolean;
+  /** Suppresses the internal stat row so a parent page can render it elsewhere (see onStatsChange). */
+  hideStatsRow?: boolean;
+  onStatsChange?: (stats: RankingsStats) => void;
 }
 
 interface Tooltip {
@@ -24,7 +27,7 @@ interface Tooltip {
 
 const BAR_OPACITY = 1;
 
-export default function EvShareChart({ data, preview = false }: Props) {
+function EvShareChart({ data, preview = false, hideStatsRow = false, onStatsChange }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { width: containerWidth, height: containerHeight } = useContainerSize(containerRef);
@@ -230,6 +233,18 @@ export default function EvShareChart({ data, preview = false }: Props) {
 
   const isProjected = year >= forecastBoundary;
 
+  // useLayoutEffect, not useEffect: this fires synchronously after DOM mutation but
+  // before the browser paints, so a parent side panel commits its new values in the
+  // same paint as the chart — useEffect would let the panel paint one frame behind.
+  // Deps list the object's primitive fields, not the object literal itself, so this
+  // doesn't refire every render from a fresh object identity. EvTrendChart's onStatsChange
+  // effect has this identical shape; its and EvForecastChart's onPinnedChange effects just
+  // forward an already-stable value instead. Not worth a shared hook for two call sites,
+  // since a generic wrapper would hide the deps array that makes this pattern safe.
+  useLayoutEffect(() => {
+    onStatsChange?.({ total, leader, topN, isProjected });
+  }, [total, leader?.region_country, leader?.ev_sales, topN, isProjected, onStatsChange]);
+
   const yearSlider = years.length > 0 ? (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2.5">
@@ -254,11 +269,11 @@ export default function EvShareChart({ data, preview = false }: Props) {
     <div className="flex flex-col gap-4">
       {yearSlider}
 
-      <div className={`grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-x-0 sm:divide-x ${STAT_BAR_CLASS}`}>
-        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Total Sales of Top ${topN}`} value={fmtEvSales(total)} />
-        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Leader`} value={leader ? dn(leader.region_country) : "—"} />
-        <StatCard variant="bare" size="xl" label={`${isProjected ? "Projected " : ""}Leader Share of Top ${topN}`} value={leader && total ? ((leader.ev_sales / total) * 100).toFixed(0) + "%" : "—"} />
-      </div>
+      {!hideStatsRow && (
+        <div className={`grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-x-0 sm:divide-x ${STAT_BAR_CLASS}`}>
+          <RankingsStatCells stats={{ total, leader, topN, isProjected }} />
+        </div>
+      )}
 
       <div ref={containerRef} className="w-full relative" style={{ touchAction: "manipulation" }}>
         {filtered.length === 0 ? (
@@ -309,3 +324,5 @@ export default function EvShareChart({ data, preview = false }: Props) {
     </div>
   );
 }
+
+export default memo(EvShareChart);

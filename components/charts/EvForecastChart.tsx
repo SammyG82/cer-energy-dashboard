@@ -28,7 +28,7 @@ function toPanelEntries(entries: { region: string; value: number; color: string 
   return entries.map(({ region, value, color }) => ({
     key: region,
     label: dn(region),
-    value: fmtEvSales(value),
+    value: `${fmtEvSales(value)} vehicles`,
     color,
   }));
 }

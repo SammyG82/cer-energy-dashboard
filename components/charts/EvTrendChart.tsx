@@ -20,6 +20,7 @@ export interface TrendStats {
   latest: EvRow | null;
   peak: EvRow | null;
   cagr: string | null;
+  first: EvRow | null;
   forecast2030: EvRow | null;
 }
 
@@ -165,7 +166,7 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
 
   const historicalRows = useMemo(() => countryData.filter((d) => d.type === "Actual" && d.year <= forecastBoundary), [countryData, forecastBoundary]);
 
-  const { peak, latest, cagr, forecast2030 } = useMemo(() => {
+  const { peak, latest, cagr, first, forecast2030 } = useMemo(() => {
     const peak = historicalRows.length > 0
       ? historicalRows.reduce((best, d) => d.ev_sales > best.ev_sales ? d : best, historicalRows[0])
       : null;
@@ -177,7 +178,7 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
     const cagr = cagrRaw !== null ? (Object.is(cagrRaw, -0) ? "0.0" : cagrRaw.toFixed(1)) : null;
     const candidates2030 = countryData.filter((d) => d.year === FORECAST_TARGET_YEAR);
     const forecast2030 = candidates2030.find((d) => d.type === "Forecast") ?? null;
-    return { peak, latest, cagr, forecast2030 };
+    return { peak, latest, cagr, first, forecast2030 };
   }, [historicalRows, countryData]);
 
   const ariaLabel = useMemo(() => {
@@ -196,8 +197,8 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
   // doesn't refire every render from a fresh object identity. See EvShareChart's
   // equivalent effect for why this isn't pulled into a shared hook with onPinnedChange below.
   useLayoutEffect(() => {
-    onStatsChange?.({ latest, peak, cagr, forecast2030 });
-  }, [latest?.year, latest?.ev_sales, peak?.year, peak?.ev_sales, cagr, forecast2030?.ev_sales, onStatsChange]);
+    onStatsChange?.({ latest, peak, cagr, first, forecast2030 });
+  }, [latest?.year, latest?.ev_sales, peak?.year, peak?.ev_sales, cagr, first?.year, first?.ev_sales, forecast2030?.ev_sales, onStatsChange]);
 
   // Same useLayoutEffect-not-useEffect reasoning as above; this one just forwards the
   // already-stable `pinned` state value, unlike the object literal above.

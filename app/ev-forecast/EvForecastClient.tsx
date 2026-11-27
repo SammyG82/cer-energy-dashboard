@@ -147,7 +147,7 @@ export default function EvForecastClient() {
                   label={`${projectedPrefix}Global EV Sales (${effectiveYear})`}
                   value={globalSales !== null ? fmtEvSales(globalSales) : "—"} />
                 <StatCard variant="bare" size="xl"
-                  label={`${projectedPrefix}YoY Growth (${effectiveYear - 1}→${effectiveYear})`}
+                  label={`${projectedPrefix}Global YoY Growth (${effectiveYear - 1}→${effectiveYear})`}
                   value={yoyGrowth !== null ? (
                     <span className={yoyColorClass(yoyGrowth)}>
                       {yoyGrowth >= 0 ? "+" : ""}{yoyGrowth.toFixed(1)}%
@@ -176,14 +176,12 @@ export default function EvForecastClient() {
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>
                 <StatCard variant="bare" size="xl"
-                  label={`${trendStats?.latest?.year ?? "—"} Sales`}
-                  value={trendStats?.latest ? fmtEvSales(trendStats.latest.ev_sales) : "—"} />
-                <StatCard variant="bare" size="xl" label="Compound Annual Growth Rate (CAGR)"
+                  label={trendStats?.cagr && trendStats?.first && trendStats?.latest ? `Compound Annual Growth Rate (CAGR, ${trendStats.first.year}–${trendStats.latest.year})` : "Compound Annual Growth Rate (CAGR)"}
                   value={trendStats?.cagr ? `${trendStats.cagr}%` : "—"} />
-                <StatCard variant="bare" size="xl" label="2030 Forecast"
-                  value={trendStats?.forecast2030 ? fmtEvSales(trendStats.forecast2030.ev_sales) : "—"} />
                 <StatCard variant="bare" size="xl" label="Historical Peak Year"
                   value={trendStats?.peak ? String(trendStats.peak.year) : "—"} />
+                <StatCard variant="bare" size="xl" label="2030 Forecast"
+                  value={trendStats?.forecast2030 ? fmtEvSales(trendStats.forecast2030.ev_sales) : "—"} />
               </div>
               <PinnedPanelShell emptyText="Tap or hover the chart to explore sales by year">
                 {trendPinned && (

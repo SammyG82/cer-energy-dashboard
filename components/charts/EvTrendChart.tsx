@@ -7,7 +7,10 @@ import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
 import { useContainerSize, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH } from "@/lib/ui-utils";
 import Select from "@/components/ui/Select";
 
-const EV_TREND_COLOR = "#0d9488";
+// Matches --color-navy-600 in globals.css (also RANK_COLORS[0] in lib/ui-utils.ts, for the
+// same reason) — kept as its own constant since this chart has no ranking concept, so it
+// shouldn't be coupled to a future change in the rank palette.
+const EV_TREND_COLOR = "#0B5EA8";
 
 interface Props {
   data: EvRow[];
@@ -98,17 +101,7 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
       .y((d) => y(d.ev_sales))
       .curve(d3.curveMonotoneX);
 
-    const area = d3.area<EvRow>()
-      .x((d) => x(d.year))
-      .y0(height)
-      .y1((d) => y(d.ev_sales))
-      .curve(d3.curveMonotoneX);
-
     if (history.length >= 1) {
-      g.append("path").datum(history)
-        .attr("fill", EV_TREND_COLOR).attr("opacity", 0.08)
-        .attr("d", area);
-
       g.append("path").datum(history)
         .attr("fill", "none").attr("stroke", EV_TREND_COLOR)
         .attr("stroke-width", 2).attr("d", line);

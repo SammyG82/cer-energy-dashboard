@@ -1,4 +1,5 @@
 import * as d3 from "d3";
+import { pickAxisUnit } from "@/lib/ui-utils";
 
 export const TOP_5_MARKETS = ["China", "USA", "Germany", "France", "United Kingdom"];
 
@@ -48,7 +49,6 @@ function normalizeOilCountry(c: string | undefined): string {
 }
 
 export interface GdpMeta {
-  country: string;
   region: string;
   gdp: number;
 }
@@ -115,10 +115,30 @@ export const COUNTRY_COLORS: Record<string, string> = {
   Iraq: "#9931a1",         // was Spain
 };
 
-export function fmtEvSales(v: number): string {
-  if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
-  if (v >= 1_000) return `${Math.round(v / 1_000)}k`;
+type EvSalesUnit = "M" | "k" | "raw";
+
+function formatEvSalesValue(v: number, unit: EvSalesUnit): string {
+  if (unit === "M") return `${(v / 1_000_000).toFixed(1)}M`;
+  if (unit === "k") return `${Math.round(v / 1_000)}k`;
   return `${Math.round(v)}`;
+}
+
+export function fmtEvSales(v: number): string {
+  const unit: EvSalesUnit = v >= 1_000_000 ? "M" : v >= 1_000 ? "k" : "raw";
+  return formatEvSalesValue(v, unit);
+}
+
+// For a shared chart axis: picks one unit from the axis's own domain max rather than each
+// tick's own value — ticks like 200k/400k/600k/800k would otherwise flip to "1.0M" right
+// at the last tick whenever the domain straddles the 1,000/1,000,000 boundary.
+export function fmtEvSalesAxis(v: number, domainMax: number): string {
+  if (v === 0) return "0";
+  const unit = pickAxisUnit<EvSalesUnit>(domainMax, [[1_000_000, "M"], [1_000, "k"], [0, "raw"]]);
+  // "k" keeps one decimal place here (unlike the single-value fmtEvSales) because rounding to a
+  // whole k collapses neighbouring ticks onto the same label whenever d3's "nice" step is under
+  // 1,000 (e.g. domain [0, 1800] gives ticks 500/1000, which would both round to "1k").
+  if (unit === "k") return `${(v / 1_000).toFixed(1)}k`;
+  return formatEvSalesValue(v, unit);
 }
 
 export async function fetchEvSales(): Promise<EvRow[]> {
@@ -190,13 +210,11 @@ export async function fetchGdpMeta(): Promise<GdpMeta[]> {
       throw new Error(`Invalid GDP metadata at row ${idx}`);
     }
     const obj = item as Record<string, unknown>;
-    if (typeof obj.country !== "string" || !obj.country.trim()) throw new Error(`Invalid GDP metadata at row ${idx}: missing country`);
     if (typeof obj.region !== "string" || !obj.region.trim()) throw new Error(`Invalid GDP metadata at row ${idx}: missing region`);
     if (!Number.isFinite(obj.gdp)) throw new Error(`Invalid GDP metadata at row ${idx}: invalid gdp`);
     return {
-      country: obj.country as string,
-      region:  obj.region  as string,
-      gdp:     obj.gdp     as number,
+      region: obj.region as string,
+      gdp:    obj.gdp    as number,
     };
   });
 }
@@ -233,5 +251,8 @@ export async function fetchOilPrices(): Promise<OilPriceRow[]> {
       brent_real:    r.brent_real    as (number | null),
       wti_real:      r.wti_real      as (number | null),
     };
-  });
+  // Charts index this by position (first/last row = earliest/latest year) rather than
+  // re-deriving min/max each time, so the fetch guarantees ascending order once here
+  // instead of leaving every caller to trust the source file's row order.
+  }).sort((a, b) => a.year - b.year);
 }

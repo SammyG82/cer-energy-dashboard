@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useMemo, useCallback, memo } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
-import { EV_DISPLAY_NAMES, fmtEvSales, COUNTRY_COLORS, dn, TOP_5_MARKETS } from "@/lib/data";
-import { tooltipStyle, useContainerSize, toggleSelection, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH, useRankedLeader, previewHeight, leftAlignYAxisLabels, drawLeaderCallout, DEFAULT_COUNTRY_COLOR } from "@/lib/ui-utils";
+import { EV_DISPLAY_NAMES, fmtEvSales, fmtEvSalesAxis, COUNTRY_COLORS, dn, TOP_5_MARKETS } from "@/lib/data";
+import { tooltipStyle, useContainerSize, useReportValue, toggleSelection, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH, useRankedLeader, useRankedLegendEntries, previewHeight, leftAlignYAxisLabels, drawLeaderCallout, DEFAULT_COUNTRY_COLOR, pointerToYear, toPanelEntries } from "@/lib/ui-utils";
 import RegionPicker from "@/components/ui/RegionPicker";
 import PreviewTooltip from "@/components/ui/PreviewTooltip";
 import RankedLegend from "@/components/ui/RankedLegend";
@@ -24,15 +24,8 @@ interface PinnedState {
   entries: { region: string; value: number; color: string }[];
 }
 
-function toPanelEntries(entries: { region: string; value: number; color: string }[]) {
-  return entries.map(({ region, value, color }) => ({
-    key: region,
-    label: dn(region),
-    value: `${fmtEvSales(value)} vehicles`,
-    color,
-  }));
-}
-
+const toEvPanelEntries = (entries: { region: string; value: number; color: string }[]) =>
+  toPanelEntries(entries, (e) => e.region, dn, (v) => `${fmtEvSales(v)} vehicles`);
 
 function EvForecastChart({ data, preview = false, onYearChange, onSelectionChange, onPinnedChange }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -118,6 +111,8 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
     regionOverflowColorFn
   );
 
+  const legendEntries = useRankedLegendEntries(rankedRegions, rankColorMap, regionKeyFn, dn, fmtEvSales);
+
   // Names the same leader the chart highlights (rank-1 at maxYear, the projected final year),
   // so a screen reader never announces a different "leader" than the one drawn bold/navy on
   // screen.
@@ -132,15 +127,10 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
   const pinnedPanelData = useMemo<PinnedPanelData | null>(() => pinned ? {
     year: pinned.year,
     isForecast: pinned.year >= forecastBoundary,
-    entries: toPanelEntries(pinned.entries),
+    entries: toEvPanelEntries(pinned.entries),
   } : null, [pinned, forecastBoundary]);
 
-  // useLayoutEffect, not useEffect: this fires synchronously after DOM mutation but
-  // before the browser paints, so a parent side panel commits its new values in the
-  // same paint as the chart — useEffect would let the panel paint one frame behind.
-  useLayoutEffect(() => {
-    onPinnedChange?.(pinnedPanelData);
-  }, [pinnedPanelData, onPinnedChange]);
+  useReportValue(pinnedPanelData, onPinnedChange);
 
   useEffect(() => {
     if (!defaultRegions.length) return;
@@ -232,7 +222,7 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
       .call(d3.axisBottom(x).tickFormat(d3.format("d")).ticks(containerWidth < 380 ? 4 : 6));
 
     const yAxis = g.append("g").attr("class", "chart-axis")
-      .call(d3.axisLeft(y).tickFormat((v) => fmtEvSales(+v)).ticks(5));
+      .call(d3.axisLeft(y).tickFormat((v) => fmtEvSalesAxis(+v, y.domain()[1])).ticks(5));
     leftAlignYAxisLabels(yAxis, margin.left);
 
     const crosshair = drawCrosshair(g, height);
@@ -255,10 +245,7 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
       .attr("width", width).attr("height", height)
       .attr("fill", "none").attr("pointer-events", "all")
       .on("pointermove", function (event) {
-        const [mx] = d3.pointer(event);
-        const rawYear = x.invert(mx);
-        const [xMin, xMax] = x.domain();
-        const year = Math.round(Math.max(xMin, Math.min(xMax, rawYear)));
+        const year = pointerToYear(event, x);
         const px = x(year);
 
         crosshair.style("visibility", "visible").attr("x1", px).attr("x2", px);
@@ -325,7 +312,7 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
           <PreviewTooltip
             year={previewTooltip.year}
             isForecast={previewTooltip.year >= forecastBoundary}
-            entries={toPanelEntries(previewTooltip.entries)}
+            entries={toEvPanelEntries(previewTooltip.entries)}
             style={tooltipStyle(previewTooltipPos.x, previewTooltipPos.y, containerWidth, containerHeight, 150, 240)}
           />
         )}
@@ -333,12 +320,7 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
 
       <RankedLegend
         caption={`Ranked by ${maxYear} totals`}
-        entries={rankedRegions.map(({ region, value }) => ({
-          key: region,
-          label: dn(region),
-          value: isFinite(value) ? fmtEvSales(value) : "—",
-          color: rankColorMap[region],
-        }))}
+        entries={legendEntries}
       />
 
     </div>

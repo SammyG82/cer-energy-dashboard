@@ -7,6 +7,9 @@ export interface PinnedPanelEntry {
   label: string;
   value: string;
   color: string;
+  /** Overrides ColorDot's default swatch size/opacity, e.g. a faded dot for a secondary
+   * (real/adjusted) series shown alongside a primary one. */
+  dotClassName?: string;
 }
 
 export interface PinnedPanelData {
@@ -37,21 +40,14 @@ export function PinnedPanelShell({ emptyText, children }: ShellProps) {
 interface HeaderProps {
   year: number;
   isForecast: boolean;
-  /** Muted note beside the forecast badge, hidden on mobile — e.g. a unit description */
-  headerNote?: string;
 }
 
 /** Year + forecast badge row shared by PinnedPanel and any caller using PinnedPanelShell directly. */
-export function PinnedPanelHeader({ year, isForecast, headerNote }: HeaderProps) {
+export function PinnedPanelHeader({ year, isForecast }: HeaderProps) {
   return (
     <div className="px-4 py-2 border-b flex items-center justify-between border-neutral-100">
       <span className="text-xs tabular-nums font-bold text-muted">{year}</span>
-      <div className="flex items-center gap-2">
-        <ForecastBadge isForecast={isForecast} />
-        {headerNote && (
-          <span className="text-xs hidden sm:inline text-neutral-400">{headerNote}</span>
-        )}
-      </div>
+      <ForecastBadge isForecast={isForecast} />
     </div>
   );
 }
@@ -60,27 +56,26 @@ interface Props {
   /** Pinned values to display, or null to show the empty prompt */
   data: PinnedPanelData | null;
   emptyText: string;
-  /** Muted note beside the forecast badge, hidden on mobile — e.g. a unit description */
-  headerNote?: string;
   /** Muted footer line — e.g. a unit-key legend */
   footer?: string;
 }
 
 /**
- * Frozen "pinned data panel" shown below time-series charts. Rendered directly by
- * EvForecastClient and by OilForecastChart. Callers pre-format each entry's label/value
- * strings so the panel stays presentation-only.
+ * Frozen "pinned data panel" shown below time-series charts. Rendered directly by the
+ * page-level clients (EvForecastClient, EvGdpImpactClient); chart components report their
+ * pinned data up via an onPinnedChange callback instead of rendering this themselves.
+ * Callers pre-format each entry's label/value strings so the panel stays presentation-only.
  */
-export default function PinnedPanel({ data, emptyText, headerNote, footer }: Props) {
+export default function PinnedPanel({ data, emptyText, footer }: Props) {
   return (
     <PinnedPanelShell emptyText={emptyText}>
       {data && (
         <>
-          <PinnedPanelHeader year={data.year} isForecast={data.isForecast} headerNote={headerNote} />
+          <PinnedPanelHeader year={data.year} isForecast={data.isForecast} />
           <div className="overflow-y-auto" style={{ maxHeight: "clamp(120px, 25vh, 220px)" }}>
-            {data.entries.map(({ key, label, value, color }) => (
+            {data.entries.map(({ key, label, value, color, dotClassName }) => (
               <div key={key} className="flex items-center gap-3 px-4 py-2 border-b last:border-0 border-neutral-50">
-                <ColorDot color={color} />
+                <ColorDot color={color} className={dotClassName} />
                 <span className="text-sm flex-1 text-neutral-700">{label}</span>
                 <span className="text-sm tabular-nums font-semibold whitespace-nowrap text-neutral-900">
                   {value}

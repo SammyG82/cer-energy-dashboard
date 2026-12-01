@@ -1,23 +1,21 @@
 "use client";
 
-import { useState, useMemo, type ReactNode } from "react";
+import { useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import StatCard from "@/components/ui/StatCard";
 import { fetchEvData, fetchEvSales, fmtEvSales, dn, AGGREGATES, TOP_5_MARKETS } from "@/lib/data";
 import type { EvRow } from "@/lib/data";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import LoadingPlaceholder from "@/components/ui/LoadingPlaceholder";
-import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import PinnedPanel, { PinnedPanelShell, PinnedPanelHeader, type PinnedPanelData } from "@/components/ui/PinnedPanel";
 import RankingsStatCells, { type RankingsStats } from "@/components/ui/RankingsStatCells";
 import type { Pinned as TrendPinned, TrendStats } from "@/components/charts/EvTrendChart";
-import { useDataFetch, useEvForecastBoundary, useHashScroll, STAT_BAR_CLASS } from "@/lib/ui-utils";
+import { useDataFetch, useEvForecastBoundary, useHashScroll, STAT_PANEL_CLASS, PAGE_HERO_CONTAINER_CLASS } from "@/lib/ui-utils";
 import ChartLoader from "@/components/ui/ChartLoader";
-import SourceNote from "@/components/ui/SourceNote";
-import ChartHeading from "@/components/ui/ChartHeading";
+import PageHero from "@/components/ui/PageHero";
+import Section from "@/components/ui/Section";
 
 const yoyColorClass = (yoy: number) => (yoy >= 0 ? "text-green-700" : "text-red-600");
-const STAT_PANEL_CLASS = `flex flex-col divide-y ${STAT_BAR_CLASS}`;
 
 const EvForecastChart = dynamic(() => import("@/components/charts/EvForecastChart"), { ssr: false, loading: ChartLoader });
 const EvShareChart    = dynamic(() => import("@/components/charts/EvShareChart"),    { ssr: false, loading: ChartLoader });
@@ -25,43 +23,14 @@ const EvTrendChart    = dynamic(() => import("@/components/charts/EvTrendChart")
 
 function EvForecastHeader() {
   return (
-    <div className="max-w-[1060px] mx-auto px-4 sm:px-8">
-      <div className="pt-[34px] pb-7 mb-9 border-b border-neutral-900">
-        <h1 className="text-[clamp(1.9rem,1.3rem+2.2vw,2.7rem)] font-bold tracking-[-0.01em] text-neutral-900">EV Forecast</h1>
-        <p className="mt-2.5 max-w-[62ch] text-base leading-[1.6] text-muted">
-          Historical battery electric vehicle (BEV) sales from 2010 across 50+ countries.
-          The Rankings and Trend charts use the International Energy Agency&apos;s (IEA)
-          Stated Policies Scenario (STEPS) projections through 2035, while the Projections
-          chart uses CER&apos;s own independent S-curve model. BEV adoption is accelerating
-          worldwide, and this page tracks which countries are leading that shift and how
-          fast it&apos;s expected to continue.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-interface SectionProps {
-  id: string;
-  title: string;
-  subtitle: string;
-  source: string;
-  statPanel: ReactNode;
-  children: ReactNode;
-}
-
-function Section({ id, title, subtitle, source, statPanel, children }: SectionProps) {
-  return (
-    <section id={id} className="scroll-mt-24 pt-11 first:pt-2">
-      <ChartHeading level={2} title={title} subtitle={subtitle} />
-      <ErrorBoundary>
-        <div className="grid grid-cols-1 min-[860px]:grid-cols-[1fr_280px] gap-7 min-[860px]:gap-10">
-          {children}
-          <div>{statPanel}</div>
-        </div>
-      </ErrorBoundary>
-      <SourceNote>{source}</SourceNote>
-    </section>
+    <PageHero title="EV Forecast">
+      Historical battery electric vehicle (BEV) sales from 2010 across 50+ countries.
+      The Rankings and Trend charts use the International Energy Agency&apos;s (IEA)
+      Stated Policies Scenario (STEPS) projections through 2035, while the Projections
+      chart uses CER&apos;s own independent S-curve model. This page tracks which
+      countries are leading the worldwide acceleration in BEV adoption, and how fast
+      that shift is expected to continue.
+    </PageHero>
   );
 }
 
@@ -110,7 +79,7 @@ export default function EvForecastClient() {
   return (
     <div className="transition-colors duration-300 bg-white">
       <EvForecastHeader />
-      <div className="max-w-[1060px] mx-auto px-4 sm:px-8 pb-16">
+      <div className={`${PAGE_HERO_CONTAINER_CLASS} pb-16`}>
 
         <Section
           id="ev-sales-by-country"

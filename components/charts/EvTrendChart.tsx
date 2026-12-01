@@ -3,14 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, useMemo, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
-import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
-import { useContainerSize, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH } from "@/lib/ui-utils";
+import { fmtEvSales, fmtEvSalesAxis, dn, AGGREGATES } from "@/lib/data";
+import { useContainerSize, useReportValue, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH, pointerToYear, SINGLE_SERIES_LINE_COLOR, leftAlignYAxisLabels } from "@/lib/ui-utils";
 import Select from "@/components/ui/Select";
 
-// Matches --color-navy-600 in globals.css (also RANK_COLORS[0] in lib/ui-utils.ts, for the
-// same reason) — kept as its own constant since this chart has no ranking concept, so it
-// shouldn't be coupled to a future change in the rank palette.
-const EV_TREND_COLOR = "#0B5EA8";
+const EV_TREND_COLOR = SINGLE_SERIES_LINE_COLOR;
 
 interface Props {
   data: EvRow[];
@@ -125,8 +122,9 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
     g.append("g").attr("class", "chart-axis").attr("transform", `translate(0,${height})`)
       .call(d3.axisBottom(x).tickFormat(d3.format("d")).ticks(containerWidth < 380 ? 4 : 6));
 
-    g.append("g").attr("class", "chart-axis")
-      .call(d3.axisLeft(y).tickFormat((v) => fmtEvSales(+v)).ticks(5));
+    const yAxis = g.append("g").attr("class", "chart-axis")
+      .call(d3.axisLeft(y).tickFormat((v) => fmtEvSalesAxis(+v, y.domain()[1])).ticks(5));
+    leftAlignYAxisLabels(yAxis, margin.left);
 
     const crosshair = drawCrosshair(g, height);
 
@@ -135,9 +133,7 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
       .attr("width", width).attr("height", height)
       .attr("fill", "transparent").style("pointer-events", "all")
       .on("pointermove", function (event) {
-        const [mx] = d3.pointer(event);
-        const [xMin, xMax] = x.domain();
-        const year = Math.round(Math.max(xMin, Math.min(xMax, x.invert(mx))));
+        const year = pointerToYear(event, x);
         const currentRow = byYear.get(year);
         if (!currentRow) { crosshair.style("visibility", "hidden"); return; }
         crosshair.style("visibility", "visible").attr("x1", x(year)).attr("x2", x(year));
@@ -188,16 +184,12 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
   // same paint as the chart — useEffect would let the panel paint one frame behind.
   // Deps list the object's primitive fields, not the object literal itself, so this
   // doesn't refire every render from a fresh object identity. See EvShareChart's
-  // equivalent effect for why this isn't pulled into a shared hook with onPinnedChange below.
+  // equivalent effect for why this stays inline instead of using useReportValue.
   useLayoutEffect(() => {
     onStatsChange?.({ latest, peak, cagr, first, forecast2030 });
   }, [latest?.year, latest?.ev_sales, peak?.year, peak?.ev_sales, cagr, first?.year, first?.ev_sales, forecast2030?.ev_sales, onStatsChange]);
 
-  // Same useLayoutEffect-not-useEffect reasoning as above; this one just forwards the
-  // already-stable `pinned` state value, unlike the object literal above.
-  useLayoutEffect(() => {
-    onPinnedChange?.(pinned);
-  }, [pinned, onPinnedChange]);
+  useReportValue(pinned, onPinnedChange);
 
   return (
     <div className="flex flex-col gap-4">

@@ -71,6 +71,26 @@ function EvShareChart({ data, preview = false, hideStatsRow = false, onStatsChan
 
   const forecastBoundary = useEvForecastBoundary(data);
 
+  // Memoized so RankedLegend's own entries prop stays referentially stable across renders
+  // that don't actually change the ranking (e.g. every pointermove while hovering the
+  // chart) — it does a DOM measurement pass whenever entries changes identity, which a
+  // fresh array literal on every render would retrigger needlessly.
+  const legendEntries = useMemo(() => [
+    { key: "1", label: "#1 (leader)", color: colorForRank(1) },
+    ...(filtered.length >= 2 ? [{ key: "2", label: "#2", color: colorForRank(2) }] : []),
+    ...(filtered.length >= 3 ? [{ key: "3", label: "#3", color: colorForRank(3) }] : []),
+    ...(filtered.length >= 4 ? [{ key: "4+", label: `#4–${Math.min(RANK_COLORS.length, topN, filtered.length)} (shading fades by rank)`, color: colorForRank(4), colorEnd: colorForRank(Math.min(RANK_COLORS.length, topN, filtered.length)) }] : []),
+    // Shading stops fading past RANK_COLORS' last entry, so anything beyond that rank
+    // shares one shade with rank RANK_COLORS.length rather than fading further.
+    ...(Math.min(topN, filtered.length) > RANK_COLORS.length ? [{
+      key: "overflow",
+      label: Math.min(topN, filtered.length) === RANK_COLORS.length + 1
+        ? `#${RANK_COLORS.length + 1} (same shade)`
+        : `#${RANK_COLORS.length + 1}–${Math.min(topN, filtered.length)} (same shade)`,
+      color: colorForRank(RANK_COLORS.length + 1),
+    }] : []),
+  ], [filtered.length, topN]);
+
   useEffect(() => {
     if (!svgRef.current || !containerRef.current || !filtered.length || containerWidth === 0) return;
 
@@ -238,9 +258,10 @@ function EvShareChart({ data, preview = false, hideStatsRow = false, onStatsChan
   // same paint as the chart — useEffect would let the panel paint one frame behind.
   // Deps list the object's primitive fields, not the object literal itself, so this
   // doesn't refire every render from a fresh object identity. EvTrendChart's onStatsChange
-  // effect has this identical shape; its and EvForecastChart's onPinnedChange effects just
-  // forward an already-stable value instead. Not worth a shared hook for two call sites,
-  // since a generic wrapper would hide the deps array that makes this pattern safe.
+  // effect has this identical shape, and stays inline for the same reason this one does:
+  // a shared hook would hide that per-field deps array. Charts that just forward an
+  // already-stable value (no object literal built inline) use useReportValue in
+  // lib/ui-utils.ts instead.
   useLayoutEffect(() => {
     onStatsChange?.({ total, leader, topN, isProjected });
   }, [total, leader?.region_country, leader?.ev_sales, topN, isProjected, onStatsChange]);
@@ -305,21 +326,7 @@ function EvShareChart({ data, preview = false, hideStatsRow = false, onStatsChan
       </div>
 
       {filtered.length > 0 && (
-        <RankedLegend entries={[
-          { key: "1", label: "#1 (leader)", color: colorForRank(1) },
-          ...(filtered.length >= 2 ? [{ key: "2", label: "#2", color: colorForRank(2) }] : []),
-          ...(filtered.length >= 3 ? [{ key: "3", label: "#3", color: colorForRank(3) }] : []),
-          ...(filtered.length >= 4 ? [{ key: "4+", label: `#4–${Math.min(RANK_COLORS.length, topN, filtered.length)} (shading fades by rank)`, color: colorForRank(4), colorEnd: colorForRank(Math.min(RANK_COLORS.length, topN, filtered.length)) }] : []),
-          // Shading stops fading past RANK_COLORS' last entry, so anything beyond that rank
-          // shares one shade with rank RANK_COLORS.length rather than fading further.
-          ...(Math.min(topN, filtered.length) > RANK_COLORS.length ? [{
-            key: "overflow",
-            label: Math.min(topN, filtered.length) === RANK_COLORS.length + 1
-              ? `#${RANK_COLORS.length + 1} (same shade)`
-              : `#${RANK_COLORS.length + 1}–${Math.min(topN, filtered.length)} (same shade)`,
-            color: colorForRank(RANK_COLORS.length + 1),
-          }] : []),
-        ]} />
+        <RankedLegend entries={legendEntries} />
       )}
     </div>
   );

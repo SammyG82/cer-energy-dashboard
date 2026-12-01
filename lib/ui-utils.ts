@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useMemo, type RefObject } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useMemo, type RefObject } from "react";
 import type { CSSProperties } from "react";
-import type { Selection } from "d3";
+import { pointer as d3Pointer, type Selection } from "d3";
 import type { EvRow, OilRow } from "@/lib/data";
 
 export const HEADER_HEIGHT_PX = 96;
@@ -16,11 +16,25 @@ export const SAFE_AREA_RIGHT_INSET_CLASS = "right-[max(20px,env(safe-area-inset-
 // sections and the footer.
 export const PAGE_CONTAINER_CLASS = `max-w-[860px] mx-auto ${SAFE_AREA_PL} ${SAFE_AREA_PR}`;
 
+// Centered 1060px column, shared by PageHero and each redesigned page's body wrapper so
+// the hero and the sections below it always line up to the same width.
+export const PAGE_HERO_CONTAINER_CLASS = "max-w-[1060px] mx-auto px-4 sm:px-8";
+
 // Shared border/divide-color tokens for a "continuous stat bar" row of bare StatCards
 // (see StatCard's `variant="bare"` doc comment). Callers add their own grid-cols and
 // divide-x/y direction classes, which differ per chart's column count and responsive
 // stacking, on top of this.
 export const STAT_BAR_CLASS = "border-y border-y-neutral-900 divide-neutral-300";
+
+// The single-column stat panel built from STAT_BAR_CLASS, shared by every redesigned
+// page's side panel (one StatCard per row, divided by STAT_BAR_CLASS's divide lines).
+export const STAT_PANEL_CLASS = `flex flex-col divide-y ${STAT_BAR_CLASS}`;
+
+// Shared active/inactive color pair for a pill-style toggle button (e.g. BenchmarkToggle's
+// Brent/WTI pair, the oil-explorer dataset switcher). Callers add their own sizing/layout
+// classes (flex-1 vs flex-wrap, padding) on top of this.
+export const TOGGLE_BUTTON_ACTIVE_CLASS = "bg-navy-600 text-white border-navy-600";
+export const TOGGLE_BUTTON_INACTIVE_CLASS = "bg-white text-muted border-neutral-300 hover:border-navy-400";
 
 // CHART_TEXT/GRID_STROKE intentionally match --color-muted/--color-grid in globals.css.
 // Kept as separate literals, not var(...), because SVG fill/stroke attributes can't read
@@ -44,6 +58,11 @@ export const INK = "#141414";
 // properties — update both together if either brand color changes.
 export const RANK_COLORS = ["#0B5EA8", "#F2A71B", "#4A7A94", "#5F656B", "#787E84", "#8C9298", "#9EA4AA", "#ABB1B7", "#B2B8BE", "#B7BDC3"];
 export const colorForRank = (rank: number): string => RANK_COLORS[Math.max(0, Math.min(rank - 1, RANK_COLORS.length - 1))];
+
+// Matches --color-navy-600, same literal as RANK_COLORS[0] today, but kept as its own
+// constant for charts with no ranking concept (a single series, nothing to rank against)
+// so they don't get recolored as a side effect of a future change to the rank palette.
+export const SINGLE_SERIES_LINE_COLOR = "#0B5EA8";
 
 // Shared fallback swatch for a country/region with no entry in a color map.
 export const DEFAULT_COUNTRY_COLOR = "#A3A3A3";
@@ -102,6 +121,46 @@ export function useRankedLeader<T, R extends { value: number }>(
   // can't read as contradicting each other.
   const leaderPoint = useMemo(() => leaderFromRanked(ranked), [ranked]);
   return { ranked, rankColorMap, leaderPoint };
+}
+
+// Shared RankedLegend entry shape for the two forecast charts' legends: pairs each ranked
+// item's key with its display label, formatted value, and rank color. Kept referentially
+// stable across renders that don't change the ranking (see RankedLegend's own measurement
+// pass, which re-runs whenever its entries prop changes identity).
+export function useRankedLegendEntries<R extends { value: number }>(
+  ranked: R[],
+  rankColorMap: Record<string, string>,
+  keyFn: (item: R) => string,
+  labelFn: (key: string) => string,
+  fmtFn: (value: number) => string
+): { key: string; label: string; value: string; color: string }[] {
+  return useMemo(
+    () => ranked.map((item) => {
+      const key = keyFn(item);
+      return {
+        key,
+        label: labelFn(key),
+        value: isFinite(item.value) ? fmtFn(item.value) : "—",
+        color: rankColorMap[key],
+      };
+    }),
+    [ranked, rankColorMap, keyFn, labelFn, fmtFn]
+  );
+}
+
+// Same reshape as useRankedLegendEntries, for a tooltip/pinned-panel entry list that
+// already carries its own per-item color (unlike the legend case, which looks color up
+// from a shared rank -> color map instead).
+export function toPanelEntries<T extends { value: number; color: string }>(
+  entries: T[],
+  keyFn: (item: T) => string,
+  labelFn: (key: string) => string,
+  fmtFn: (value: number) => string
+): { key: string; label: string; value: string; color: string }[] {
+  return entries.map((item) => {
+    const key = keyFn(item);
+    return { key, label: labelFn(key), value: fmtFn(item.value), color: item.color };
+  });
 }
 
 // Ranks items by a value looked up at the chart's latest year (e.g. to find the current
@@ -320,20 +379,60 @@ export function drawCrosshair(
     .style("visibility", "hidden").style("pointer-events", "none");
 }
 
+// Floating dot that tracks the hovered year on top of a line, shown alongside the
+// crosshair (matches the EV Impact mockup's Card 2/3 hover behavior) — distinct from
+// drawTickDot's permanent, fixed-interval dots. Hidden by default; callers show/move it
+// on pointermove and hide it on pointerleave, same lifecycle as drawCrosshair.
+export function drawHoverDot(
+  g: GSelection,
+  color: string,
+  radius = 4
+): Selection<SVGCircleElement, unknown, any, unknown> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  return g.append("circle")
+    .attr("class", "chart-hover-dot")
+    .attr("r", radius)
+    .attr("fill", color)
+    .attr("stroke", "#fff")
+    .attr("stroke-width", 1.5)
+    .style("visibility", "hidden")
+    .style("pointer-events", "none");
+}
+
+// Clamps a pointermove event's x position to the scale's domain before rounding to the
+// nearest year, so dragging past either edge of the plot resolves to the nearest valid
+// year instead of extrapolating past the data.
+export function pointerToYear(
+  event: PointerEvent,
+  x: { invert: (v: number) => number; domain: () => number[] }
+): number {
+  const [mx] = d3Pointer(event);
+  const [xMin, xMax] = x.domain();
+  return Math.round(Math.max(xMin, Math.min(xMax, x.invert(mx))));
+}
+
 export function drawTickDot(
   g: GSelection,
   cx: number,
   cy: number,
   color: string,
-  options?: { extraClass?: string; opacity?: number; large?: boolean }
+  options?: { large?: boolean }
 ): void {
-  const { extraClass, opacity, large } = options ?? {};
-  const dot = g.append("circle")
-    .attr("class", extraClass ? `tick-dot ${extraClass}` : "tick-dot")
+  const { large } = options ?? {};
+  g.append("circle")
+    .attr("class", "tick-dot")
     .attr("cx", cx).attr("cy", cy).attr("r", large ? 3.5 : 2.25)
     .attr("fill", color)
     .style("pointer-events", "none");
-  if (opacity !== undefined) dot.attr("opacity", opacity);
+}
+
+// Picks one unit for a whole chart axis from its domain's magnitude rather than per tick,
+// so ticks near a unit boundary don't mix units (e.g. "500" next to "2k" on the same axis).
+// Pass thresholds highest-first; the last entry should have threshold 0 as the fallback unit.
+export function pickAxisUnit<U extends string>(magnitude: number, thresholds: [number, U][]): U {
+  for (const [threshold, unit] of thresholds) {
+    if (magnitude >= threshold) return unit;
+  }
+  return thresholds[thresholds.length - 1][1];
 }
 
 // Returns Infinity for an empty array — callers guard with isFinite() before use
@@ -347,6 +446,33 @@ export function useEvForecastBoundary(data: EvRow[]): number {
 
 export function useOilForecastBoundary(data: OilRow[]): number {
   return useMemo(() => minForecastYear(data.filter((d) => d.Type === "Forecast").map((d) => d.Year)), [data]);
+}
+
+// Forwards an already-stable value to a parent callback whenever it changes — the shared
+// shape behind every chart's onStatsChange/onPinnedChange reporting effect that just passes
+// a value through with no reshaping. useLayoutEffect, not useEffect: this fires synchronously
+// after DOM mutation but before the browser paints, so a parent side panel commits its new
+// values in the same paint as the chart — useEffect would let the panel paint one frame
+// behind. Only fits the pure-forward case: a reporting effect that builds an object literal
+// inline (e.g. EvShareChart's/EvTrendChart's onStatsChange) must keep its own useLayoutEffect
+// with an explicit per-field deps array instead, since wrapping it here would hide the deps
+// that make that variant safe.
+export function useReportValue<T>(value: T, onChange?: (value: T) => void): void {
+  useLayoutEffect(() => {
+    onChange?.(value);
+  }, [value, onChange]);
+}
+
+// Debounces a value, same idea as useContainerSize's resize debounce below — for a value
+// driven by continuous input (e.g. a range slider's onChange) that feeds an expensive D3
+// redraw, so dragging doesn't rebuild the chart on every tick.
+export function useDebouncedValue<T>(value: T, delay = 150): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const tid = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(tid);
+  }, [value, delay]);
+  return debounced;
 }
 
 export function useContainerSize(ref: RefObject<Element | null>): { width: number; height: number } {

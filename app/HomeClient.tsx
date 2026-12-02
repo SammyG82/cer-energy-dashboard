@@ -13,6 +13,7 @@ import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import ChartLoader from "@/components/ui/ChartLoader";
 import SourceNote from "@/components/ui/SourceNote";
 import ChartHeading from "@/components/ui/ChartHeading";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const EvShareChart    = dynamic(() => import("@/components/charts/EvShareChart"),    { ssr: false, loading: ChartLoader });
 const EvForecastChart = dynamic(() => import("@/components/charts/EvForecastChart"), { ssr: false, loading: ChartLoader });
@@ -28,16 +29,6 @@ interface FigureProps {
   linkText: string;
   paddingClassName?: string;
   children: ReactNode;
-}
-
-function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
-  return (
-    <div className="pt-11 pb-4 mb-3 border-b border-neutral-900">
-      <h2 id={id} className="text-balance text-[clamp(1.4rem,1.1rem+1vw,1.8rem)] font-bold text-neutral-900">
-        {children}
-      </h2>
-    </div>
-  );
 }
 
 function Figure({ number, title, subtitle, minHeightClassName, source, href, linkText, paddingClassName = "py-10", children }: FigureProps) {
@@ -57,7 +48,7 @@ function Figure({ number, title, subtitle, minHeightClassName, source, href, lin
 const pillars = [
   {
     title: "EV growth",
-    body: "Track EV adoption across 50+ countries from 2010 to 2035, using IEA historical sales alongside IEA's Stated Policies Scenario (STEPS) projections and CER's own forecast model.",
+    body: "Track EV adoption across 50+ countries from 2010 to 2035, using IEA historical sales and CER's own logistic S-curve forecast model.",
   },
   {
     title: "Oil import pressure",
@@ -93,7 +84,7 @@ export default function HomeClient() {
         <div className="absolute inset-0 bg-linear-to-b from-transparent from-30% via-white/45 via-70% to-white transition-opacity duration-300" />
         {/* Hero copy — sits ~26% from the top, not vertically centered */}
         <div className={`relative h-full flex flex-col items-start justify-start pt-[26vh] [@media(max-height:620px)]:pt-[20vh] pl-[max(56px,9vw,env(safe-area-inset-left,0px))] ${SAFE_AREA_PR} min-h-[max(100svh,460px)] text-white`}>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-gold-500 mb-2.5 [text-shadow:0_1px_10px_rgba(0,0,0,.35)]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-white/85 mb-2.5 [text-shadow:0_1px_10px_rgba(0,0,0,.35)]">
             UCSD Center for Energy Research (CER)
           </p>
           <h1 id="hero-heading" className="text-balance text-[clamp(1.9rem,1.1rem+3.4vw,3.4rem)] leading-[1.1] font-bold mb-2.5 max-w-[19ch] [text-shadow:0_2px_18px_rgba(0,0,0,.3)]">
@@ -123,7 +114,7 @@ export default function HomeClient() {
       </section>
 
       {/* Explore the data */}
-      <section aria-labelledby="explore-heading">
+      <section aria-labelledby="explore-heading" className="pt-11 first:pt-2">
         <div className={PAGE_CONTAINER_CLASS}>
           <SectionHeading id="explore-heading">Explore the data</SectionHeading>
 
@@ -134,7 +125,7 @@ export default function HomeClient() {
             title="EV Sales Rankings (Top 10 Countries)"
             subtitle="Ranking reflects annual new EV registrations by country. Drag the slider to see how the top 10 reorders and rescales by year. Hover any bar for exact values."
             minHeightClassName="min-h-64 sm:min-h-125"
-            source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast uses IEA's Stated Policies Scenario (STEPS) projections."
+            source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
             href="/ev-forecast/#ev-sales-by-country"
             linkText="Open the full ranking explorer"
             paddingClassName="pt-[26px] pb-10"
@@ -187,7 +178,7 @@ export default function HomeClient() {
       </section>
 
       {/* Project goals */}
-      <section aria-labelledby="project-goals-heading">
+      <section aria-labelledby="project-goals-heading" className="pt-11 first:pt-2">
         <div className={PAGE_CONTAINER_CLASS}>
           <SectionHeading id="project-goals-heading">Project goals</SectionHeading>
           <div className="pb-12">

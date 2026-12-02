@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useMemo, memo } from "rea
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
 import { fmtEvSales, fmtEvSalesAxis, dn, AGGREGATES } from "@/lib/data";
-import { useContainerSize, useReportValue, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH, pointerToYear, SINGLE_SERIES_LINE_COLOR, leftAlignYAxisLabels } from "@/lib/ui-utils";
+import { useContainerSize, useReportValue, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, drawLeaderCallout, useEvForecastBoundary, FORECAST_DASH, pointerToYear, SINGLE_SERIES_LINE_COLOR, leftAlignYAxisLabels } from "@/lib/ui-utils";
 import Select from "@/components/ui/Select";
 
 const EV_TREND_COLOR = SINGLE_SERIES_LINE_COLOR;
@@ -69,7 +69,7 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
     svg.selectAll("*").remove();
 
     const totalW = containerWidth;
-    const margin = { top: 16, right: 24, bottom: 32, left: containerWidth < 380 ? 44 : 60 };
+    const margin = { top: 16, right: containerWidth < 380 ? 50 : 70, bottom: 32, left: containerWidth < 380 ? 44 : 60 };
     const totalH = containerWidth < 480 ? 240 : 300;
     const width = totalW - margin.left - margin.right;
     const height = totalH - margin.top - margin.bottom;
@@ -118,6 +118,11 @@ function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
       if (!row) return;
       drawTickDot(g, x(yr), y(row.ev_sales), EV_TREND_COLOR);
     });
+
+    const lastPoint = byYear.get(maxYear);
+    if (lastPoint) {
+      drawLeaderCallout(g, x(maxYear) + 8, y(lastPoint.ev_sales), EV_TREND_COLOR, fmtEvSales(lastPoint.ev_sales), margin.right - 12);
+    }
 
     g.append("g").attr("class", "chart-axis").attr("transform", `translate(0,${height})`)
       .call(d3.axisBottom(x).tickFormat(d3.format("d")).ticks(containerWidth < 380 ? 4 : 6));

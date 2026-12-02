@@ -13,7 +13,7 @@ export const SAFE_AREA_PR = "pr-[max(20px,env(safe-area-inset-right,0px))]";
 export const SAFE_AREA_RIGHT_INSET_CLASS = "right-[max(20px,env(safe-area-inset-right,0px))]";
 
 // Centered 860px column with safe-area-aware side padding, shared by the home page
-// sections and the footer.
+// sections, the footer, and the About page's hero/body (via PageHero's containerClassName).
 export const PAGE_CONTAINER_CLASS = `max-w-[860px] mx-auto ${SAFE_AREA_PL} ${SAFE_AREA_PR}`;
 
 // Centered 1060px column, shared by PageHero and each redesigned page's body wrapper so

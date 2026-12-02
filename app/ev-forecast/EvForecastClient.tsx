@@ -25,9 +25,8 @@ function EvForecastHeader() {
   return (
     <PageHero title="EV Forecast">
       Historical battery electric vehicle (BEV) sales from 2010 across 50+ countries.
-      The Rankings and Trend charts use the International Energy Agency&apos;s (IEA)
-      Stated Policies Scenario (STEPS) projections through 2035, while the Projections
-      chart uses CER&apos;s own independent S-curve model. This page tracks which
+      Every chart&apos;s forecast through 2035 uses the same model, a logistic S-curve
+      fit by CER to each country&apos;s own historical sales. This page tracks which
       countries are leading the worldwide acceleration in BEV adoption, and how fast
       that shift is expected to continue.
     </PageHero>
@@ -85,7 +84,7 @@ export default function EvForecastClient() {
           id="ev-sales-by-country"
           title="EV Sales Rankings (Top 20 Countries)"
           subtitle="Ranking reflects annual new EV registrations by country. Drag the slider to see how the top 20 reorders and rescales by year. Hover any bar for exact values."
-          source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast uses IEA's Stated Policies Scenario (STEPS) projections."
+          source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
           statPanel={
             <div className={STAT_PANEL_CLASS}>
               <RankingsStatCells stats={rankingsStats} />
@@ -140,7 +139,7 @@ export default function EvForecastClient() {
           id="ev-sales-over-time"
           title="EV Sales Over Time"
           subtitle="Pick a country to see its EV sales history and projected growth through 2035."
-          source="IEA Global EV Outlook 2025 for recorded sales. The forecast uses IEA's Stated Policies Scenario (STEPS) projections."
+          source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
           statPanel={
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>

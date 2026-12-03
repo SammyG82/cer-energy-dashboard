@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { fetchEvSales, fetchEvData, fetchOilForecast } from "@/lib/data";
 import { useDataFetch, PAGE_CONTAINER_CLASS, SAFE_AREA_PR, SAFE_AREA_RIGHT_INSET_CLASS } from "@/lib/ui-utils";
+import { OIL_TRADE_DATABASE_NAME } from "@/lib/site";
 import type { OilRow, EvRow } from "@/lib/data";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import LoadingPlaceholder from "@/components/ui/LoadingPlaceholder";
@@ -162,7 +163,7 @@ export default function HomeClient() {
             title="Oil Explorer (Top 5 Importers)"
             subtitle="Recorded trade volumes through 2023, with modeled forecasts to 2030."
             minHeightClassName="min-h-60"
-            source="IEA Oil Information Database. Forecast via log-ARIMA (an autoregressive integrated moving average model), grid-searched over (p,d,q); dashed from 2023 on. The full explorer shows each country's 95% confidence band alongside its forecast."
+            source={`IEA ${OIL_TRADE_DATABASE_NAME}. Forecast via log-ARIMA (an autoregressive integrated moving average model), grid-searched over (p,d,q); dashed from 2023 on. The full explorer shows each country's 95% confidence band alongside its forecast.`}
             href="/ev-gdp-impact/#oil-import-forecasts"
             linkText="Open the full oil explorer"
           >

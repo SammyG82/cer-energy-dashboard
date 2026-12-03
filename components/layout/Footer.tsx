@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PAGE_CONTAINER_CLASS } from "@/lib/ui-utils";
+import { OIL_TRADE_DATABASE_NAME } from "@/lib/site";
 
 const footerLinkClasses = "text-xs text-muted underline decoration-muted/35 hover:text-navy-600 hover:decoration-navy-600/40 underline-offset-[2px] transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 rounded focus:ring-slate-500 focus:ring-offset-white";
 
@@ -20,7 +21,7 @@ export default function Footer() {
           </p>
         </div>
         <p className="text-xs text-muted max-w-[62ch] mt-1">
-          <span className="font-bold text-neutral-900">Data sources.</span>{" "}International Energy Agency (IEA) Oil Information Database (1971–2023) and Global EV Outlook 2025; crude oil prices from the US Energy Information Administration (EIA) and Energy Institute, inflation-adjusted using the US Bureau of Labor Statistics consumer price index; World Bank GDP (2023).
+          <span className="font-bold text-neutral-900">Data sources.</span>{" "}International Energy Agency (IEA) {OIL_TRADE_DATABASE_NAME} (1971–2023) and Global EV Outlook 2025; crude oil prices from the US Energy Information Administration (EIA) via FRED (Federal Reserve Economic Data), inflation-adjusted using International Monetary Fund (IMF) consumer price data; World Bank GDP (2023).
         </p>
         <nav className="flex flex-col gap-0.5 mt-0.5" aria-label="Footer links">
           <Link href="/about/" className={footerLinkClasses}>

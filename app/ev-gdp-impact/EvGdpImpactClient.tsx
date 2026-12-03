@@ -6,6 +6,7 @@ import { fetchEvData, fetchGdpMeta, fetchOilPrices, fetchOilForecast, fetchNetTr
 import type { EvRow, GdpMeta, OilPriceRow, OilRow } from "@/lib/data";
 import type { PresetItem } from "@/components/ui/RegionPicker";
 import { OIL_IMPORT_PRESETS } from "@/lib/oil-presets";
+import { OIL_TRADE_DATABASE_NAME } from "@/lib/site";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import LoadingPlaceholder from "@/components/ui/LoadingPlaceholder";
 import StatCard from "@/components/ui/StatCard";
@@ -212,7 +213,7 @@ export default function EvGdpImpactClient() {
           id="historical-oil-prices"
           title="Historical Oil Prices"
           subtitle="Brent and WTI (West Texas Intermediate) crude prices since 1986, shown nominal and adjusted for inflation to 2024 dollars. Hover to see prices for any year."
-          source="Brent and WTI spot prices from the EIA and Energy Institute, averaged to annual figures. Dashed lines restate each year in 2024 dollars using the US Bureau of Labor Statistics consumer price index (BLS CPI-U), 1986 to 2026."
+          source="Brent and WTI spot prices from the EIA, retrieved via FRED (Federal Reserve Economic Data) and averaged to annual figures. Dashed lines restate each year in 2024 dollars using International Monetary Fund (IMF) consumer price data, 1986 to 2026."
           statPanel={
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>
@@ -261,7 +262,7 @@ export default function EvGdpImpactClient() {
           id="oil-import-forecasts"
           title="Oil Trade Explorer"
           subtitle="Compare oil imports, exports, and net trade by country, with modeled forecasts through 2030. Switch datasets or country groups above. Hover for exact values."
-          source="IEA Oil Information Database. The forecast uses log-ARIMA (an autoregressive integrated moving average model) fitted per country, grid-searched over (p,d,q), with a 95% confidence interval shown as the shaded band around each forecast line."
+          source={`IEA ${OIL_TRADE_DATABASE_NAME}. The forecast uses log-ARIMA (an autoregressive integrated moving average model) fitted per country, grid-searched over (p,d,q), with a 95% confidence interval shown as the shaded band around each forecast line.`}
           statPanel={
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>

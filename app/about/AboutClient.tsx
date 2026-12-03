@@ -4,6 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import DataSourceCard from "@/components/ui/DataSourceCard";
 import PageHero from "@/components/ui/PageHero";
 import { PAGE_CONTAINER_CLASS } from "@/lib/ui-utils";
+import { OIL_TRADE_DATABASE_NAME } from "@/lib/site";
 
 const methodologyTopics = [
   {
@@ -38,7 +39,7 @@ const dataSources = [
     metaRows: [
       { label: "Coverage", value: "1986–2026, annual" },
       { label: "Unit", value: "USD per barrel" },
-      { label: "Source", value: "US Energy Information Administration (EIA) & Energy Institute" },
+      { label: "Source", value: "US Energy Information Administration (EIA), via FRED (Federal Reserve Economic Data)" },
       { label: "License", value: "Public domain" },
     ],
     files: ["oil_prices.json"],
@@ -55,7 +56,7 @@ const dataSources = [
     files: ["gdp_country_meta.json"],
   },
   {
-    title: "IEA Oil Trade Database",
+    title: `IEA ${OIL_TRADE_DATABASE_NAME}`,
     description: "Oil import, export, and net trade volumes by country, used by the Oil Trade Explorer on the EV Impact page.",
     metaRows: [
       { label: "Coverage", value: "1971–2023 recorded, forecast through 2030" },
@@ -136,7 +137,7 @@ export default function AboutClient() {
           </p>
           <div className="mt-5 border border-neutral-300 bg-neutral-50 p-[16px_18px] max-w-[640px]">
             <p className="italic text-[13px] leading-[1.65] text-neutral-700">
-              UCSD Center for Energy Research, CER Energy Dashboard. Built on data from the International Energy Agency, the US Energy Information Administration, the Energy Institute, the US Bureau of Labor Statistics, and the World Bank.
+              UCSD Center for Energy Research, CER Energy Dashboard. Built on data from the International Energy Agency, the US Energy Information Administration, the International Monetary Fund, and the World Bank.
             </p>
           </div>
         </section>

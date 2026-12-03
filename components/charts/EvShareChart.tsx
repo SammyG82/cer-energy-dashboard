@@ -1,16 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useMemo, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
-import { fmtEvSales, COUNTRY_COLORS, dn, AGGREGATES } from "@/lib/data";
-import { tooltipStyle, useContainerSize, useEvForecastBoundary, CHART_TEXT, GRID_STROKE } from "@/lib/ui-utils";
+import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
+import { tooltipStyle, useContainerSize, useEvForecastBoundary, CHART_TEXT, GRID_STROKE, RANK_COLORS, colorForRank, INK, STAT_BAR_CLASS, leftAlignYAxisLabels } from "@/lib/ui-utils";
 import ForecastBadge from "@/components/ui/ForecastBadge";
-import StatCard from "@/components/ui/StatCard";
+import RankedLegend from "@/components/ui/RankedLegend";
+import RankingsStatCells, { type RankingsStats } from "@/components/ui/RankingsStatCells";
+import { ForecastStatusRow } from "@/components/ui/PreviewTooltip";
 
 interface Props {
   data: EvRow[];
   preview?: boolean;
+  /** Suppresses the internal stat row so a parent page can render it elsewhere (see onStatsChange). */
+  hideStatsRow?: boolean;
+  onStatsChange?: (stats: RankingsStats) => void;
 }
 
 interface Tooltip {
@@ -18,14 +23,11 @@ interface Tooltip {
   sales: number;
   sharePct: number;
   rank: number;
-  isAggregate?: boolean;
 }
 
-const DEFAULT_COLOR = "#94a3b8";
-const EU27_OPACITY = 0.15;
-const BAR_OPACITY = 0.85;
+const BAR_OPACITY = 1;
 
-export default function EvShareChart({ data, preview = false }: Props) {
+function EvShareChart({ data, preview = false, hideStatsRow = false, onStatsChange }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { width: containerWidth, height: containerHeight } = useContainerSize(containerRef);
@@ -50,6 +52,8 @@ export default function EvShareChart({ data, preview = false }: Props) {
     setTooltipPos(null);
   }, [year, data, containerWidth]);
 
+  // AGGREGATES (EU27, World, Rest of the world, Central and South America) are excluded here —
+  // this chart only ever shows individual countries, not regional aggregates.
   const filtered = useMemo(
     () => data
       .filter((d) => d.year === year && !AGGREGATES.has(d.region_country))
@@ -58,30 +62,37 @@ export default function EvShareChart({ data, preview = false }: Props) {
     [data, year, topN]
   );
 
-  // EU27 injected separately so it appears in its natural rank position without
-  // being counted in the stat card totals (it overlaps with individual EU countries).
-  const eu27Row = useMemo(
-    () => data.find((d) => d.year === year && d.region_country === "EU27") ?? null,
-    [data, year]
-  );
-
-  const displayRows = useMemo(() => {
-    if (!eu27Row) return filtered;
-    return [...filtered, eu27Row].sort((a, b) => b.ev_sales - a.ev_sales);
-  }, [filtered, eu27Row]);
-
-  // total intentionally excludes EU27 — it overlaps with individual EU country bars
   const total = useMemo(() => d3.sum(filtered, (d) => d.ev_sales), [filtered]);
 
   const displayNameMap = useMemo(
-    () => new Map(displayRows.map((d) => [d.region_country, dn(d.region_country)])),
-    [displayRows]
+    () => new Map(filtered.map((d) => [d.region_country, dn(d.region_country)])),
+    [filtered]
   );
 
   const forecastBoundary = useEvForecastBoundary(data);
 
+  // Memoized so RankedLegend's own entries prop stays referentially stable across renders
+  // that don't actually change the ranking (e.g. every pointermove while hovering the
+  // chart) — it does a DOM measurement pass whenever entries changes identity, which a
+  // fresh array literal on every render would retrigger needlessly.
+  const legendEntries = useMemo(() => [
+    { key: "1", label: "#1 (leader)", color: colorForRank(1) },
+    ...(filtered.length >= 2 ? [{ key: "2", label: "#2", color: colorForRank(2) }] : []),
+    ...(filtered.length >= 3 ? [{ key: "3", label: "#3", color: colorForRank(3) }] : []),
+    ...(filtered.length >= 4 ? [{ key: "4+", label: `#4–${Math.min(RANK_COLORS.length, topN, filtered.length)} (shading fades by rank)`, color: colorForRank(4), colorEnd: colorForRank(Math.min(RANK_COLORS.length, topN, filtered.length)) }] : []),
+    // Shading stops fading past RANK_COLORS' last entry, so anything beyond that rank
+    // shares one shade with rank RANK_COLORS.length rather than fading further.
+    ...(Math.min(topN, filtered.length) > RANK_COLORS.length ? [{
+      key: "overflow",
+      label: Math.min(topN, filtered.length) === RANK_COLORS.length + 1
+        ? `#${RANK_COLORS.length + 1} (same shade)`
+        : `#${RANK_COLORS.length + 1}–${Math.min(topN, filtered.length)} (same shade)`,
+      color: colorForRank(RANK_COLORS.length + 1),
+    }] : []),
+  ], [filtered.length, topN]);
+
   useEffect(() => {
-    if (!svgRef.current || !containerRef.current || !displayRows.length || containerWidth === 0) return;
+    if (!svgRef.current || !containerRef.current || !filtered.length || containerWidth === 0) return;
 
     const prev = prevSvgParamsRef.current;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -93,19 +104,19 @@ export default function EvShareChart({ data, preview = false }: Props) {
 
     const totalW = containerWidth;
     const isNarrow = containerWidth < 420;
-    const margin = { top: 8, right: isNarrow ? 46 : 52, bottom: 8, left: isNarrow ? 95 : (preview ? 105 : 115) };
-    const axisFontSize = isNarrow ? "10px" : "11px";
+    const margin = { top: 8, right: isNarrow ? 46 : 52, bottom: 8, left: isNarrow ? 117 : (preview ? 127 : 137) };
+    const axisFontSize = "10.5px";
     const barH = 28;
     const gap = 4;
-    const height = displayRows.length * (barH + gap);
+    const height = filtered.length * (barH + gap);
     const width = totalW - margin.left - margin.right;
 
     svg.attr("width", totalW).attr("height", height + margin.top + margin.bottom);
     const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
 
-    const x = d3.scaleLinear().domain([0, d3.max(displayRows, (d) => d.ev_sales) ?? 1]).range([0, width]);
+    const x = d3.scaleLinear().domain([0, d3.max(filtered, (d) => d.ev_sales) ?? 1]).range([0, width]);
     const y = d3.scaleBand()
-      .domain(displayRows.map((d) => displayNameMap.get(d.region_country) ?? dn(d.region_country)))
+      .domain(filtered.map((d) => displayNameMap.get(d.region_country) ?? dn(d.region_country)))
       .range([0, height])
       .padding(0.15);
 
@@ -118,55 +129,65 @@ export default function EvShareChart({ data, preview = false }: Props) {
       .attr("y1", 0).attr("y2", height)
       .attr("stroke", GRID_STROKE).attr("stroke-dasharray", "3").attr("opacity", 0.6);
 
-    const euColor = COUNTRY_COLORS["EU27"] ?? "#003399";
+    const rankMap = new Map(filtered.map((r, i) => [r.region_country, i + 1]));
+    const rankByDisplay = new Map(filtered.map((d) => [displayNameMap.get(d.region_country) ?? dn(d.region_country), rankMap.get(d.region_country) ?? null]));
+
+    g.selectAll(".rank-label")
+      .data(filtered)
+      .enter()
+      .append("text")
+      .attr("class", "rank-label")
+      .attr("x", -margin.left + 6)
+      .attr("y", (d) => (y(displayNameMap.get(d.region_country) ?? dn(d.region_country)) ?? 0) + y.bandwidth() / 2)
+      .attr("dy", "0.35em")
+      .attr("font-size", axisFontSize)
+      .attr("font-variant-numeric", "tabular-nums")
+      .attr("fill", CHART_TEXT)
+      .attr("pointer-events", "none")
+      .text((d) => {
+        const r = rankMap.get(d.region_country);
+        return r ? String(r).padStart(2, "0") : "";
+      });
 
     const barsSel = g.selectAll<SVGRectElement, EvRow>(".bar")
-      .data(displayRows)
+      .data(filtered)
       .enter()
       .append("rect")
       .attr("class", "bar")
       .attr("x", 0)
       .attr("y", (d) => y(displayNameMap.get(d.region_country) ?? dn(d.region_country)) ?? 0)
       .attr("height", y.bandwidth())
-      .attr("rx", 3)
-      .attr("fill", (d) => d.region_country === "EU27" ? euColor : (COUNTRY_COLORS[d.region_country] ?? DEFAULT_COLOR))
-      .attr("fill-opacity", (d) => d.region_country === "EU27" ? EU27_OPACITY : BAR_OPACITY)
-      .attr("stroke", (d) => d.region_country === "EU27" ? euColor : "none")
-      .attr("stroke-width", (d) => d.region_country === "EU27" ? 2 : 0)
+      .attr("rx", 2)
+      .attr("fill", (d) => colorForRank(rankMap.get(d.region_country) ?? RANK_COLORS.length))
+      .attr("fill-opacity", BAR_OPACITY)
       .attr("width", 0);
 
-    const rankMap = new Map(filtered.map((r, i) => [r.region_country, i + 1]));
-
-    const resetBarOpacities = (nonEuOpacity: number, eu27Opacity: number) => {
-      barsSel
-        .attr("fill-opacity", (d) => d.region_country === "EU27" ? eu27Opacity : nonEuOpacity)
-        .attr("stroke", (d) => d.region_country === "EU27" ? euColor : "none")
-        .attr("stroke-width", (d) => d.region_country === "EU27" ? 2 : 0);
+    const resetBarOpacities = (opacity: number) => {
+      barsSel.attr("fill-opacity", opacity).attr("stroke", "none").attr("stroke-width", 0);
     };
 
     let activeBar: string | null = null;
     barsSel
       .attr("tabindex", "0")
       .attr("role", "img")
-      .attr("aria-label", (d) => `${dn(d.region_country)}: ${fmtEvSales(d.ev_sales)} vehicles`)
+      .attr("aria-label", (d) => `${dn(d.region_country)}, ${fmtEvSales(d.ev_sales)} vehicles`)
       .on("pointermove", function (event, d) {
-        const isEU = d.region_country === "EU27";
         if (activeBar !== d.region_country) {
           activeBar = d.region_country;
-          resetBarOpacities(0.3, 0.08);
+          resetBarOpacities(0.3);
           d3.select(this)
-            .attr("fill-opacity", isEU ? 0.3 : 1.0)
-            .attr("stroke", "#1e293b")
-            .attr("stroke-width", isEU ? 2 : 1.5);
-          const rank = isEU ? 0 : (rankMap.get(d.region_country) ?? 0);
-          setTooltip({ country: dn(d.region_country), sales: d.ev_sales, sharePct: total > 0 ? (d.ev_sales / total) * 100 : 0, rank, isAggregate: isEU });
+            .attr("fill-opacity", 1.0)
+            .attr("stroke", INK)
+            .attr("stroke-width", 1.5);
+          const rank = rankMap.get(d.region_country) ?? 0;
+          setTooltip({ country: dn(d.region_country), sales: d.ev_sales, sharePct: total > 0 ? (d.ev_sales / total) * 100 : 0, rank });
         }
         const [mx, my] = d3.pointer(event, containerRef.current);
         setTooltipPos({ x: mx, y: my });
       })
       .on("pointerleave", function () {
         activeBar = null;
-        resetBarOpacities(BAR_OPACITY, EU27_OPACITY);
+        resetBarOpacities(BAR_OPACITY);
         setTooltip(null);
         setTooltipPos(null);
       })
@@ -175,9 +196,8 @@ export default function EvShareChart({ data, preview = false }: Props) {
         const rect = (this as SVGRectElement).getBoundingClientRect();
         const containerRect = containerRef.current?.getBoundingClientRect();
         if (containerRect) {
-          const isEU27 = d.region_country === "EU27";
-          const rank = isEU27 ? 0 : (rankMap.get(d.region_country) ?? 0);
-          setTooltip({ country: dn(d.region_country), sales: d.ev_sales, sharePct: total > 0 ? (d.ev_sales / total) * 100 : 0, rank, isAggregate: isEU27 });
+          const rank = rankMap.get(d.region_country) ?? 0;
+          setTooltip({ country: dn(d.region_country), sales: d.ev_sales, sharePct: total > 0 ? (d.ev_sales / total) * 100 : 0, rank });
           setTooltipPos({ x: rect.right - containerRect.left + 8, y: rect.top - containerRect.top + rect.height / 2 });
         }
       })
@@ -193,7 +213,7 @@ export default function EvShareChart({ data, preview = false }: Props) {
       .attr("width", (d) => x(d.ev_sales));
 
     g.selectAll(".bar-label")
-      .data(displayRows)
+      .data(filtered)
       .enter()
       .append("text")
       .attr("class", "bar-label")
@@ -201,7 +221,8 @@ export default function EvShareChart({ data, preview = false }: Props) {
       .attr("y", (d) => (y(displayNameMap.get(d.region_country) ?? dn(d.region_country)) ?? 0) + y.bandwidth() / 2)
       .attr("dy", "0.35em")
       .attr("font-size", axisFontSize)
-      .attr("fill", CHART_TEXT)
+      .attr("font-weight", (d) => rankMap.get(d.region_country) === 1 ? "700" : "400")
+      .attr("fill", (d) => rankMap.get(d.region_country) === 1 ? colorForRank(1) : CHART_TEXT)
       .attr("opacity", animate ? 0 : 1)
       .attr("pointer-events", "none")
       .text((d) => fmtEvSales(d.ev_sales))
@@ -209,43 +230,48 @@ export default function EvShareChart({ data, preview = false }: Props) {
       .attr("x", (d) => x(d.ev_sales) + 5)
       .attr("opacity", 1);
 
-    g.append("g")
+    const yAxis = g.append("g")
       .attr("class", "chart-axis")
       .call(d3.axisLeft(y).tickSize(0))
-      .call((ax) => ax.select(".domain").remove())
-      .selectAll<SVGTextElement, string>("text")
-      .attr("dx", -6)
+      .call((ax) => ax.select(".domain").remove());
+    leftAlignYAxisLabels(yAxis, margin.left - 28);
+    yAxis.selectAll<SVGTextElement, string>("text")
       .style("font-size", axisFontSize)
-      .each(function (countryDisplay) {
-        if (countryDisplay !== dn("EU27")) return;
-        d3.select(this)
-          .append("tspan")
-          .attr("dy", "-1px")
-          .attr("dx", "1px")
-          .attr("font-size", "14px")
-          .attr("aria-hidden", "true")
-          .text("*");
+      .style("font-weight", (countryDisplay) => {
+        const r = rankByDisplay.get(countryDisplay);
+        return r !== null && r !== undefined && r <= 3 ? "700" : "400";
       });
-
-  }, [displayRows, preview, containerWidth, total]);
+  }, [filtered, preview, containerWidth, total]);
 
   const leader = filtered[0];
 
   const ariaLabel = useMemo(() => {
-    if (!leader) return "EV sales rankings: no data available.";
+    if (!leader) return "EV sales rankings, no data available.";
     const projected = year >= forecastBoundary ? "Projected " : "";
-    const eu27Note = eu27Row ? ` EU regional total: ${fmtEvSales(eu27Row.ev_sales)}.` : "";
-    return `${projected}EV sales rankings for ${year}: ${dn(leader.region_country)} leads with ${fmtEvSales(leader.ev_sales)} vehicles. Top ${topN} countries combined: ${fmtEvSales(total)}.${eu27Note}`;
-  }, [year, forecastBoundary, leader, topN, total, eu27Row]);
+    return `${projected}EV sales rankings for ${year}. ${dn(leader.region_country)} leads with ${fmtEvSales(leader.ev_sales)} vehicles. Top ${topN} countries combined, ${fmtEvSales(total)}.`;
+  }, [year, forecastBoundary, leader, topN, total]);
 
   const isProjected = year >= forecastBoundary;
 
+  // useLayoutEffect, not useEffect: this fires synchronously after DOM mutation but
+  // before the browser paints, so a parent side panel commits its new values in the
+  // same paint as the chart — useEffect would let the panel paint one frame behind.
+  // Deps list the object's primitive fields, not the object literal itself, so this
+  // doesn't refire every render from a fresh object identity. EvTrendChart's onStatsChange
+  // effect has this identical shape, and stays inline for the same reason this one does:
+  // a shared hook would hide that per-field deps array. Charts that just forward an
+  // already-stable value (no object literal built inline) use useReportValue in
+  // lib/ui-utils.ts instead.
+  useLayoutEffect(() => {
+    onStatsChange?.({ total, leader, topN, isProjected });
+  }, [total, leader?.region_country, leader?.ev_sales, topN, isProjected, onStatsChange]);
+
   const yearSlider = years.length > 0 ? (
-    <div className="flex flex-col gap-1.5">
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-slate-400">Year</span>
-        <span className="ml-auto text-sm font-mono font-bold w-10 text-right text-teal-600">{year}</span>
-        <ForecastBadge isForecast={isProjected} />
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center gap-2.5">
+        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-muted">Year</span>
+        <span className="ml-auto text-sm tabular-nums font-bold w-10 text-right text-navy-600">{year}</span>
+        <ForecastBadge isForecast={isProjected} swatch="none" />
       </div>
       <input
         type="range"
@@ -264,15 +290,15 @@ export default function EvShareChart({ data, preview = false }: Props) {
     <div className="flex flex-col gap-4">
       {yearSlider}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <StatCard size="xl" label={`${isProjected ? "Projected " : ""}Total Sales of Top ${topN}`} value={fmtEvSales(total)} accent="blue" />
-        <StatCard size="xl" label={`${isProjected ? "Projected " : ""}Leader`} value={leader ? dn(leader.region_country) : "—"} accent="teal" />
-        <StatCard size="xl" label={`${isProjected ? "Projected " : ""}Leader Share of Top ${topN}`} value={leader && total ? ((leader.ev_sales / total) * 100).toFixed(0) + "%" : "—"} accent="amber" />
-      </div>
+      {!hideStatsRow && (
+        <div className={`grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-x-0 sm:divide-x ${STAT_BAR_CLASS}`}>
+          <RankingsStatCells stats={{ total, leader, topN, isProjected }} />
+        </div>
+      )}
 
       <div ref={containerRef} className="w-full relative" style={{ touchAction: "manipulation" }}>
-        {displayRows.length === 0 ? (
-          <div className="flex items-center justify-center py-16 rounded-xl border border-slate-200 text-slate-400">
+        {filtered.length === 0 ? (
+          <div className="flex items-center justify-center py-16 border border-neutral-300 text-muted">
             <span className="text-sm">No data available for {year}.</span>
           </div>
         ) : (
@@ -281,35 +307,29 @@ export default function EvShareChart({ data, preview = false }: Props) {
         {tooltip && tooltipPos && (
           <div
             aria-hidden="true"
-            className="absolute rounded-xl px-4 py-3 flex flex-col gap-1 pointer-events-none min-w-36 shadow-sm border bg-white border-slate-200"
+            className="absolute px-2.5 py-2 min-w-34.5 pointer-events-none border bg-white border-neutral-300 text-xs leading-normal"
             style={tooltipStyle(tooltipPos.x, tooltipPos.y, containerWidth, containerHeight, 110)}
           >
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-bold text-sm text-slate-800">{tooltip.country}</span>
-              <div className="flex items-center gap-1.5">
-                {tooltip.isAggregate && (
-                  <span className="text-xs px-2 py-0.5 rounded font-medium bg-blue-100 text-blue-700">Aggregate</span>
-                )}
-                {!tooltip.isAggregate && (
-                  <span className="text-xs px-2 py-0.5 rounded font-medium bg-slate-100 text-slate-500">#{tooltip.rank}</span>
-                )}
-              </div>
+            <div className="font-bold mb-1 text-neutral-900">{tooltip.country}</div>
+            <ForecastStatusRow isForecast={isProjected} />
+            <div className="flex items-center gap-1.5 text-muted">
+              Rank <b className="ml-auto text-neutral-900 font-bold pl-2.5 tabular-nums">#{tooltip.rank}</b>
             </div>
-            <p className="font-bold text-base mt-0.5 text-blue-600">
-              {fmtEvSales(tooltip.sales)} <span className="text-xs font-normal text-slate-400">vehicles</span>
-            </p>
-            {tooltip.isAggregate ? (
-              <p className="text-xs text-slate-400">
-                Regional aggregate — overlaps with individual EU countries shown
-              </p>
-            ) : (
-              <p className="text-xs text-slate-400">
-                {tooltip.sharePct.toFixed(1)}% of top {topN} countries' combined sales
-              </p>
-            )}
+            <div className="flex items-center gap-1.5 text-muted">
+              Sales <b className="ml-auto text-neutral-900 font-bold pl-2.5 tabular-nums">{fmtEvSales(tooltip.sales)} vehicles</b>
+            </div>
+            <div className="text-[11px] text-muted mt-1.5 pt-1.5 border-t border-neutral-200">
+              {tooltip.sharePct.toFixed(1)}% of top {topN} combined
+            </div>
           </div>
         )}
       </div>
+
+      {filtered.length > 0 && (
+        <RankedLegend entries={legendEntries} />
+      )}
     </div>
   );
 }
+
+export default memo(EvShareChart);

@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { SAFE_AREA_PL, SAFE_AREA_PR } from "@/lib/ui-utils";
 
 function headerButtonClasses(isTransparent: boolean): string {
-  return `py-3 rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+  return `p-3 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${
     isTransparent
-      ? "bg-white/10 border-white/30 text-white hover:bg-white/20 focus:ring-white focus:ring-offset-black"
-      : "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200 focus:ring-slate-500 focus:ring-offset-white"
+      ? "text-white hover:text-white/80 focus:ring-white focus:ring-offset-black"
+      : "text-neutral-700 hover:text-navy-700 focus:ring-slate-500 focus:ring-offset-white"
   }`;
 }
 
@@ -26,20 +27,39 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    setIsScrolled(window.scrollY > 10);
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 10);
-          ticking = false;
-        });
+    // Measures the hero's actual rendered height rather than innerHeight, so the
+    // threshold stays matched to the hero's own fade-to-white gradient even when
+    // the hero's min-h-[max(100svh,460px)] floor kicks in on short viewports.
+    // Cached and only recomputed on resize — the hero's height can't change from
+    // scrolling, so re-querying it on every scroll frame would force a layout read
+    // for no reason.
+    let threshold = (document.getElementById("site-hero")?.offsetHeight ?? window.innerHeight) * 0.8;
+    // Runs fn on the next animation frame, skipping any call that arrives while one is
+    // already pending — shared by the scroll and resize listeners below.
+    const rafThrottle = (fn: () => void) => {
+      let ticking = false;
+      return () => {
+        if (ticking) return;
+        requestAnimationFrame(() => { fn(); ticking = false; });
         ticking = true;
-      }
+      };
     };
+    const updateThreshold = rafThrottle(() => {
+      threshold = (document.getElementById("site-hero")?.offsetHeight ?? window.innerHeight) * 0.8;
+      setIsScrolled(window.scrollY > threshold);
+    });
+    setIsScrolled(window.scrollY > threshold);
+    const onScroll = rafThrottle(() => setIsScrolled(window.scrollY > threshold));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", updateThreshold);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updateThreshold);
+    };
+    // Re-measure on pathname change: the hero only exists on "/", so a mount on another
+    // route falls back to window.innerHeight and must recompute once a client-side nav
+    // lands on the home page and the real hero element exists.
+  }, [pathname]);
 
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
@@ -93,21 +113,21 @@ export default function Header() {
         className={`motion-safe:transition-all motion-safe:duration-300 ${
           isTransparent
             ? ""
-            : "bg-white border-b border-slate-200"
+            : "bg-white border-b border-neutral-200"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
+        <div className={`${SAFE_AREA_PL} ${SAFE_AREA_PR} py-4 flex items-center gap-7`}>
           {/* Logo */}
           <Link
             href="/"
-            aria-label={pathname === "/" ? "CER Energy Dashboard — scroll to top" : "CER Energy Dashboard — Home"}
+            aria-label={pathname === "/" ? "CER Energy Dashboard, scroll to top" : "CER Energy Dashboard, Home"}
             onClick={(e) => {
               if (pathname === "/") {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className={`flex items-center gap-3 whitespace-nowrap flex-1 lg:flex-none focus:outline-none focus:ring-2 focus:ring-offset-2 rounded ${
+            className={`flex items-center gap-[9px] whitespace-nowrap flex-1 focus:outline-none focus:ring-2 focus:ring-offset-2 rounded ${
               isTransparent
                 ? "focus:ring-white focus:ring-offset-black"
                 : "focus:ring-slate-500 focus:ring-offset-white"
@@ -123,13 +143,13 @@ export default function Header() {
               loading="eager"
               style={isTransparent ? { mixBlendMode: "multiply" } : undefined}
             />
-            <span className={`hidden sm:inline font-light leading-none text-sm sm:text-lg ${isTransparent ? "text-white" : "text-slate-900"}`}>
+            <span className={`hidden sm:inline font-bold leading-none text-[15px] tracking-[-0.01em] ${isTransparent ? "text-white" : "text-neutral-900"}`}>
               Energy Dashboard
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex flex-1 justify-center gap-1.5" aria-label="Primary navigation">
+          <nav className="hidden lg:flex gap-6" aria-label="Primary navigation">
             {nav.map(({ label, href }) => {
               const active = pathname === href;
               return (
@@ -137,14 +157,14 @@ export default function Header() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-sm font-medium px-4 py-1.5 rounded-full border transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-offset-2 ${isTransparent ? "focus:ring-offset-black" : "focus:ring-offset-white"} ${
+                  className={`text-sm font-medium pb-0.5 border-b transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-offset-2 ${isTransparent ? "focus:ring-offset-black" : "focus:ring-offset-white"} ${
                     isTransparent
                       ? active
-                        ? "bg-teal-400/25 border-teal-300/50 text-white focus:ring-white"
-                        : "border-transparent text-white/70 hover:text-white hover:bg-white/10 focus:ring-white"
+                        ? "border-white text-white focus:ring-white"
+                        : "border-transparent text-white/70 hover:text-white focus:ring-white"
                       : active
-                      ? "bg-teal-50 border-teal-400/50 text-teal-700 focus:ring-teal-500"
-                      : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-200 focus:ring-slate-500"
+                      ? "border-navy-600 text-neutral-900 focus:ring-slate-500"
+                      : "border-transparent text-muted hover:text-neutral-900 focus:ring-slate-500"
                   }`}
                 >
                   {label}
@@ -154,7 +174,7 @@ export default function Header() {
           </nav>
 
           {/* Right controls */}
-          <div className="flex items-center gap-2 lg:flex-1 justify-end">
+          <div className="flex items-center gap-2 justify-end">
             {/* Hamburger — mobile only */}
             <button
               type="button"
@@ -163,7 +183,7 @@ export default function Header() {
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
-              className={`lg:hidden px-3.5 ${headerButtonClasses(isTransparent)}`}
+              className={`lg:hidden ${headerButtonClasses(isTransparent)}`}
             >
               {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
@@ -173,7 +193,7 @@ export default function Header() {
         {/* Mobile nav — always in DOM so aria-controls always resolves; visibility toggled with hidden */}
         <nav
             id="mobile-nav"
-            className={`lg:hidden px-6 pb-4 flex flex-col gap-1 border-t border-slate-200 ${menuOpen ? "" : "hidden"}`}
+            className={`lg:hidden px-6 pb-4 flex flex-col gap-1 border-t border-neutral-200 ${menuOpen ? "" : "hidden"}`}
             aria-label="Mobile navigation"
           >
             {nav.map(({ label, href }) => {
@@ -183,10 +203,10 @@ export default function Header() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`min-h-11 flex items-center text-sm font-medium px-4 py-3 rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white ${
+                  className={`min-h-11 flex items-center text-sm font-medium px-4 py-3 border-l-2 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white ${
                     active
-                      ? "bg-teal-50 border-teal-400/50 text-teal-700 focus:ring-teal-500"
-                      : "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50 focus:ring-slate-500"
+                      ? "border-l-navy-600 text-neutral-900 focus:ring-slate-500"
+                      : "border-l-transparent text-muted hover:text-neutral-900 hover:bg-neutral-50 focus:ring-slate-500"
                   }`}
                 >
                   {label}

@@ -1,22 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useMemo, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
-import { fmtEvSales, dn, AGGREGATES } from "@/lib/data";
-import { useContainerSize, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH } from "@/lib/ui-utils";
-import ForecastBadge from "@/components/ui/ForecastBadge";
-import ChartLegend from "@/components/ui/ChartLegend";
-import StatCard from "@/components/ui/StatCard";
+import { fmtEvSales, fmtEvSalesAxis, dn, AGGREGATES } from "@/lib/data";
+import { useContainerSize, useReportValue, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, drawLeaderCallout, useEvForecastBoundary, FORECAST_DASH, pointerToYear, SINGLE_SERIES_LINE_COLOR, leftAlignYAxisLabels } from "@/lib/ui-utils";
 import Select from "@/components/ui/Select";
 
-const EV_TREND_COLOR = "#0d9488";
+const EV_TREND_COLOR = SINGLE_SERIES_LINE_COLOR;
 
 interface Props {
   data: EvRow[];
+  onStatsChange?: (stats: TrendStats) => void;
+  /** Reports the pinned detail-panel data so a parent can render it in its own side panel. */
+  onPinnedChange?: (pinned: Pinned | null) => void;
 }
 
-interface Pinned {
+export interface TrendStats {
+  latest: EvRow | null;
+  peak: EvRow | null;
+  cagr: string | null;
+  first: EvRow | null;
+  forecast2030: EvRow | null;
+}
+
+export interface Pinned {
   year: number;
   sales: number;
   yoy: number | null;
@@ -25,7 +33,7 @@ interface Pinned {
 
 const FORECAST_TARGET_YEAR = 2030;
 
-export default function EvTrendChart({ data }: Props) {
+function EvTrendChart({ data, onStatsChange, onPinnedChange }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { width: containerWidth } = useContainerSize(containerRef);
@@ -61,7 +69,7 @@ export default function EvTrendChart({ data }: Props) {
     svg.selectAll("*").remove();
 
     const totalW = containerWidth;
-    const margin = { top: 16, right: 24, bottom: 32, left: containerWidth < 380 ? 44 : 60 };
+    const margin = { top: 16, right: containerWidth < 380 ? 50 : 70, bottom: 32, left: containerWidth < 380 ? 44 : 60 };
     const totalH = containerWidth < 480 ? 240 : 300;
     const width = totalW - margin.left - margin.right;
     const height = totalH - margin.top - margin.bottom;
@@ -90,17 +98,7 @@ export default function EvTrendChart({ data }: Props) {
       .y((d) => y(d.ev_sales))
       .curve(d3.curveMonotoneX);
 
-    const area = d3.area<EvRow>()
-      .x((d) => x(d.year))
-      .y0(height)
-      .y1((d) => y(d.ev_sales))
-      .curve(d3.curveMonotoneX);
-
     if (history.length >= 1) {
-      g.append("path").datum(history)
-        .attr("fill", EV_TREND_COLOR).attr("opacity", 0.08)
-        .attr("d", area);
-
       g.append("path").datum(history)
         .attr("fill", "none").attr("stroke", EV_TREND_COLOR)
         .attr("stroke-width", 2).attr("d", line);
@@ -121,11 +119,17 @@ export default function EvTrendChart({ data }: Props) {
       drawTickDot(g, x(yr), y(row.ev_sales), EV_TREND_COLOR);
     });
 
+    const lastPoint = byYear.get(maxYear);
+    if (lastPoint) {
+      drawLeaderCallout(g, x(maxYear) + 8, y(lastPoint.ev_sales), EV_TREND_COLOR, fmtEvSales(lastPoint.ev_sales), margin.right - 12);
+    }
+
     g.append("g").attr("class", "chart-axis").attr("transform", `translate(0,${height})`)
       .call(d3.axisBottom(x).tickFormat(d3.format("d")).ticks(containerWidth < 380 ? 4 : 6));
 
-    g.append("g").attr("class", "chart-axis")
-      .call(d3.axisLeft(y).tickFormat((v) => fmtEvSales(+v)).ticks(5));
+    const yAxis = g.append("g").attr("class", "chart-axis")
+      .call(d3.axisLeft(y).tickFormat((v) => fmtEvSalesAxis(+v, y.domain()[1])).ticks(5));
+    leftAlignYAxisLabels(yAxis, margin.left);
 
     const crosshair = drawCrosshair(g, height);
 
@@ -134,9 +138,7 @@ export default function EvTrendChart({ data }: Props) {
       .attr("width", width).attr("height", height)
       .attr("fill", "transparent").style("pointer-events", "all")
       .on("pointermove", function (event) {
-        const [mx] = d3.pointer(event);
-        const [xMin, xMax] = x.domain();
-        const year = Math.round(Math.max(xMin, Math.min(xMax, x.invert(mx))));
+        const year = pointerToYear(event, x);
         const currentRow = byYear.get(year);
         if (!currentRow) { crosshair.style("visibility", "hidden"); return; }
         crosshair.style("visibility", "visible").attr("x1", x(year)).attr("x2", x(year));
@@ -158,7 +160,7 @@ export default function EvTrendChart({ data }: Props) {
 
   const historicalRows = useMemo(() => countryData.filter((d) => d.type === "Actual" && d.year <= forecastBoundary), [countryData, forecastBoundary]);
 
-  const { peak, latest, cagr, forecast2030 } = useMemo(() => {
+  const { peak, latest, cagr, first, forecast2030 } = useMemo(() => {
     const peak = historicalRows.length > 0
       ? historicalRows.reduce((best, d) => d.ev_sales > best.ev_sales ? d : best, historicalRows[0])
       : null;
@@ -170,7 +172,7 @@ export default function EvTrendChart({ data }: Props) {
     const cagr = cagrRaw !== null ? (Object.is(cagrRaw, -0) ? "0.0" : cagrRaw.toFixed(1)) : null;
     const candidates2030 = countryData.filter((d) => d.year === FORECAST_TARGET_YEAR);
     const forecast2030 = candidates2030.find((d) => d.type === "Forecast") ?? null;
-    return { peak, latest, cagr, forecast2030 };
+    return { peak, latest, cagr, first, forecast2030 };
   }, [historicalRows, countryData]);
 
   const ariaLabel = useMemo(() => {
@@ -182,49 +184,31 @@ export default function EvTrendChart({ data }: Props) {
     return parts.join(", ") + ".";
   }, [country, latest, cagr, peak, forecast2030]);
 
+  // useLayoutEffect, not useEffect: this fires synchronously after DOM mutation but
+  // before the browser paints, so a parent side panel commits its new values in the
+  // same paint as the chart — useEffect would let the panel paint one frame behind.
+  // Deps list the object's primitive fields, not the object literal itself, so this
+  // doesn't refire every render from a fresh object identity. See EvShareChart's
+  // equivalent effect for why this stays inline instead of using useReportValue.
+  useLayoutEffect(() => {
+    onStatsChange?.({ latest, peak, cagr, first, forecast2030 });
+  }, [latest?.year, latest?.ev_sales, peak?.year, peak?.ev_sales, cagr, first?.year, first?.ev_sales, forecast2030?.ev_sales, onStatsChange]);
+
+  useReportValue(pinned, onPinnedChange);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3 flex-wrap">
-        <label htmlFor="trend-country-select" className="text-xs font-mono uppercase tracking-widest text-slate-400">Country</label>
+        <label htmlFor="trend-country-select" className="text-[11px] font-bold uppercase tracking-[0.06em] text-muted">Country</label>
         <Select id="trend-country-select" value={country} onChange={setCountry} options={countries} displayName={dn} />
       </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <StatCard size="xl" label={`${latest?.year ?? "—"} Sales`} value={latest ? fmtEvSales(latest.ev_sales) : "—"} accent="teal" />
-        <StatCard size="xl" label="Peak Year" value={peak ? String(peak.year) : "—"} accent="blue" />
-        <StatCard size="xl" label="Growth Rate (CAGR)" value={cagr ? `${cagr}%` : "—"} accent="amber" />
-        <StatCard size="xl" label={`${FORECAST_TARGET_YEAR} Forecast`} value={forecast2030 ? fmtEvSales(forecast2030.ev_sales) : "—"} accent="teal" />
-      </div>
-
-      <ChartLegend forecastLabel="IEA STEPS Forecast" />
 
       <div ref={containerRef} className="w-full" style={{ touchAction: "pan-y" }}>
         <svg ref={svgRef} className="w-full" role="img" aria-label={ariaLabel} />
       </div>
 
-      <div className="border rounded-xl overflow-hidden border-slate-200 bg-white">
-        {pinned ? (
-          <div className="px-4 py-3 flex flex-col gap-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-slate-500">{pinned.year}</span>
-              <ForecastBadge isForecast={pinned.isForecast} />
-            </div>
-            <p className="text-xl font-bold mt-1 text-teal-600">
-              {fmtEvSales(pinned.sales)} <span className="text-sm font-normal text-slate-500">electric vehicles sold</span>
-            </p>
-            {pinned.yoy !== null && (
-              <p className={`text-sm font-semibold ${pinned.yoy >= 0 ? "text-green-500" : "text-red-400"}`}>
-                {pinned.yoy >= 0 ? "↑" : "↓"} {Math.abs(pinned.yoy).toFixed(1)}% vs previous year
-              </p>
-            )}
-          </div>
-        ) : (
-          <p className="text-xs px-4 py-4 text-center text-slate-400">
-            Tap or hover the chart to explore sales by year
-          </p>
-        )}
-      </div>
-
     </div>
   );
 }
+
+export default memo(EvTrendChart);

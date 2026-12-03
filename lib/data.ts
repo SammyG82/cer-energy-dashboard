@@ -1,4 +1,5 @@
 import * as d3 from "d3";
+import { pickAxisUnit } from "@/lib/ui-utils";
 
 export const TOP_5_MARKETS = ["China", "USA", "Germany", "France", "United Kingdom"];
 
@@ -48,7 +49,6 @@ function normalizeOilCountry(c: string | undefined): string {
 }
 
 export interface GdpMeta {
-  country: string;
   region: string;
   gdp: number;
 }
@@ -74,46 +74,71 @@ export const dn = (r: string): string => EV_DISPLAY_NAMES[r] ?? r;
 // Raw region keys only — do not call AGGREGATES.has(dn(r))
 export const AGGREGATES = new Set(["World", "Rest of the world", "Central and South America", "EU27"]);
 
+// Muted from the original bright/saturated palette (proportional HSL scaling toward a shared
+// target, alpha≈0.55 — not clamping; see .claude/DECISIONS.md). Hue preserved per entry so the
+// original collision-avoidance choices below carry through approximately, though muting brings
+// some pairs closer together than in the original palette. Israel is a fixed neutral gray (its
+// original hex was achromatic, no hue to preserve).
 export const COUNTRY_COLORS: Record<string, string> = {
   // EV + shared countries — EV palette is canonical
-  China: "#e85d04", USA: "#2563eb", Germany: "#7c3aed", India: "#059669",
+  China: "#c7672a", USA: "#3564cc", Germany: "#733ece", India: "#25a87f",
   // "United Kingdom" and "UK" are intentionally duplicated — IEA data uses "United Kingdom", display uses "UK"
-  Japan: "#0891b2", "United Kingdom": "#db2777", UK: "#db2777", France: "#ca8a04",
-  Norway: "#16a34a", Netherlands: "#dc2626", Korea: "#9333ea", Australia: "#0284c7",
-  Sweden: "#15803d", Canada: "#b45309", Spain: "#be185d", Brazil: "#0d9488",
-  Italy: "#f97316", World: "#64748b", EU27: "#003399",
+  Japan: "#2897b2", "United Kingdom": "#c13976", UK: "#c13976", France: "#bc8c27",
+  Norway: "#30aa5d", Netherlands: "#c23939", Korea: "#873bcc", Australia: "#2688bb",
+  Sweden: "#2e9c57", Canada: "#b36529", Spain: "#b53268", Brazil: "#2aa59a",
+  Italy: "#d2712e", World: "#56739d", EU27: "#224faa",
   // European EV markets not in the canonical shared list
-  Belgium: "#4338ca", Denmark: "#0369a1", Finland: "#be123c", Austria: "#5b21b6",
-  Switzerland: "#0c4a6e", "Czech Republic": "#78350f", Poland: "#9a3412",
-  Ireland: "#064e3b", Portugal: "#1e3a8a",
+  Belgium: "#4a41ba", Denmark: "#247cac", Finland: "#b62f50", Austria: "#6636b1",
+  Switzerland: "#286d96", "Czech Republic": "#99522a", Poland: "#a74b2d",
+  Ireland: "#228a6f", Portugal: "#344f9f",
   // Asian / Oceania / other EV markets
-  Thailand: "#c026d3", "Viet Nam": "#65a30d", Malaysia: "#831843",
-  "New Zealand": "#713f12", Israel: "#525252", Turkiye: "#6366f1",
+  Thailand: "#af3abd", "Viet Nam": "#76ab2a", Malaysia: "#9c305c",
+  "New Zealand": "#965e2c", Israel: "#767676", Turkiye: "#4e50d2",
   // Lower-ranked EV markets — visible when top countries are excluded
-  Bulgaria: "#a78bfa", Chile: "#38bdf8", Colombia: "#fbbf24",
-  "Costa Rica": "#84cc16", Croatia: "#f43f5e", Cyprus: "#fb923c",
-  Estonia: "#67e8f9", Greece: "#3b82f6", Hungary: "#e11d48",
-  Iceland: "#93c5fd", Latvia: "#881337", Lithuania: "#a3e635",
-  Luxembourg: "#a855f7", Romania: "#3730a3", Seychelles: "#2dd4bf",
-  Slovakia: "#2d6bc4", Slovenia: "#115e59", "South Africa": "#4ade80",
-  Uzbekistan: "#5eead4", "Central and South America": "#10b981",
-  "Rest of the world": "#94a3b8",
+  Bulgaria: "#7b5bda", Chile: "#3ba5d4", Colombia: "#d4a733",
+  "Costa Rica": "#85bb31", Croatia: "#d23f58", Cyprus: "#d6823d",
+  Estonia: "#4ec7d7", Greece: "#3d76d3", Hungary: "#c33655",
+  Iceland: "#5d9add", Latvia: "#9f2d50", Lithuania: "#94ca3c",
+  Luxembourg: "#9047d5", Romania: "#443da8", Seychelles: "#3cbeae",
+  Slovakia: "#3d6fb7", Slovenia: "#2b8d87", "South Africa": "#46c675",
+  Uzbekistan: "#4dceb9", "Central and South America": "#2db487",
+  "Rest of the world": "#6b88b1",
   // Oil-only — no EV conflict
-  UAE: "#1d4ed8", Kuwait: "#d97706", Iran: "#7c2d12", Qatar: "#0f766e",
-  Nigeria: "#166534", Algeria: "#92400e", Angola: "#c2410c", Indonesia: "#4d7c0f",
-  Libya: "#1e3a5f", Venezuela: "#7f1d1d", Kazakhstan: "#a16207",
+  UAE: "#355abf", Kuwait: "#c17b2a", Iran: "#9a482c", Qatar: "#2a9990",
+  Nigeria: "#2f8f53", Algeria: "#a4592a", Angola: "#b8542b", Indonesia: "#6a9b2a",
+  Libya: "#34598b", Venezuela: "#9a3333", Kazakhstan: "#ac7527",
   // Oil-only — color changed to avoid collision with EV canonical colors
-  Mexico: "#f59e0b",       // was #ca8a04 = France
-  Singapore: "#06b6d4",    // was #0284c7 = Australia
-  "Saudi Arabia": "#854d0e", // was #b45309 = Canada
-  Russia: "#991b1b",       // was #dc2626 = Netherlands
-  Iraq: "#86198f",         // was #be185d = Spain
+  Mexico: "#cc912e",       // was France
+  Singapore: "#29aabf",    // was Australia
+  "Saudi Arabia": "#9f682a", // was Canada
+  Russia: "#a63232",       // was Netherlands
+  Iraq: "#9931a1",         // was Spain
 };
 
-export function fmtEvSales(v: number): string {
-  if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
-  if (v >= 1_000) return `${Math.round(v / 1_000)}k`;
+type EvSalesUnit = "M" | "k" | "raw";
+
+function formatEvSalesValue(v: number, unit: EvSalesUnit): string {
+  if (unit === "M") return `${(v / 1_000_000).toFixed(1)}M`;
+  if (unit === "k") return `${Math.round(v / 1_000)}k`;
   return `${Math.round(v)}`;
+}
+
+export function fmtEvSales(v: number): string {
+  const unit: EvSalesUnit = v >= 1_000_000 ? "M" : v >= 1_000 ? "k" : "raw";
+  return formatEvSalesValue(v, unit);
+}
+
+// For a shared chart axis: picks one unit from the axis's own domain max rather than each
+// tick's own value — ticks like 200k/400k/600k/800k would otherwise flip to "1.0M" right
+// at the last tick whenever the domain straddles the 1,000/1,000,000 boundary.
+export function fmtEvSalesAxis(v: number, domainMax: number): string {
+  if (v === 0) return "0";
+  const unit = pickAxisUnit<EvSalesUnit>(domainMax, [[1_000_000, "M"], [1_000, "k"], [0, "raw"]]);
+  // "k" keeps one decimal place here (unlike the single-value fmtEvSales) because rounding to a
+  // whole k collapses neighbouring ticks onto the same label whenever d3's "nice" step is under
+  // 1,000 (e.g. domain [0, 1800] gives ticks 500/1000, which would both round to "1k").
+  if (unit === "k") return `${(v / 1_000).toFixed(1)}k`;
+  return formatEvSalesValue(v, unit);
 }
 
 export async function fetchEvSales(): Promise<EvRow[]> {
@@ -185,13 +210,11 @@ export async function fetchGdpMeta(): Promise<GdpMeta[]> {
       throw new Error(`Invalid GDP metadata at row ${idx}`);
     }
     const obj = item as Record<string, unknown>;
-    if (typeof obj.country !== "string" || !obj.country.trim()) throw new Error(`Invalid GDP metadata at row ${idx}: missing country`);
     if (typeof obj.region !== "string" || !obj.region.trim()) throw new Error(`Invalid GDP metadata at row ${idx}: missing region`);
     if (!Number.isFinite(obj.gdp)) throw new Error(`Invalid GDP metadata at row ${idx}: invalid gdp`);
     return {
-      country: obj.country as string,
-      region:  obj.region  as string,
-      gdp:     obj.gdp     as number,
+      region: obj.region as string,
+      gdp:    obj.gdp    as number,
     };
   });
 }
@@ -228,5 +251,8 @@ export async function fetchOilPrices(): Promise<OilPriceRow[]> {
       brent_real:    r.brent_real    as (number | null),
       wti_real:      r.wti_real      as (number | null),
     };
-  });
+  // Charts index this by position (first/last row = earliest/latest year) rather than
+  // re-deriving min/max each time, so the fetch guarantees ascending order once here
+  // instead of leaving every caller to trust the source file's row order.
+  }).sort((a, b) => a.year - b.year);
 }

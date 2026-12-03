@@ -11,7 +11,13 @@ export default function Footer() {
       <div className={`${PAGE_CONTAINER_CLASS} pt-7 pb-10 flex flex-col items-start gap-3`}>
         <div>
           <p className="text-[13px] font-bold text-neutral-900 mb-1.5">CER Energy Dashboard</p>
-          <p className="text-xs text-muted">© UCSD Center for Energy Research</p>
+          <p className="text-xs text-muted">
+            ©{" "}
+            <a href="https://cer.ucsd.edu/" target="_blank" rel="noopener noreferrer" className={footerLinkClasses}>
+              UCSD Center for Energy Research
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </div>
         <p className="text-xs text-muted max-w-[62ch] mt-1">
           <span className="font-bold text-neutral-900">Data sources.</span>{" "}International Energy Agency (IEA) Oil Information Database (1971–2023) and Global EV Outlook 2025; crude oil prices from the US Energy Information Administration (EIA) and Energy Institute, inflation-adjusted using the US Bureau of Labor Statistics consumer price index; World Bank GDP (2023).
@@ -20,6 +26,9 @@ export default function Footer() {
           <Link href="/about/" className={footerLinkClasses}>
             About this project and its methodology
           </Link>
+          <a href="mailto:cer@ucsd.edu" className={footerLinkClasses}>
+            cer@ucsd.edu
+          </a>
         </nav>
       </div>
     </footer>

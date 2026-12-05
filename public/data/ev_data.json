@@ -86,67 +86,67 @@
   {
     "region_country": "Australia",
     "year": 2025,
-    "ev_sales": 111686.20071577719,
-    "type": "Forecast"
+    "ev_sales": 100000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Australia",
     "year": 2026,
-    "ev_sales": 118109.59821468891,
+    "ev_sales": 115996.48282431097,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2027,
-    "ev_sales": 120662.55411431995,
+    "ev_sales": 118495.45458701243,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2028,
-    "ev_sales": 121629.72533420619,
+    "ev_sales": 119442.0854075282,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2029,
-    "ev_sales": 121989.4403837021,
+    "ev_sales": 119794.14914167699,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2030,
-    "ev_sales": 122122.30807957116,
+    "ev_sales": 119924.18928510109,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2031,
-    "ev_sales": 122171.26022569322,
+    "ev_sales": 119972.09957810787,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2032,
-    "ev_sales": 122189.27858950655,
+    "ev_sales": 119989.73447248933,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2033,
-    "ev_sales": 122195.9085124469,
+    "ev_sales": 119996.22331025681,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2034,
-    "ev_sales": 122198.34770582126,
+    "ev_sales": 119998.61060354202,
     "type": "Forecast"
   },
   {
     "region_country": "Australia",
     "year": 2035,
-    "ev_sales": 122199.24505941822,
+    "ev_sales": 119999.48886602274,
     "type": "Forecast"
   },
   {
@@ -224,67 +224,67 @@
   {
     "region_country": "Austria",
     "year": 2025,
-    "ev_sales": 52968.435452966274,
-    "type": "Forecast"
+    "ev_sales": 61000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Austria",
     "year": 2026,
-    "ev_sales": 55036.40818160925,
+    "ev_sales": 63815.91692882862,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2027,
-    "ev_sales": 56205.351762478276,
+    "ev_sales": 67203.36523443244,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2028,
-    "ev_sales": 56848.559335204714,
+    "ev_sales": 69440.06412926815,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2029,
-    "ev_sales": 57197.24719296447,
+    "ev_sales": 70871.39901117778,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2030,
-    "ev_sales": 57384.74753082825,
+    "ev_sales": 71769.08050365122,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2031,
-    "ev_sales": 57485.1329612927,
+    "ev_sales": 72324.97620050934,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2032,
-    "ev_sales": 57538.752474901805,
+    "ev_sales": 72666.51813072605,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2033,
-    "ev_sales": 57567.356808708166,
+    "ev_sales": 72875.34679509864,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2034,
-    "ev_sales": 57582.60614461683,
+    "ev_sales": 73002.65258256499,
     "type": "Forecast"
   },
   {
     "region_country": "Austria",
     "year": 2035,
-    "ev_sales": 57590.73286776684,
+    "ev_sales": 73080.12025611398,
     "type": "Forecast"
   },
   {
@@ -380,67 +380,67 @@
   {
     "region_country": "Belgium",
     "year": 2025,
-    "ev_sales": 170629.5269503086,
-    "type": "Forecast"
+    "ev_sales": 140000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Belgium",
     "year": 2026,
-    "ev_sales": 195033.8714372878,
+    "ev_sales": 159915.30668413223,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2027,
-    "ev_sales": 207669.30988101297,
+    "ev_sales": 164841.03504477246,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2028,
-    "ev_sales": 213554.96742547536,
+    "ev_sales": 166788.4221202158,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2029,
-    "ev_sales": 216161.1531077612,
+    "ev_sales": 167538.675548779,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2030,
-    "ev_sales": 217289.2305512526,
+    "ev_sales": 167824.8324810949,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2031,
-    "ev_sales": 217772.70078515934,
+    "ev_sales": 167933.5582891712,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2032,
-    "ev_sales": 217979.02551356016,
+    "ev_sales": 167974.80853460613,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2033,
-    "ev_sales": 218066.9161609546,
+    "ev_sales": 167990.45007788777,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2034,
-    "ev_sales": 218104.32698504755,
+    "ev_sales": 167996.37989541938,
     "type": "Forecast"
   },
   {
     "region_country": "Belgium",
     "year": 2035,
-    "ev_sales": 218120.2457183937,
+    "ev_sales": 167998.62775113154,
     "type": "Forecast"
   },
   {
@@ -536,67 +536,67 @@
   {
     "region_country": "Brazil",
     "year": 2025,
-    "ev_sales": 139887.7920822271,
-    "type": "Forecast"
+    "ev_sales": 79000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Brazil",
     "year": 2026,
-    "ev_sales": 274020.09886328864,
+    "ev_sales": 103065.62776870384,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2027,
-    "ev_sales": 423356.31255645835,
+    "ev_sales": 113842.96373698821,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2028,
-    "ev_sales": 529518.3516214945,
+    "ev_sales": 118397.51586689164,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2029,
-    "ev_sales": 583330.9208654544,
+    "ev_sales": 120166.10514082242,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2030,
-    "ev_sales": 605986.2837971138,
+    "ev_sales": 120830.10051104894,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2031,
-    "ev_sales": 614769.9161799294,
+    "ev_sales": 121076.22081408107,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2032,
-    "ev_sales": 618065.6450715861,
+    "ev_sales": 121167.0158771462,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2033,
-    "ev_sales": 619286.9844017986,
+    "ev_sales": 121200.4517861549,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2034,
-    "ev_sales": 619737.5053985424,
+    "ev_sales": 121212.75681311019,
     "type": "Forecast"
   },
   {
     "region_country": "Brazil",
     "year": 2035,
-    "ev_sales": 619903.4077820976,
+    "ev_sales": 121217.28420823127,
     "type": "Forecast"
   },
   {
@@ -662,67 +662,157 @@
   {
     "region_country": "Bulgaria",
     "year": 2025,
-    "ev_sales": 2048.538086561594,
-    "type": "Forecast"
+    "ev_sales": 2400.0,
+    "type": "Actual"
   },
   {
     "region_country": "Bulgaria",
     "year": 2026,
-    "ev_sales": 2117.6128197216717,
+    "ev_sales": 2613.281570524416,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2027,
-    "ev_sales": 2144.2107696546545,
+    "ev_sales": 2746.44422445062,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2028,
-    "ev_sales": 2154.1645027219774,
+    "ev_sales": 2814.782844058223,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2029,
-    "ev_sales": 2157.8495681245568,
+    "ev_sales": 2848.5539228350663,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2030,
-    "ev_sales": 2159.2084021546634,
+    "ev_sales": 2864.931109241435,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2031,
-    "ev_sales": 2159.7087199491334,
+    "ev_sales": 2872.800577664607,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2032,
-    "ev_sales": 2159.89283492263,
+    "ev_sales": 2876.5652789151536,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2033,
-    "ev_sales": 2159.960574934789,
+    "ev_sales": 2878.3624755366973,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2034,
-    "ev_sales": 2159.9854961617025,
+    "ev_sales": 2879.2195552451076,
     "type": "Forecast"
   },
   {
     "region_country": "Bulgaria",
     "year": 2035,
-    "ev_sales": 2159.9946643134263,
+    "ev_sales": 2879.628097707201,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2021,
+    "ev_sales": 42.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2022,
+    "ev_sales": 290.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2023,
+    "ev_sales": 500.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2024,
+    "ev_sales": 2200.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2025,
+    "ev_sales": 4100.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2026,
+    "ev_sales": 6902.25734874356,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2027,
+    "ev_sales": 9152.062921532695,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2028,
+    "ev_sales": 10399.020871312361,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2029,
+    "ev_sales": 10947.756897903711,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2030,
+    "ev_sales": 11164.485004650975,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2031,
+    "ev_sales": 11246.389688445957,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2032,
+    "ev_sales": 11276.823921411024,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2033,
+    "ev_sales": 11288.061535638855,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2034,
+    "ev_sales": 11292.201260218397,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Cambodia",
+    "year": 2035,
+    "ev_sales": 11293.724943857394,
     "type": "Forecast"
   },
   {
@@ -812,223 +902,67 @@
   {
     "region_country": "Canada",
     "year": 2025,
-    "ev_sales": 270071.43868423696,
-    "type": "Forecast"
+    "ev_sales": 110000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Canada",
     "year": 2026,
-    "ev_sales": 375467.988729481,
+    "ev_sales": 184034.24762424105,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2027,
-    "ev_sales": 506539.32625376637,
+    "ev_sales": 198187.59108421663,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2028,
-    "ev_sales": 659095.5910838109,
+    "ev_sales": 208273.11245748855,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2029,
-    "ev_sales": 823553.8583744224,
+    "ev_sales": 215167.62510373554,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2030,
-    "ev_sales": 986818.1723239936,
+    "ev_sales": 219747.98946240824,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2031,
-    "ev_sales": 1136161.6312878502,
+    "ev_sales": 222733.4636591148,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2032,
-    "ev_sales": 1262885.969279242,
+    "ev_sales": 224655.27067628622,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2033,
-    "ev_sales": 1363741.2681401272,
+    "ev_sales": 225882.45998754067,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2034,
-    "ev_sales": 1439991.5311138497,
+    "ev_sales": 226662.07206330032,
     "type": "Forecast"
   },
   {
     "region_country": "Canada",
     "year": 2035,
-    "ev_sales": 1495431.4648727025,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2010,
-    "ev_sales": 10.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2011,
-    "ev_sales": 15.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2012,
-    "ev_sales": 53.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2013,
-    "ev_sales": 66.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2014,
-    "ev_sales": 93.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2015,
-    "ev_sales": 110.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2016,
-    "ev_sales": 210.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2017,
-    "ev_sales": 390.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2018,
-    "ev_sales": 810.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2019,
-    "ev_sales": 2000.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2020,
-    "ev_sales": 2400.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2021,
-    "ev_sales": 7200.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2022,
-    "ev_sales": 18000.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2023,
-    "ev_sales": 36000.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2024,
-    "ev_sales": 98000.0,
-    "type": "Actual"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2025,
-    "ev_sales": 221405.5288932922,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2026,
-    "ev_sales": 427319.5246998779,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2027,
-    "ev_sales": 658501.809512919,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2028,
-    "ev_sales": 827494.101478294,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2029,
-    "ev_sales": 916256.0784605795,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2030,
-    "ev_sales": 954922.1640485182,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2031,
-    "ev_sales": 970380.2407635837,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2032,
-    "ev_sales": 976346.35504998,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2033,
-    "ev_sales": 978617.593948594,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2034,
-    "ev_sales": 979477.7032355294,
-    "type": "Forecast"
-  },
-  {
-    "region_country": "Central and South America",
-    "year": 2035,
-    "ev_sales": 979802.7751561328,
+    "ev_sales": 227155.7281458597,
     "type": "Forecast"
   },
   {
@@ -1118,67 +1052,67 @@
   {
     "region_country": "Chile",
     "year": 2025,
-    "ev_sales": 8756.501851814333,
-    "type": "Forecast"
+    "ev_sales": 5500.0,
+    "type": "Actual"
   },
   {
     "region_country": "Chile",
     "year": 2026,
-    "ev_sales": 15823.544877904256,
+    "ev_sales": 6654.806847469579,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2027,
-    "ev_sales": 24706.18471041428,
+    "ev_sales": 7118.399604694848,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2028,
-    "ev_sales": 32944.80503759899,
+    "ev_sales": 7305.624701504907,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2029,
-    "ev_sales": 38692.673503227576,
+    "ev_sales": 7377.003163738047,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2030,
-    "ev_sales": 41953.4158502515,
+    "ev_sales": 7403.6140364332905,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2031,
-    "ev_sales": 43589.86512353148,
+    "ev_sales": 7413.451998543859,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2032,
-    "ev_sales": 44360.702768262425,
+    "ev_sales": 7417.077764158421,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2033,
-    "ev_sales": 44712.943789535864,
+    "ev_sales": 7418.412501291114,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2034,
-    "ev_sales": 44871.66793750547,
+    "ev_sales": 7418.903644517785,
     "type": "Forecast"
   },
   {
     "region_country": "Chile",
     "year": 2035,
-    "ev_sales": 44942.73994193044,
+    "ev_sales": 7419.0843423767865,
     "type": "Forecast"
   },
   {
@@ -1208,7 +1142,7 @@
   {
     "region_country": "China",
     "year": 2014,
-    "ev_sales": 49000.0,
+    "ev_sales": 50000.0,
     "type": "Actual"
   },
   {
@@ -1238,13 +1172,13 @@
   {
     "region_country": "China",
     "year": 2019,
-    "ev_sales": 830000.0,
+    "ev_sales": 840000.0,
     "type": "Actual"
   },
   {
     "region_country": "China",
     "year": 2020,
-    "ev_sales": 920000.0,
+    "ev_sales": 930000.0,
     "type": "Actual"
   },
   {
@@ -1256,13 +1190,13 @@
   {
     "region_country": "China",
     "year": 2022,
-    "ev_sales": 4400000.0,
+    "ev_sales": 4500000.0,
     "type": "Actual"
   },
   {
     "region_country": "China",
     "year": 2023,
-    "ev_sales": 5400000.0,
+    "ev_sales": 5500000.0,
     "type": "Actual"
   },
   {
@@ -1274,67 +1208,67 @@
   {
     "region_country": "China",
     "year": 2025,
-    "ev_sales": 7068848.742260078,
-    "type": "Forecast"
+    "ev_sales": 8200000.0,
+    "type": "Actual"
   },
   {
     "region_country": "China",
     "year": 2026,
-    "ev_sales": 7384595.508311973,
+    "ev_sales": 8748851.993629497,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2027,
-    "ev_sales": 7540434.802748327,
+    "ev_sales": 9220484.333705852,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2028,
-    "ev_sales": 7614787.791103286,
+    "ev_sales": 9496269.893032936,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2029,
-    "ev_sales": 7649688.653634481,
+    "ev_sales": 9651791.845487092,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2030,
-    "ev_sales": 7665945.430334163,
+    "ev_sales": 9737705.312106267,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2031,
-    "ev_sales": 7673490.686918172,
+    "ev_sales": 9784625.904541405,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2032,
-    "ev_sales": 7676986.832003521,
+    "ev_sales": 9810091.032449814,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2033,
-    "ev_sales": 7678605.542550271,
+    "ev_sales": 9823864.711977383,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2034,
-    "ev_sales": 7679354.735172601,
+    "ev_sales": 9831300.960450685,
     "type": "Forecast"
   },
   {
     "region_country": "China",
     "year": 2035,
-    "ev_sales": 7679701.428778175,
+    "ev_sales": 9835311.710646356,
     "type": "Forecast"
   },
   {
@@ -1424,67 +1358,67 @@
   {
     "region_country": "Colombia",
     "year": 2025,
-    "ev_sales": 25143.47846058224,
-    "type": "Forecast"
+    "ev_sales": 19000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Colombia",
     "year": 2026,
-    "ev_sales": 49073.11278824313,
+    "ev_sales": 27834.382030485904,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2027,
-    "ev_sales": 75510.97159276431,
+    "ev_sales": 33425.21709589558,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2028,
-    "ev_sales": 94175.9879531173,
+    "ev_sales": 36092.15847928272,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2029,
-    "ev_sales": 103596.36657956573,
+    "ev_sales": 37183.58890599896,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2030,
-    "ev_sales": 107554.23363100992,
+    "ev_sales": 37601.89914938598,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2031,
-    "ev_sales": 109087.4268646099,
+    "ev_sales": 37758.16482379706,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2032,
-    "ev_sales": 109662.51326405177,
+    "ev_sales": 37815.97904463958,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2033,
-    "ev_sales": 109875.60430640663,
+    "ev_sales": 37837.29227931973,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2034,
-    "ev_sales": 109954.20463440852,
+    "ev_sales": 37845.13902616446,
     "type": "Forecast"
   },
   {
     "region_country": "Colombia",
     "year": 2035,
-    "ev_sales": 109983.14838101683,
+    "ev_sales": 37848.026501936685,
     "type": "Forecast"
   },
   {
@@ -1532,7 +1466,7 @@
   {
     "region_country": "Costa Rica",
     "year": 2023,
-    "ev_sales": 5800.0,
+    "ev_sales": 6300.0,
     "type": "Actual"
   },
   {
@@ -1544,67 +1478,67 @@
   {
     "region_country": "Costa Rica",
     "year": 2025,
-    "ev_sales": 17534.751528683253,
-    "type": "Forecast"
+    "ev_sales": 12000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Costa Rica",
     "year": 2026,
-    "ev_sales": 23106.8590370653,
+    "ev_sales": 13919.851575181776,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2027,
-    "ev_sales": 26538.18856488386,
+    "ev_sales": 14487.223371048603,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2028,
-    "ev_sales": 28244.78597336418,
+    "ev_sales": 14707.762298996808,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2029,
-    "ev_sales": 29003.685486577684,
+    "ev_sales": 14790.592975175005,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2030,
-    "ev_sales": 29324.271446196886,
+    "ev_sales": 14821.299906496848,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2031,
-    "ev_sales": 29456.75056456996,
+    "ev_sales": 14832.628460212303,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2032,
-    "ev_sales": 29510.99752002348,
+    "ev_sales": 14836.800360733121,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2033,
-    "ev_sales": 29533.127001897607,
+    "ev_sales": 14838.335707703616,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2034,
-    "ev_sales": 29542.140649993,
+    "ev_sales": 14838.900610243585,
     "type": "Forecast"
   },
   {
     "region_country": "Costa Rica",
     "year": 2035,
-    "ev_sales": 29545.809739813216,
+    "ev_sales": 14839.10843709665,
     "type": "Forecast"
   },
   {
@@ -1646,67 +1580,67 @@
   {
     "region_country": "Croatia",
     "year": 2025,
-    "ev_sales": 2041.98736496282,
-    "type": "Forecast"
+    "ev_sales": 1300.0,
+    "type": "Actual"
   },
   {
     "region_country": "Croatia",
     "year": 2026,
-    "ev_sales": 2101.70680200226,
+    "ev_sales": 1977.8171455087365,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2027,
-    "ev_sales": 2131.6255814894653,
+    "ev_sales": 2046.854794489094,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2028,
-    "ev_sales": 2146.2888302780716,
+    "ev_sales": 2090.6481847869036,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2029,
-    "ev_sales": 2153.397917836742,
+    "ev_sales": 2117.840268646473,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2030,
-    "ev_sales": 2156.826473447649,
+    "ev_sales": 2134.5006749203553,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2031,
-    "ev_sales": 2158.4757914000434,
+    "ev_sales": 2144.6251270673924,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2032,
-    "ev_sales": 2159.268230818249,
+    "ev_sales": 2150.7471131823713,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2033,
-    "ev_sales": 2159.6487462766154,
+    "ev_sales": 2154.43776146239,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2034,
-    "ev_sales": 2159.8314114936957,
+    "ev_sales": 2156.658628065554,
     "type": "Forecast"
   },
   {
     "region_country": "Croatia",
     "year": 2035,
-    "ev_sales": 2159.9190874502774,
+    "ev_sales": 2157.9935824489535,
     "type": "Forecast"
   },
   {
@@ -1748,67 +1682,67 @@
   {
     "region_country": "Cyprus",
     "year": 2025,
-    "ev_sales": 1542.3711100198097,
-    "type": "Forecast"
+    "ev_sales": 1500.0,
+    "type": "Actual"
   },
   {
     "region_country": "Cyprus",
     "year": 2026,
-    "ev_sales": 1715.2224314272883,
+    "ev_sales": 1685.7176401723925,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2027,
-    "ev_sales": 1788.9779158138451,
+    "ev_sales": 1756.2000245471118,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2028,
-    "ev_sales": 1817.7326527431553,
+    "ev_sales": 1783.6351723523792,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2029,
-    "ev_sales": 1828.5448899225169,
+    "ev_sales": 1793.9449179770425,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2030,
-    "ev_sales": 1832.554924091218,
+    "ev_sales": 1797.7677130622671,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2031,
-    "ev_sales": 1834.034562104996,
+    "ev_sales": 1799.1781432731161,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2032,
-    "ev_sales": 1834.5794918731092,
+    "ev_sales": 1799.6975685448451,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2033,
-    "ev_sales": 1834.78004181606,
+    "ev_sales": 1799.8887298940492,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2034,
-    "ev_sales": 1834.8538310496376,
+    "ev_sales": 1799.9590644428597,
     "type": "Forecast"
   },
   {
     "region_country": "Cyprus",
     "year": 2035,
-    "ev_sales": 1834.880978085001,
+    "ev_sales": 1799.9849404606011,
     "type": "Forecast"
   },
   {
@@ -1874,67 +1808,67 @@
   {
     "region_country": "Czech Republic",
     "year": 2025,
-    "ev_sales": 16170.381536205949,
-    "type": "Forecast"
+    "ev_sales": 14000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Czech Republic",
     "year": 2026,
-    "ev_sales": 23711.902942912966,
+    "ev_sales": 18687.668092402302,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2027,
-    "ev_sales": 33514.34349196237,
+    "ev_sales": 23073.26440562368,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2028,
-    "ev_sales": 45244.30289534545,
+    "ev_sales": 26924.657248219668,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2029,
-    "ev_sales": 57968.20971324719,
+    "ev_sales": 29974.32308589101,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2030,
-    "ev_sales": 70381.25656517642,
+    "ev_sales": 32197.193709240688,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2031,
-    "ev_sales": 81299.16336425711,
+    "ev_sales": 33721.47625139386,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2032,
-    "ev_sales": 90060.74922780537,
+    "ev_sales": 34723.46918386135,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2033,
-    "ev_sales": 96588.8756327595,
+    "ev_sales": 35363.96023698935,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2034,
-    "ev_sales": 101188.7950475466,
+    "ev_sales": 35766.07998056167,
     "type": "Forecast"
   },
   {
     "region_country": "Czech Republic",
     "year": 2035,
-    "ev_sales": 104304.01664683617,
+    "ev_sales": 36015.70060503601,
     "type": "Forecast"
   },
   {
@@ -2024,67 +1958,67 @@
   {
     "region_country": "Denmark",
     "year": 2025,
-    "ev_sales": 122259.26471140207,
-    "type": "Forecast"
+    "ev_sales": 130000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Denmark",
     "year": 2026,
-    "ev_sales": 151787.1828866973,
+    "ev_sales": 170305.085503489,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2027,
-    "ev_sales": 174301.65478731247,
+    "ev_sales": 206449.50883894318,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2028,
-    "ev_sales": 189320.3862061366,
+    "ev_sales": 234183.09343110715,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2029,
-    "ev_sales": 198466.31358732784,
+    "ev_sales": 253159.93405587407,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2030,
-    "ev_sales": 203730.0566014545,
+    "ev_sales": 265149.2833656919,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2031,
-    "ev_sales": 206661.46675432887,
+    "ev_sales": 272346.4088852601,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2032,
-    "ev_sales": 208264.1407336453,
+    "ev_sales": 276534.87800627155,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2033,
-    "ev_sales": 209131.53071156426,
+    "ev_sales": 278928.5432159692,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2034,
-    "ev_sales": 209598.40189964327,
+    "ev_sales": 280282.3166134228,
     "type": "Forecast"
   },
   {
     "region_country": "Denmark",
     "year": 2035,
-    "ev_sales": 209848.95141420653,
+    "ev_sales": 281043.4543879361,
     "type": "Forecast"
   },
   {
@@ -2132,13 +2066,13 @@
   {
     "region_country": "EU27",
     "year": 2017,
-    "ev_sales": 84000.0,
+    "ev_sales": 85000.0,
     "type": "Actual"
   },
   {
     "region_country": "EU27",
     "year": 2018,
-    "ev_sales": 130000.0,
+    "ev_sales": 140000.0,
     "type": "Actual"
   },
   {
@@ -2180,67 +2114,67 @@
   {
     "region_country": "EU27",
     "year": 2025,
-    "ev_sales": 1778831.1785454778,
-    "type": "Forecast"
+    "ev_sales": 1900000.0,
+    "type": "Actual"
   },
   {
     "region_country": "EU27",
     "year": 2026,
-    "ev_sales": 1847206.4005820302,
+    "ev_sales": 2055894.21961985,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2027,
-    "ev_sales": 1883150.0910717428,
+    "ev_sales": 2147157.1915314193,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2028,
-    "ev_sales": 1901523.1971570163,
+    "ev_sales": 2202653.2175589236,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2029,
-    "ev_sales": 1910780.450516207,
+    "ev_sales": 2235446.4503349285,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2030,
-    "ev_sales": 1915410.825609879,
+    "ev_sales": 2254497.0960184275,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2031,
-    "ev_sales": 1917718.443742497,
+    "ev_sales": 2265454.880681528,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2032,
-    "ev_sales": 1918866.3870862992,
+    "ev_sales": 2271721.742686675,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2033,
-    "ev_sales": 1919436.9232368304,
+    "ev_sales": 2275294.0940656117,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2034,
-    "ev_sales": 1919720.3560425134,
+    "ev_sales": 2277326.667675474,
     "type": "Forecast"
   },
   {
     "region_country": "EU27",
     "year": 2035,
-    "ev_sales": 1919861.1291833192,
+    "ev_sales": 2278481.918388213,
     "type": "Forecast"
   },
   {
@@ -2306,67 +2240,67 @@
   {
     "region_country": "Estonia",
     "year": 2025,
-    "ev_sales": 1563.1841096396704,
-    "type": "Forecast"
+    "ev_sales": 870.0,
+    "type": "Actual"
   },
   {
     "region_country": "Estonia",
     "year": 2026,
-    "ev_sales": 1628.328523687455,
+    "ev_sales": 1491.1585590893287,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2027,
-    "ev_sales": 1657.6631376951648,
+    "ev_sales": 1567.2886016699479,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2028,
-    "ev_sales": 1670.4418400472803,
+    "ev_sales": 1614.0840681207685,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2029,
-    "ev_sales": 1675.9279291962748,
+    "ev_sales": 1641.9230265030496,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2030,
-    "ev_sales": 1678.2684363647836,
+    "ev_sales": 1658.1635331463185,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2031,
-    "ev_sales": 1679.2642790429047,
+    "ev_sales": 1667.5297835060978,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2032,
-    "ev_sales": 1679.687507486822,
+    "ev_sales": 1672.89580834022,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2033,
-    "ev_sales": 1679.86729015399,
+    "ev_sales": 1675.9583901132391,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2034,
-    "ev_sales": 1679.943644029847,
+    "ev_sales": 1677.7025212706974,
     "type": "Forecast"
   },
   {
     "region_country": "Estonia",
     "year": 2035,
-    "ev_sales": 1679.9760687515013,
+    "ev_sales": 1678.6945699354062,
     "type": "Forecast"
   },
   {
@@ -2456,67 +2390,67 @@
   {
     "region_country": "Finland",
     "year": 2025,
-    "ev_sales": 32125.923442444873,
-    "type": "Forecast"
+    "ev_sales": 27000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Finland",
     "year": 2026,
-    "ev_sales": 34096.25862655036,
+    "ev_sales": 33036.17205771259,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2027,
-    "ev_sales": 35092.79013495133,
+    "ev_sales": 34417.854664299295,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2028,
-    "ev_sales": 35574.19225569183,
+    "ev_sales": 35171.57405115255,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2029,
-    "ev_sales": 35801.587315444456,
+    "ev_sales": 35570.70710816469,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2030,
-    "ev_sales": 35907.86061169791,
+    "ev_sales": 35778.748788267905,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2031,
-    "ev_sales": 35957.279997560574,
+    "ev_sales": 35886.292682548126,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2032,
-    "ev_sales": 35980.20767812312,
+    "ev_sales": 35941.64781626582,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2033,
-    "ev_sales": 35990.83328723733,
+    "ev_sales": 35970.07736664963,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2034,
-    "ev_sales": 35995.755156820655,
+    "ev_sales": 35984.6617725285,
     "type": "Forecast"
   },
   {
     "region_country": "Finland",
     "year": 2035,
-    "ev_sales": 35998.0344785548,
+    "ev_sales": 35992.13923669431,
     "type": "Forecast"
   },
   {
@@ -2612,67 +2546,67 @@
   {
     "region_country": "France",
     "year": 2025,
-    "ev_sales": 343074.4766057753,
-    "type": "Forecast"
+    "ev_sales": 340000.0,
+    "type": "Actual"
   },
   {
     "region_country": "France",
     "year": 2026,
-    "ev_sales": 356735.3647996448,
+    "ev_sales": 376390.90144791274,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2027,
-    "ev_sales": 364093.2084240627,
+    "ev_sales": 389739.83568083186,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2028,
-    "ev_sales": 367944.7487185261,
+    "ev_sales": 397607.0030849744,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2029,
-    "ev_sales": 369930.7970092765,
+    "ev_sales": 402135.6984915692,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2030,
-    "ev_sales": 370946.9672403302,
+    "ev_sales": 404707.3795125552,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2031,
-    "ev_sales": 371464.82575869333,
+    "ev_sales": 406156.46742728585,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2032,
-    "ev_sales": 371728.199368269,
+    "ev_sales": 406969.4332574259,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2033,
-    "ev_sales": 371862.0079038004,
+    "ev_sales": 407424.403347525,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2034,
-    "ev_sales": 371929.95437625586,
+    "ev_sales": 407678.67382514593,
     "type": "Forecast"
   },
   {
     "region_country": "France",
     "year": 2035,
-    "ev_sales": 371964.44761582447,
+    "ev_sales": 407820.6694697381,
     "type": "Forecast"
   },
   {
@@ -2768,67 +2702,67 @@
   {
     "region_country": "Germany",
     "year": 2025,
-    "ev_sales": 585721.1611859151,
-    "type": "Forecast"
+    "ev_sales": 550000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Germany",
     "year": 2026,
-    "ev_sales": 604291.1268296508,
+    "ev_sales": 617506.7712548147,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2027,
-    "ev_sales": 614006.0773396143,
+    "ev_sales": 635593.7917205043,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2028,
-    "ev_sales": 618972.1517494183,
+    "ev_sales": 646154.77916602,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2029,
-    "ev_sales": 621480.6621723333,
+    "ev_sales": 652201.913385607,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2030,
-    "ev_sales": 622740.165777646,
+    "ev_sales": 655625.739518126,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2031,
-    "ev_sales": 623370.6378804852,
+    "ev_sales": 657551.9438689353,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2032,
-    "ev_sales": 623685.7554071717,
+    "ev_sales": 658631.7148786347,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2033,
-    "ev_sales": 623843.1353396646,
+    "ev_sales": 659235.7817640912,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2034,
-    "ev_sales": 623921.7061734281,
+    "ev_sales": 659573.3395595114,
     "type": "Forecast"
   },
   {
     "region_country": "Germany",
     "year": 2035,
-    "ev_sales": 623960.924683575,
+    "ev_sales": 659761.8507905906,
     "type": "Forecast"
   },
   {
@@ -2906,67 +2840,67 @@
   {
     "region_country": "Greece",
     "year": 2025,
-    "ev_sales": 10379.48210512299,
-    "type": "Forecast"
+    "ev_sales": 8900.0,
+    "type": "Actual"
   },
   {
     "region_country": "Greece",
     "year": 2026,
-    "ev_sales": 11060.338149127958,
+    "ev_sales": 10309.702075685876,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2027,
-    "ev_sales": 11333.84125092481,
+    "ev_sales": 10539.479879100425,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2028,
-    "ev_sales": 11437.892036171459,
+    "ev_sales": 10627.40303794744,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2029,
-    "ev_sales": 11476.652501909233,
+    "ev_sales": 10660.415080189285,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2030,
-    "ev_sales": 11490.977860432275,
+    "ev_sales": 10672.721581281454,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2031,
-    "ev_sales": 11496.256867518694,
+    "ev_sales": 10677.297054088169,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2032,
-    "ev_sales": 11498.200126298063,
+    "ev_sales": 10678.996492443443,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2033,
-    "ev_sales": 11498.915176556553,
+    "ev_sales": 10679.627470662068,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2034,
-    "ev_sales": 11499.1782512233,
+    "ev_sales": 10679.861712100648,
     "type": "Forecast"
   },
   {
     "region_country": "Greece",
     "year": 2035,
-    "ev_sales": 11499.2750340134,
+    "ev_sales": 10679.948666380278,
     "type": "Forecast"
   },
   {
@@ -3032,67 +2966,67 @@
   {
     "region_country": "Hungary",
     "year": 2025,
-    "ev_sales": 10038.35946894704,
-    "type": "Forecast"
+    "ev_sales": 11000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Hungary",
     "year": 2026,
-    "ev_sales": 11773.245431111833,
+    "ev_sales": 13617.632874292032,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2027,
-    "ev_sales": 13321.77402249468,
+    "ev_sales": 16507.828998993708,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2028,
-    "ev_sales": 14614.661627599238,
+    "ev_sales": 19403.89514768752,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2029,
-    "ev_sales": 15635.254776006941,
+    "ev_sales": 22134.66668612881,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2030,
-    "ev_sales": 16405.822601683005,
+    "ev_sales": 24565.877357176418,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2031,
-    "ev_sales": 16968.28411756986,
+    "ev_sales": 26622.18027647411,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2032,
-    "ev_sales": 17368.794194518152,
+    "ev_sales": 28287.278446672073,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2033,
-    "ev_sales": 17648.9786744162,
+    "ev_sales": 29588.693663585735,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2034,
-    "ev_sales": 17842.567700795476,
+    "ev_sales": 30577.9926221061,
     "type": "Forecast"
   },
   {
     "region_country": "Hungary",
     "year": 2035,
-    "ev_sales": 17975.179869876054,
+    "ev_sales": 31314.263854962446,
     "type": "Forecast"
   },
   {
@@ -3170,73 +3104,73 @@
   {
     "region_country": "Iceland",
     "year": 2024,
-    "ev_sales": 2700.0,
+    "ev_sales": 3100.0,
     "type": "Actual"
   },
   {
     "region_country": "Iceland",
     "year": 2025,
-    "ev_sales": 8408.563541744496,
-    "type": "Forecast"
+    "ev_sales": 6800.0,
+    "type": "Actual"
   },
   {
     "region_country": "Iceland",
     "year": 2026,
-    "ev_sales": 9319.131256648941,
+    "ev_sales": 8825.602200512152,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2027,
-    "ev_sales": 10052.310348551242,
+    "ev_sales": 9588.749127338622,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2028,
-    "ev_sales": 10614.780399003897,
+    "ev_sales": 10205.729434433852,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2029,
-    "ev_sales": 11030.482053280406,
+    "ev_sales": 10686.465697018291,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2030,
-    "ev_sales": 11329.314759466672,
+    "ev_sales": 11050.383778398884,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2031,
-    "ev_sales": 11539.880984397478,
+    "ev_sales": 11319.89406213639,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2032,
-    "ev_sales": 11686.169759996894,
+    "ev_sales": 11516.263093819402,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2033,
-    "ev_sales": 11786.807204699924,
+    "ev_sales": 11657.64864804664,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2034,
-    "ev_sales": 11855.57160407592,
+    "ev_sales": 11758.576645328583,
     "type": "Forecast"
   },
   {
     "region_country": "Iceland",
     "year": 2035,
-    "ev_sales": 11902.340118653794,
+    "ev_sales": 11830.183668814698,
     "type": "Forecast"
   },
   {
@@ -3332,67 +3266,67 @@
   {
     "region_country": "India",
     "year": 2025,
-    "ev_sales": 109479.08102206473,
-    "type": "Forecast"
+    "ev_sales": 170000.0,
+    "type": "Actual"
   },
   {
     "region_country": "India",
     "year": 2026,
-    "ev_sales": 114974.0157977373,
+    "ev_sales": 229117.7882539918,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2027,
-    "ev_sales": 117136.88667798488,
+    "ev_sales": 287655.84794281883,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2028,
-    "ev_sales": 117953.17966184486,
+    "ev_sales": 332780.403653482,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2029,
-    "ev_sales": 118256.34696747643,
+    "ev_sales": 363002.5335197999,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2030,
-    "ev_sales": 118368.26846800839,
+    "ev_sales": 381385.1257848007,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2031,
-    "ev_sales": 118409.49540916935,
+    "ev_sales": 391918.5256455749,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2032,
-    "ev_sales": 118424.66917987654,
+    "ev_sales": 397748.80525449506,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2033,
-    "ev_sales": 118430.25227669519,
+    "ev_sales": 400914.14734062937,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2034,
-    "ev_sales": 118432.30631568802,
+    "ev_sales": 402614.6488452496,
     "type": "Forecast"
   },
   {
     "region_country": "India",
     "year": 2035,
-    "ev_sales": 118433.06197233197,
+    "ev_sales": 403523.03320491384,
     "type": "Forecast"
   },
   {
@@ -3446,67 +3380,67 @@
   {
     "region_country": "Indonesia",
     "year": 2025,
-    "ev_sales": 112888.08681689297,
-    "type": "Forecast"
+    "ev_sales": 110000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Indonesia",
     "year": 2026,
-    "ev_sales": 219825.74755565918,
+    "ev_sales": 206952.35082949192,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2027,
-    "ev_sales": 337412.14847211464,
+    "ev_sales": 306084.7684106996,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2028,
-    "ev_sales": 420077.08727387903,
+    "ev_sales": 371560.5056030339,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2029,
-    "ev_sales": 461689.6631559485,
+    "ev_sales": 403297.81181670295,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2030,
-    "ev_sales": 479151.1806904197,
+    "ev_sales": 416381.7262859253,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2031,
-    "ev_sales": 485912.0622677345,
+    "ev_sales": 421411.2103143139,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2032,
-    "ev_sales": 488447.5558916177,
+    "ev_sales": 423292.1614626918,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2033,
-    "ev_sales": 489387.00030289666,
+    "ev_sales": 423988.3564309502,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2034,
-    "ev_sales": 489733.51909483754,
+    "ev_sales": 424245.04879781546,
     "type": "Forecast"
   },
   {
     "region_country": "Indonesia",
     "year": 2035,
-    "ev_sales": 489861.1221731302,
+    "ev_sales": 424339.5588630554,
     "type": "Forecast"
   },
   {
@@ -3572,67 +3506,67 @@
   {
     "region_country": "Ireland",
     "year": 2025,
-    "ev_sales": 24848.43040922365,
-    "type": "Forecast"
+    "ev_sales": 24000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Ireland",
     "year": 2026,
-    "ev_sales": 26175.669778384465,
+    "ev_sales": 26603.853539006082,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2027,
-    "ev_sales": 26881.22447635567,
+    "ev_sales": 27600.480958227367,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2028,
-    "ev_sales": 27242.05569691262,
+    "ev_sales": 28155.783478852692,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2029,
-    "ev_sales": 27422.939806451534,
+    "ev_sales": 28457.20831454385,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2030,
-    "ev_sales": 27512.708567990303,
+    "ev_sales": 28618.507487938223,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2031,
-    "ev_sales": 27557.036255634626,
+    "ev_sales": 28704.163626219408,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2032,
-    "ev_sales": 27578.871072797436,
+    "ev_sales": 28749.46538133938,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2033,
-    "ev_sales": 27589.613292027425,
+    "ev_sales": 28773.372908090798,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2034,
-    "ev_sales": 27594.895039331226,
+    "ev_sales": 28785.975491302223,
     "type": "Forecast"
   },
   {
     "region_country": "Ireland",
     "year": 2035,
-    "ev_sales": 27597.49120830655,
+    "ev_sales": 28792.614812074367,
     "type": "Forecast"
   },
   {
@@ -3722,67 +3656,67 @@
   {
     "region_country": "Israel",
     "year": 2025,
-    "ev_sales": 82922.13839411084,
-    "type": "Forecast"
+    "ev_sales": 55000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Israel",
     "year": 2026,
-    "ev_sales": 89290.82365929258,
+    "ev_sales": 77830.69809159568,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2027,
-    "ev_sales": 91887.02889278275,
+    "ev_sales": 80642.43700558772,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2028,
-    "ev_sales": 92880.51621732744,
+    "ev_sales": 81881.99793964074,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2029,
-    "ev_sales": 93251.42671455351,
+    "ev_sales": 82412.8266830958,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2030,
-    "ev_sales": 93388.62351913749,
+    "ev_sales": 82637.31698932637,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2031,
-    "ev_sales": 93439.19703271512,
+    "ev_sales": 82731.7514239087,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2032,
-    "ev_sales": 93457.81577316404,
+    "ev_sales": 82771.38742163459,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2033,
-    "ev_sales": 93464.66709204884,
+    "ev_sales": 82788.00778032064,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2034,
-    "ev_sales": 93467.18780416531,
+    "ev_sales": 82794.97435853015,
     "type": "Forecast"
   },
   {
     "region_country": "Israel",
     "year": 2035,
-    "ev_sales": 93468.11515654037,
+    "ev_sales": 82797.89398141738,
     "type": "Forecast"
   },
   {
@@ -3878,67 +3812,67 @@
   {
     "region_country": "Italy",
     "year": 2025,
-    "ev_sales": 77843.4873756714,
-    "type": "Forecast"
+    "ev_sales": 95000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Italy",
     "year": 2026,
-    "ev_sales": 79194.85243741858,
+    "ev_sales": 98109.63636622771,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2027,
-    "ev_sales": 79837.05573328743,
+    "ev_sales": 103622.98239103917,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2028,
-    "ev_sales": 80138.1708904315,
+    "ev_sales": 107353.01053449753,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2029,
-    "ev_sales": 80278.46672887108,
+    "ev_sales": 109796.66310076561,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2030,
-    "ev_sales": 80343.64074535233,
+    "ev_sales": 111364.00728706832,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2031,
-    "ev_sales": 80373.87560399815,
+    "ev_sales": 112355.67124954837,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2032,
-    "ev_sales": 80387.89291455249,
+    "ev_sales": 112977.69459655028,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2033,
-    "ev_sales": 80394.38961948345,
+    "ev_sales": 113365.7447226245,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2034,
-    "ev_sales": 80397.40028229353,
+    "ev_sales": 113607.00984612512,
     "type": "Forecast"
   },
   {
     "region_country": "Italy",
     "year": 2035,
-    "ev_sales": 80398.79537649141,
+    "ev_sales": 113756.69680674291,
     "type": "Forecast"
   },
   {
@@ -4034,67 +3968,181 @@
   {
     "region_country": "Japan",
     "year": 2025,
-    "ev_sales": 88503.76183000517,
-    "type": "Forecast"
+    "ev_sales": 61000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Japan",
     "year": 2026,
-    "ev_sales": 106782.6280529211,
+    "ev_sales": 81430.73645189965,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2027,
-    "ev_sales": 128225.07585731869,
+    "ev_sales": 90517.15014854225,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2028,
-    "ev_sales": 153120.5984663162,
+    "ev_sales": 99375.09016276774,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2029,
-    "ev_sales": 181681.5741972473,
+    "ev_sales": 107802.23974224615,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2030,
-    "ev_sales": 214001.47877760945,
+    "ev_sales": 115635.55512404256,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2031,
-    "ev_sales": 250012.43647302833,
+    "ev_sales": 122761.3016314791,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2032,
-    "ev_sales": 289449.5004064492,
+    "ev_sales": 129117.1567479222,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2033,
-    "ev_sales": 331830.7171386541,
+    "ev_sales": 134687.61899883457,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2034,
-    "ev_sales": 376461.5645015125,
+    "ev_sales": 139495.09671210925,
     "type": "Forecast"
   },
   {
     "region_country": "Japan",
     "year": 2035,
-    "ev_sales": 422468.90974645136,
+    "ev_sales": 143589.2353277887,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2017,
+    "ev_sales": 160.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2018,
+    "ev_sales": 100.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2019,
+    "ev_sales": 250.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2020,
+    "ev_sales": 270.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2021,
+    "ev_sales": 1100.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2022,
+    "ev_sales": 1400.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2023,
+    "ev_sales": 2000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2024,
+    "ev_sales": 5400.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2025,
+    "ev_sales": 2900.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2026,
+    "ev_sales": 5086.427949729455,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2027,
+    "ev_sales": 5629.018797986555,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2028,
+    "ev_sales": 5981.072892695344,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2029,
+    "ev_sales": 6194.85868623768,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2030,
+    "ev_sales": 6319.497419064884,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2031,
+    "ev_sales": 6390.442665413171,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2032,
+    "ev_sales": 6430.27548754772,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2033,
+    "ev_sales": 6452.468013267985,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2034,
+    "ev_sales": 6464.779247361046,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Jordan",
+    "year": 2035,
+    "ev_sales": 6471.592549253578,
     "type": "Forecast"
   },
   {
@@ -4190,67 +4238,151 @@
   {
     "region_country": "Korea",
     "year": 2025,
-    "ev_sales": 138297.8049781574,
-    "type": "Forecast"
+    "ev_sales": 200000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Korea",
     "year": 2026,
-    "ev_sales": 143877.61394701115,
+    "ev_sales": 220419.93701241192,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2027,
-    "ev_sales": 147234.58819432615,
+    "ev_sales": 253891.24547897885,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2028,
-    "ev_sales": 149201.85436439136,
+    "ev_sales": 284062.38944552466,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2029,
-    "ev_sales": 150337.00446076438,
+    "ev_sales": 309813.8007659188,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2030,
-    "ev_sales": 150986.16234540474,
+    "ev_sales": 330788.4064414913,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2031,
-    "ev_sales": 151355.49418952118,
+    "ev_sales": 347230.89824214287,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2032,
-    "ev_sales": 151565.00800928992,
+    "ev_sales": 359738.09582294076,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2033,
-    "ev_sales": 151683.66338355388,
+    "ev_sales": 369035.5945808289,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2034,
-    "ev_sales": 151750.79909160134,
+    "ev_sales": 375829.61617609125,
     "type": "Forecast"
   },
   {
     "region_country": "Korea",
     "year": 2035,
-    "ev_sales": 151788.7645380164,
+    "ev_sales": 380732.30831296445,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2022,
+    "ev_sales": 180.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2023,
+    "ev_sales": 560.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2024,
+    "ev_sales": 2400.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2025,
+    "ev_sales": 5600.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2026,
+    "ev_sales": 12858.919549089615,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2027,
+    "ev_sales": 24431.648325726615,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2028,
+    "ev_sales": 36524.18227424077,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2029,
+    "ev_sales": 44655.1358143542,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2030,
+    "ev_sales": 48638.46658073276,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2031,
+    "ev_sales": 50288.72162890129,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2032,
+    "ev_sales": 50924.34842052049,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2033,
+    "ev_sales": 51162.24418117333,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2034,
+    "ev_sales": 51250.321347325,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Lao PDR",
+    "year": 2035,
+    "ev_sales": 51282.799475375425,
     "type": "Forecast"
   },
   {
@@ -4316,67 +4448,67 @@
   {
     "region_country": "Latvia",
     "year": 2025,
-    "ev_sales": 1877.2650120777719,
-    "type": "Forecast"
+    "ev_sales": 1600.0,
+    "type": "Actual"
   },
   {
     "region_country": "Latvia",
     "year": 2026,
-    "ev_sales": 1966.2442978156098,
+    "ev_sales": 1921.2903773971975,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2027,
-    "ev_sales": 2007.4164513916278,
+    "ev_sales": 1981.0544682475659,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2028,
-    "ev_sales": 2025.7716621425968,
+    "ev_sales": 2011.1817666781392,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2029,
-    "ev_sales": 2033.8187160695893,
+    "ev_sales": 2026.0195478241455,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2030,
-    "ev_sales": 2037.320655128444,
+    "ev_sales": 2033.243395254186,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2031,
-    "ev_sales": 2038.8397406013396,
+    "ev_sales": 2036.7406092924982,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2032,
-    "ev_sales": 2039.497775359365,
+    "ev_sales": 2038.4290662848382,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2033,
-    "ev_sales": 2039.7826490965167,
+    "ev_sales": 2039.2431795956527,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2034,
-    "ev_sales": 2039.905943140112,
+    "ev_sales": 2039.6354660967904,
     "type": "Forecast"
   },
   {
     "region_country": "Latvia",
     "year": 2035,
-    "ev_sales": 2039.9592990439537,
+    "ev_sales": 2039.8244342818996,
     "type": "Forecast"
   },
   {
@@ -4442,67 +4574,67 @@
   {
     "region_country": "Lithuania",
     "year": 2025,
-    "ev_sales": 2341.412329418035,
-    "type": "Forecast"
+    "ev_sales": 3200.0,
+    "type": "Actual"
   },
   {
     "region_country": "Lithuania",
     "year": 2026,
-    "ev_sales": 2432.934706385821,
+    "ev_sales": 3357.0688283790287,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2027,
-    "ev_sales": 2478.387400055044,
+    "ev_sales": 3676.191583440021,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2028,
-    "ev_sales": 2500.3034833168745,
+    "ev_sales": 3894.8482906482914,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2029,
-    "ev_sales": 2510.720254365955,
+    "ev_sales": 4036.6429029538504,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2030,
-    "ev_sales": 2515.6375861415827,
+    "ev_sales": 4125.338801050428,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2031,
-    "ev_sales": 2517.9513528294415,
+    "ev_sales": 4179.575102731255,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2032,
-    "ev_sales": 2519.0383973223234,
+    "ev_sales": 4212.280730073506,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2033,
-    "ev_sales": 2519.548742238626,
+    "ev_sales": 4231.83736143372,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2034,
-    "ev_sales": 2519.7882579996885,
+    "ev_sales": 4243.472535055147,
     "type": "Forecast"
   },
   {
     "region_country": "Lithuania",
     "year": 2035,
-    "ev_sales": 2519.9006501019426,
+    "ev_sales": 4250.374071470528,
     "type": "Forecast"
   },
   {
@@ -4544,67 +4676,67 @@
   {
     "region_country": "Luxembourg",
     "year": 2025,
-    "ev_sales": 15080.671002968518,
-    "type": "Forecast"
+    "ev_sales": 13000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Luxembourg",
     "year": 2026,
-    "ev_sales": 16158.910784001953,
+    "ev_sales": 14853.614588142897,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2027,
-    "ev_sales": 16715.97640570083,
+    "ev_sales": 15250.580408017415,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2028,
-    "ev_sales": 16988.96283860407,
+    "ev_sales": 15438.712081884829,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2029,
-    "ev_sales": 17119.271872840676,
+    "ev_sales": 15526.04263481055,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2030,
-    "ev_sales": 17180.694487216908,
+    "ev_sales": 15566.190955443732,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2031,
-    "ev_sales": 17209.4744706678,
+    "ev_sales": 15584.566119007963,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2032,
-    "ev_sales": 17222.92181661478,
+    "ev_sales": 15592.958926912434,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2033,
-    "ev_sales": 17229.196819421246,
+    "ev_sales": 15596.788740584108,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2034,
-    "ev_sales": 17232.123166317753,
+    "ev_sales": 15598.535619598222,
     "type": "Forecast"
   },
   {
     "region_country": "Luxembourg",
     "year": 2035,
-    "ev_sales": 17233.487478857187,
+    "ev_sales": 15599.332262213598,
     "type": "Forecast"
   },
   {
@@ -4682,73 +4814,73 @@
   {
     "region_country": "Malaysia",
     "year": 2024,
-    "ev_sales": 26000.0,
+    "ev_sales": 22000.0,
     "type": "Actual"
   },
   {
     "region_country": "Malaysia",
     "year": 2025,
-    "ev_sales": 58805.30601868402,
-    "type": "Forecast"
+    "ev_sales": 49000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Malaysia",
     "year": 2026,
-    "ev_sales": 115112.92923694292,
+    "ev_sales": 91349.5804174497,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2027,
-    "ev_sales": 177713.1276886131,
+    "ev_sales": 133763.96673254526,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2028,
-    "ev_sales": 222157.66953324154,
+    "ev_sales": 161318.7498152403,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2029,
-    "ev_sales": 244667.98530124358,
+    "ev_sales": 174546.12219922978,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2030,
-    "ev_sales": 254141.27908411986,
+    "ev_sales": 179974.95316962656,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2031,
-    "ev_sales": 257813.55346455256,
+    "ev_sales": 182058.06000419828,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2032,
-    "ev_sales": 259191.3526947488,
+    "ev_sales": 182836.57695784996,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2033,
-    "ev_sales": 259701.9292712214,
+    "ev_sales": 183124.65522905032,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2034,
-    "ev_sales": 259890.2663851807,
+    "ev_sales": 183230.86184291722,
     "type": "Forecast"
   },
   {
     "region_country": "Malaysia",
     "year": 2035,
-    "ev_sales": 259959.62048633382,
+    "ev_sales": 183269.9640755751,
     "type": "Forecast"
   },
   {
@@ -4838,67 +4970,157 @@
   {
     "region_country": "Mexico",
     "year": 2025,
-    "ev_sales": 26206.70945410849,
-    "type": "Forecast"
+    "ev_sales": 37000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Mexico",
     "year": 2026,
-    "ev_sales": 29308.409654958305,
+    "ev_sales": 58217.08144302694,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2027,
-    "ev_sales": 30642.60212298578,
+    "ev_sales": 82276.95122167442,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2028,
-    "ev_sales": 31164.50780093737,
+    "ev_sales": 103819.58563520487,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2029,
-    "ev_sales": 31361.007506542,
+    "ev_sales": 119533.606316589,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2030,
-    "ev_sales": 31433.92062986624,
+    "ev_sales": 129364.66710976104,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2031,
-    "ev_sales": 31460.829247002457,
+    "ev_sales": 134936.74617282153,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2032,
-    "ev_sales": 31470.739969132886,
+    "ev_sales": 137919.4054747964,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2033,
-    "ev_sales": 31474.387491297548,
+    "ev_sales": 139467.2319593402,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2034,
-    "ev_sales": 31475.729552458848,
+    "ev_sales": 140257.54620629703,
     "type": "Forecast"
   },
   {
     "region_country": "Mexico",
     "year": 2035,
-    "ev_sales": 31476.2232979659,
+    "ev_sales": 140657.73777542458,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2021,
+    "ev_sales": 1100.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2022,
+    "ev_sales": 2500.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2023,
+    "ev_sales": 7400.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2024,
+    "ev_sales": 12000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2025,
+    "ev_sales": 13000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2026,
+    "ev_sales": 15092.811921295428,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2027,
+    "ev_sales": 15683.738472905174,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2028,
+    "ev_sales": 15912.9409534452,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2029,
+    "ev_sales": 15998.954497603545,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2030,
+    "ev_sales": 16030.831535594916,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2031,
+    "ev_sales": 16042.590426762343,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2032,
+    "ev_sales": 16046.920622648135,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2033,
+    "ev_sales": 16048.514200907066,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2034,
+    "ev_sales": 16049.10052522515,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Nepal",
+    "year": 2035,
+    "ev_sales": 16049.316232667168,
     "type": "Forecast"
   },
   {
@@ -4994,67 +5216,67 @@
   {
     "region_country": "Netherlands",
     "year": 2025,
-    "ev_sales": 136210.75372610887,
-    "type": "Forecast"
+    "ev_sales": 160000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Netherlands",
     "year": 2026,
-    "ev_sales": 145586.88281416742,
+    "ev_sales": 175636.71471300983,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2027,
-    "ev_sales": 152296.33528059107,
+    "ev_sales": 193205.15728525943,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2028,
-    "ev_sales": 156924.8538619158,
+    "ev_sales": 207559.70492046405,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2029,
-    "ev_sales": 160037.71937477065,
+    "ev_sales": 218799.15176508977,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2030,
-    "ev_sales": 162095.62456660008,
+    "ev_sales": 227309.51336182043,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2031,
-    "ev_sales": 163440.70633170125,
+    "ev_sales": 233591.36494604626,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2032,
-    "ev_sales": 164313.347468423,
+    "ev_sales": 238141.60002715132,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2033,
-    "ev_sales": 164876.75198015966,
+    "ev_sales": 241392.6951878383,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2034,
-    "ev_sales": 165239.3675491973,
+    "ev_sales": 243692.89620789574,
     "type": "Forecast"
   },
   {
     "region_country": "Netherlands",
     "year": 2035,
-    "ev_sales": 165472.28269319818,
+    "ev_sales": 245309.05397412134,
     "type": "Forecast"
   },
   {
@@ -5150,67 +5372,67 @@
   {
     "region_country": "New Zealand",
     "year": 2025,
-    "ev_sales": 18329.248744066925,
-    "type": "Forecast"
+    "ev_sales": 6800.0,
+    "type": "Actual"
   },
   {
     "region_country": "New Zealand",
     "year": 2026,
-    "ev_sales": 20070.06826064605,
+    "ev_sales": 15684.344066623362,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2027,
-    "ev_sales": 21459.823785653603,
+    "ev_sales": 17157.76820077117,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2028,
-    "ev_sales": 22523.29222810797,
+    "ev_sales": 18500.49676854938,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2029,
-    "ev_sales": 23310.995129318813,
+    "ev_sales": 19691.023478392035,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2030,
-    "ev_sales": 23880.47275996966,
+    "ev_sales": 20721.206062356887,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2031,
-    "ev_sales": 24285.008873824445,
+    "ev_sales": 21594.02243091485,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2032,
-    "ev_sales": 24568.801776517612,
+    "ev_sales": 22320.384133338048,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2033,
-    "ev_sales": 24766.146205964345,
+    "ev_sales": 22915.90899822395,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2034,
-    "ev_sales": 24902.53782340686,
+    "ev_sales": 23398.21694619183,
     "type": "Forecast"
   },
   {
     "region_country": "New Zealand",
     "year": 2035,
-    "ev_sales": 24996.40418005541,
+    "ev_sales": 23784.969644058918,
     "type": "Forecast"
   },
   {
@@ -5306,67 +5528,169 @@
   {
     "region_country": "Norway",
     "year": 2025,
-    "ev_sales": 141122.2255853078,
-    "type": "Forecast"
+    "ev_sales": 170000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Norway",
     "year": 2026,
-    "ev_sales": 148265.09145856043,
+    "ev_sales": 164611.42536624742,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2027,
-    "ev_sales": 153702.03750679997,
+    "ev_sales": 173851.61568299806,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2028,
-    "ev_sales": 157744.71648427693,
+    "ev_sales": 181224.0656190262,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2029,
-    "ev_sales": 160698.64628600737,
+    "ev_sales": 186970.26466569715,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2030,
-    "ev_sales": 162829.61495771076,
+    "ev_sales": 191367.79321153587,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2031,
-    "ev_sales": 164352.75613336358,
+    "ev_sales": 194686.32975431555,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2032,
-    "ev_sales": 165434.26616658975,
+    "ev_sales": 197164.21316159444,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2033,
-    "ev_sales": 166198.5932086737,
+    "ev_sales": 198999.7920507634,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2034,
-    "ev_sales": 166736.96707969642,
+    "ev_sales": 200351.5931226685,
     "type": "Forecast"
   },
   {
     "region_country": "Norway",
     "year": 2035,
-    "ev_sales": 167115.2974081634,
+    "ev_sales": 201342.81601685067,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2019,
+    "ev_sales": 350.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2020,
+    "ev_sales": 270.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2021,
+    "ev_sales": 210.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2022,
+    "ev_sales": 260.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2023,
+    "ev_sales": 290.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2024,
+    "ev_sales": 2200.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2025,
+    "ev_sales": 15000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2026,
+    "ev_sales": 31673.581817591592,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2027,
+    "ev_sales": 63175.79851151976,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2028,
+    "ev_sales": 99628.9403428908,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2029,
+    "ev_sales": 126476.08927286879,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2030,
+    "ev_sales": 140393.73961037284,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2031,
+    "ev_sales": 146316.95698832997,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2032,
+    "ev_sales": 148623.7232121648,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2033,
+    "ev_sales": 149490.74246284648,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2034,
+    "ev_sales": 149812.2516987463,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Philippines",
+    "year": 2035,
+    "ev_sales": 149930.87656959798,
     "type": "Forecast"
   },
   {
@@ -5456,73 +5780,73 @@
   {
     "region_country": "Poland",
     "year": 2024,
-    "ev_sales": 17000.0,
+    "ev_sales": 22000.0,
     "type": "Actual"
   },
   {
     "region_country": "Poland",
     "year": 2025,
-    "ev_sales": 19800.68600206889,
-    "type": "Forecast"
+    "ev_sales": 50000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Poland",
     "year": 2026,
-    "ev_sales": 20173.353396831506,
+    "ev_sales": 77161.56251950322,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2027,
-    "ev_sales": 20315.27904486252,
+    "ev_sales": 120691.0050689367,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2028,
-    "ev_sales": 20368.470041929184,
+    "ev_sales": 178415.36710183183,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2029,
-    "ev_sales": 20388.284991351862,
+    "ev_sales": 245853.47588588795,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2030,
-    "ev_sales": 20395.649928449333,
+    "ev_sales": 313900.65744637465,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2031,
-    "ev_sales": 20398.385077926792,
+    "ev_sales": 373130.29784402467,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2032,
-    "ev_sales": 20399.400526316047,
+    "ev_sales": 418408.84921300126,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2033,
-    "ev_sales": 20399.777476910385,
+    "ev_sales": 449706.0527114517,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2034,
-    "ev_sales": 20399.917400961232,
+    "ev_sales": 469862.8036840545,
     "type": "Forecast"
   },
   {
     "region_country": "Poland",
     "year": 2035,
-    "ev_sales": 20399.96933993777,
+    "ev_sales": 482259.83454112534,
     "type": "Forecast"
   },
   {
@@ -5618,67 +5942,67 @@
   {
     "region_country": "Portugal",
     "year": 2025,
-    "ev_sales": 54607.582047859796,
-    "type": "Forecast"
+    "ev_sales": 52000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Portugal",
     "year": 2026,
-    "ev_sales": 63979.57510535279,
+    "ev_sales": 59684.88717154889,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2027,
-    "ev_sales": 70837.18260470545,
+    "ev_sales": 64617.14382303207,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2028,
-    "ev_sales": 75395.54993524487,
+    "ev_sales": 67662.07004931054,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2029,
-    "ev_sales": 78235.3204030617,
+    "ev_sales": 69444.0982164171,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2030,
-    "ev_sales": 79933.56020432056,
+    "ev_sales": 70454.5805427334,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2031,
-    "ev_sales": 80924.41046318425,
+    "ev_sales": 71017.3206472548,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2032,
-    "ev_sales": 81494.2309633796,
+    "ev_sales": 71327.56668679485,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2033,
-    "ev_sales": 81819.20308358084,
+    "ev_sales": 71497.65872607903,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2034,
-    "ev_sales": 82003.65568507776,
+    "ev_sales": 71590.6266103834,
     "type": "Forecast"
   },
   {
     "region_country": "Portugal",
     "year": 2035,
-    "ev_sales": 82108.06703270364,
+    "ev_sales": 71641.35547307524,
     "type": "Forecast"
   },
   {
@@ -5744,67 +6068,67 @@
   {
     "region_country": "Romania",
     "year": 2025,
-    "ev_sales": 16238.707567005507,
-    "type": "Forecast"
+    "ev_sales": 8800.0,
+    "type": "Actual"
   },
   {
     "region_country": "Romania",
     "year": 2026,
-    "ev_sales": 17076.793466770803,
+    "ev_sales": 15099.323004576703,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2027,
-    "ev_sales": 17527.687224404013,
+    "ev_sales": 16058.272423329148,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2028,
-    "ev_sales": 17761.440997269638,
+    "ev_sales": 16726.927235525978,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2029,
-    "ev_sales": 17880.297043376464,
+    "ev_sales": 17177.12274043226,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2030,
-    "ev_sales": 17940.135631564834,
+    "ev_sales": 17473.13063421347,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2031,
-    "ev_sales": 17970.11137152619,
+    "ev_sales": 17664.735973346025,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2032,
-    "ev_sales": 17985.08990652876,
+    "ev_sales": 17787.508042255227,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2033,
-    "ev_sales": 17992.565130136318,
+    "ev_sales": 17865.663471953645,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2034,
-    "ev_sales": 17996.293398580554,
+    "ev_sales": 17915.210034819094,
     "type": "Forecast"
   },
   {
     "region_country": "Romania",
     "year": 2035,
-    "ev_sales": 17998.152292251878,
+    "ev_sales": 17946.537310677733,
     "type": "Forecast"
   },
   {
@@ -5870,79 +6194,79 @@
   {
     "region_country": "Russia",
     "year": 2023,
-    "ev_sales": 1900.0,
+    "ev_sales": 4800.0,
     "type": "Actual"
   },
   {
     "region_country": "Russia",
     "year": 2024,
-    "ev_sales": 4600.0,
+    "ev_sales": 12000.0,
     "type": "Actual"
   },
   {
     "region_country": "Russia",
     "year": 2025,
-    "ev_sales": 7813.0067433442355,
-    "type": "Forecast"
+    "ev_sales": 12000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Russia",
     "year": 2026,
-    "ev_sales": 13131.318321683668,
+    "ev_sales": 15057.859484394976,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2027,
-    "ev_sales": 20158.73101566557,
+    "ev_sales": 15950.257560400341,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2028,
-    "ev_sales": 27769.580645744598,
+    "ev_sales": 16305.75946750012,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2029,
-    "ev_sales": 34425.858102968676,
+    "ev_sales": 16440.56148695018,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2030,
-    "ev_sales": 39243.146000195,
+    "ev_sales": 16490.71488554919,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2031,
-    "ev_sales": 42272.51821867605,
+    "ev_sales": 16509.242366849772,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2032,
-    "ev_sales": 44012.486860064004,
+    "ev_sales": 16516.068725469493,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2033,
-    "ev_sales": 44960.225244312714,
+    "ev_sales": 16518.581423059346,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2034,
-    "ev_sales": 45461.566738742345,
+    "ev_sales": 16519.505985220767,
     "type": "Forecast"
   },
   {
     "region_country": "Russia",
     "year": 2035,
-    "ev_sales": 45722.670695744935,
+    "ev_sales": 16519.84613867329,
     "type": "Forecast"
   },
   {
@@ -5998,12 +6322,6 @@
     "year": 2023,
     "ev_sales": 100.0,
     "type": "Actual"
-  },
-  {
-    "region_country": "Seychelles",
-    "year": 2025,
-    "ev_sales": 135.47037634317098,
-    "type": "Forecast"
   },
   {
     "region_country": "Seychelles",
@@ -6063,6 +6381,126 @@
     "region_country": "Seychelles",
     "year": 2035,
     "ev_sales": 697.1753928163903,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2016,
+    "ev_sales": 2.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2017,
+    "ev_sales": 540.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2018,
+    "ev_sales": 510.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2019,
+    "ev_sales": 1100.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2020,
+    "ev_sales": 500.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2021,
+    "ev_sales": 2500.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2022,
+    "ev_sales": 3200.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2023,
+    "ev_sales": 4500.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2024,
+    "ev_sales": 12000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2025,
+    "ev_sales": 20000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2026,
+    "ev_sales": 34878.538936301484,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2027,
+    "ev_sales": 56102.49701981294,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2028,
+    "ev_sales": 81911.05430859886,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2029,
+    "ev_sales": 107522.49327603397,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2030,
+    "ev_sales": 128293.02565394339,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2031,
+    "ev_sales": 142551.5055288921,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2032,
+    "ev_sales": 151255.83738686124,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2033,
+    "ev_sales": 156194.18445105356,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2034,
+    "ev_sales": 158880.0983155061,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Singapore",
+    "year": 2035,
+    "ev_sales": 160307.46012055155,
     "type": "Forecast"
   },
   {
@@ -6128,67 +6566,67 @@
   {
     "region_country": "Slovakia",
     "year": 2025,
-    "ev_sales": 2527.3701007750556,
-    "type": "Forecast"
+    "ev_sales": 4400.0,
+    "type": "Actual"
   },
   {
     "region_country": "Slovakia",
     "year": 2026,
-    "ev_sales": 2638.0847577917584,
+    "ev_sales": 5814.90459821955,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2027,
-    "ev_sales": 2697.4122754318987,
+    "ev_sales": 8065.58325730899,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2028,
-    "ev_sales": 2728.2171137215532,
+    "ev_sales": 10937.86460258193,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2029,
-    "ev_sales": 2743.9504359780776,
+    "ev_sales": 14422.47818657258,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2030,
-    "ev_sales": 2751.9184417479314,
+    "ev_sales": 18399.42600405746,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2031,
-    "ev_sales": 2755.9364900626106,
+    "ev_sales": 22633.821556989355,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2032,
-    "ev_sales": 2757.95829784082,
+    "ev_sales": 26821.733353799555,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2033,
-    "ev_sales": 2758.974525287532,
+    "ev_sales": 30672.14662714947,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2034,
-    "ev_sales": 2759.4850348018585,
+    "ev_sales": 33981.86677319935,
     "type": "Forecast"
   },
   {
     "region_country": "Slovakia",
     "year": 2035,
-    "ev_sales": 2759.741422459172,
+    "ev_sales": 36666.200754860765,
     "type": "Forecast"
   },
   {
@@ -6248,67 +6686,67 @@
   {
     "region_country": "Slovenia",
     "year": 2025,
-    "ev_sales": 4393.359594896901,
-    "type": "Forecast"
+    "ev_sales": 6400.0,
+    "type": "Actual"
   },
   {
     "region_country": "Slovenia",
     "year": 2026,
-    "ev_sales": 4704.375903043026,
+    "ev_sales": 7992.909062185691,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2027,
-    "ev_sales": 4896.776496537334,
+    "ev_sales": 10395.361241371016,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2028,
-    "ev_sales": 5010.512042309494,
+    "ev_sales": 13149.181204355547,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2029,
-    "ev_sales": 5075.947442945811,
+    "ev_sales": 16125.639975725046,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2030,
-    "ev_sales": 5113.0084211952035,
+    "ev_sales": 19145.235950533326,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2031,
-    "ev_sales": 5133.812547612434,
+    "ev_sales": 22017.975216769395,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2032,
-    "ev_sales": 5145.432506113049,
+    "ev_sales": 24588.71603120231,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2033,
-    "ev_sales": 5151.904559544158,
+    "ev_sales": 26766.197927609795,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2034,
-    "ev_sales": 5155.503718501132,
+    "ev_sales": 28526.357215052896,
     "type": "Forecast"
   },
   {
     "region_country": "Slovenia",
     "year": 2035,
-    "ev_sales": 5157.503499626918,
+    "ev_sales": 29896.191748219724,
     "type": "Forecast"
   },
   {
@@ -6386,67 +6824,67 @@
   {
     "region_country": "South Africa",
     "year": 2025,
-    "ev_sales": 1835.0248206150338,
-    "type": "Forecast"
+    "ev_sales": 1000.0,
+    "type": "Actual"
   },
   {
     "region_country": "South Africa",
     "year": 2026,
-    "ev_sales": 2628.1267028910142,
+    "ev_sales": 1317.8604235817581,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2027,
-    "ev_sales": 3527.5464374241137,
+    "ev_sales": 1379.1098836883584,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2028,
-    "ev_sales": 4419.885146064261,
+    "ev_sales": 1410.3358828539058,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2029,
-    "ev_sales": 5195.1659961480855,
+    "ev_sales": 1425.7142742422159,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2030,
-    "ev_sales": 5794.804476289956,
+    "ev_sales": 1433.1589132265021,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2031,
-    "ev_sales": 6218.211638756344,
+    "ev_sales": 1436.732860231112,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2032,
-    "ev_sales": 6498.318024785477,
+    "ev_sales": 1438.4417221420156,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2033,
-    "ev_sales": 6675.719919324916,
+    "ev_sales": 1439.2572340466097,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2034,
-    "ev_sales": 6784.992013846477,
+    "ev_sales": 1439.6460595167557,
     "type": "Forecast"
   },
   {
     "region_country": "South Africa",
     "year": 2035,
-    "ev_sales": 6851.149230065347,
+    "ev_sales": 1439.8313652489735,
     "type": "Forecast"
   },
   {
@@ -6542,67 +6980,67 @@
   {
     "region_country": "Spain",
     "year": 2025,
-    "ev_sales": 75106.11564288185,
-    "type": "Forecast"
+    "ev_sales": 110000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Spain",
     "year": 2026,
-    "ev_sales": 83068.73802477121,
+    "ev_sales": 151216.04426485792,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2027,
-    "ev_sales": 88346.48083798065,
+    "ev_sales": 211871.52185203545,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2028,
-    "ev_sales": 91626.76223011526,
+    "ev_sales": 289434.92094720126,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2029,
-    "ev_sales": 93584.72746046864,
+    "ev_sales": 383143.53073571617,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2030,
-    "ev_sales": 94725.31026817737,
+    "ev_sales": 488892.3599607789,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2031,
-    "ev_sales": 95380.33672565408,
+    "ev_sales": 599422.5443643404,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2032,
-    "ev_sales": 95753.43679178493,
+    "ev_sales": 706069.6111441845,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2033,
-    "ev_sales": 95964.95965153654,
+    "ev_sales": 801317.2168103852,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2034,
-    "ev_sales": 96084.56062017205,
+    "ev_sales": 880688.3436972201,
     "type": "Forecast"
   },
   {
     "region_country": "Spain",
     "year": 2035,
-    "ev_sales": 96152.08472982919,
+    "ev_sales": 943097.5162285992,
     "type": "Forecast"
   },
   {
@@ -6698,67 +7136,67 @@
   {
     "region_country": "Sweden",
     "year": 2025,
-    "ev_sales": 125065.38404311317,
-    "type": "Forecast"
+    "ev_sales": 100000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Sweden",
     "year": 2026,
-    "ev_sales": 128751.76305484398,
+    "ev_sales": 126215.19026310313,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2027,
-    "ev_sales": 130501.96898652092,
+    "ev_sales": 128992.10708754795,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2028,
-    "ev_sales": 131314.15730910882,
+    "ev_sales": 130452.34940689137,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2029,
-    "ev_sales": 131687.05697311385,
+    "ev_sales": 131208.04000978378,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2030,
-    "ev_sales": 131857.4274200584,
+    "ev_sales": 131595.8832264835,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2031,
-    "ev_sales": 131935.0915921768,
+    "ev_sales": 131794.08770367247,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2032,
-    "ev_sales": 131970.4589054384,
+    "ev_sales": 131895.15759259943,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2033,
-    "ev_sales": 131986.5572296798,
+    "ev_sales": 131946.63847364098,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2034,
-    "ev_sales": 131993.88323066637,
+    "ev_sales": 131972.84584614477,
     "type": "Forecast"
   },
   {
     "region_country": "Sweden",
     "year": 2035,
-    "ev_sales": 131997.21681364215,
+    "ev_sales": 131986.1833759208,
     "type": "Forecast"
   },
   {
@@ -6848,67 +7286,67 @@
   {
     "region_country": "Switzerland",
     "year": 2025,
-    "ev_sales": 57761.072505453194,
-    "type": "Forecast"
+    "ev_sales": 53000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Switzerland",
     "year": 2026,
-    "ev_sales": 60255.103302683405,
+    "ev_sales": 59644.93748488096,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2027,
-    "ev_sales": 61718.53760691028,
+    "ev_sales": 61297.858164519974,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2028,
-    "ev_sales": 62552.82827732786,
+    "ev_sales": 62275.3236495671,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2029,
-    "ev_sales": 63020.64489379342,
+    "ev_sales": 62842.893499159116,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2030,
-    "ev_sales": 63280.53507748719,
+    "ev_sales": 63168.965946948694,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2031,
-    "ev_sales": 63424.1676205504,
+    "ev_sales": 63355.15188590591,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2032,
-    "ev_sales": 63503.32113209727,
+    "ev_sales": 63461.09132282745,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2033,
-    "ev_sales": 63546.872382784226,
+    "ev_sales": 63521.25048445588,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2034,
-    "ev_sales": 63570.81397367443,
+    "ev_sales": 63555.373981338875,
     "type": "Forecast"
   },
   {
     "region_country": "Switzerland",
     "year": 2035,
-    "ev_sales": 63583.96917504356,
+    "ev_sales": 63574.71707521628,
     "type": "Forecast"
   },
   {
@@ -7004,67 +7442,67 @@
   {
     "region_country": "Thailand",
     "year": 2025,
-    "ev_sales": 97700.20182573448,
-    "type": "Forecast"
+    "ev_sales": 120000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Thailand",
     "year": 2026,
-    "ev_sales": 106762.0391042923,
+    "ev_sales": 132218.4722001372,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2027,
-    "ev_sales": 110533.59556992211,
+    "ev_sales": 139429.43934428037,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2028,
-    "ev_sales": 111989.00321307003,
+    "ev_sales": 142284.15890780426,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2029,
-    "ev_sales": 112534.10806165561,
+    "ev_sales": 143363.98684235234,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2030,
-    "ev_sales": 112735.97849841682,
+    "ev_sales": 143765.36876420063,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2031,
-    "ev_sales": 112810.42483000935,
+    "ev_sales": 143913.59499950576,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2032,
-    "ev_sales": 112837.83684961451,
+    "ev_sales": 143968.20131734936,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2033,
-    "ev_sales": 112847.92452023023,
+    "ev_sales": 143988.30028696847,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2034,
-    "ev_sales": 112851.6360206906,
+    "ev_sales": 143995.6956967517,
     "type": "Forecast"
   },
   {
     "region_country": "Thailand",
     "year": 2035,
-    "ev_sales": 112853.00146683354,
+    "ev_sales": 143998.41650711326,
     "type": "Forecast"
   },
   {
@@ -7130,79 +7568,79 @@
   {
     "region_country": "Turkiye",
     "year": 2023,
-    "ev_sales": 66000.0,
+    "ev_sales": 65000.0,
     "type": "Actual"
   },
   {
     "region_country": "Turkiye",
     "year": 2024,
-    "ev_sales": 99000.0,
+    "ev_sales": 95000.0,
     "type": "Actual"
   },
   {
     "region_country": "Turkiye",
     "year": 2025,
-    "ev_sales": 154694.73477253583,
-    "type": "Forecast"
+    "ev_sales": 190000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Turkiye",
     "year": 2026,
-    "ev_sales": 191346.61469254442,
+    "ev_sales": 277451.51814811956,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2027,
-    "ev_sales": 209617.23207832017,
+    "ev_sales": 338739.60170967673,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2028,
-    "ev_sales": 217248.4643651479,
+    "ev_sales": 370154.6166663375,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2029,
-    "ev_sales": 220197.53835595777,
+    "ev_sales": 383831.1712794407,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2030,
-    "ev_sales": 221302.68818567053,
+    "ev_sales": 389358.41046185757,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2031,
-    "ev_sales": 221712.04640058035,
+    "ev_sales": 391524.5788448536,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2032,
-    "ev_sales": 221863.0221741153,
+    "ev_sales": 392363.25858042086,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2033,
-    "ev_sales": 221918.61480457688,
+    "ev_sales": 392686.44134317804,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2034,
-    "ev_sales": 221939.073200806,
+    "ev_sales": 392810.75200762844,
     "type": "Forecast"
   },
   {
     "region_country": "Turkiye",
     "year": 2035,
-    "ev_sales": 221946.60037329007,
+    "ev_sales": 392858.53395412833,
     "type": "Forecast"
   },
   {
@@ -7298,67 +7736,199 @@
   {
     "region_country": "USA",
     "year": 2025,
-    "ev_sales": 1475222.3756622216,
-    "type": "Forecast"
+    "ev_sales": 1200000.0,
+    "type": "Actual"
   },
   {
     "region_country": "USA",
     "year": 2026,
-    "ev_sales": 1646533.9282863925,
+    "ev_sales": 1352871.2528110845,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2027,
-    "ev_sales": 1769295.3300440272,
+    "ev_sales": 1392928.234420758,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2028,
-    "ev_sales": 1851787.8821659572,
+    "ev_sales": 1414910.757966118,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2029,
-    "ev_sales": 1904852.8855366732,
+    "ev_sales": 1426725.2731758435,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2030,
-    "ev_sales": 1938035.5336252681,
+    "ev_sales": 1433003.846333466,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2031,
-    "ev_sales": 1958419.4515757717,
+    "ev_sales": 1436320.4891738126,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2032,
-    "ev_sales": 1970804.6179686605,
+    "ev_sales": 1438066.943366809,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2033,
-    "ev_sales": 1978279.7036383422,
+    "ev_sales": 1438985.0410015217,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2034,
-    "ev_sales": 1982773.1335928694,
+    "ev_sales": 1439467.253319942,
     "type": "Forecast"
   },
   {
     "region_country": "USA",
     "year": 2035,
-    "ev_sales": 1985467.6786479866,
+    "ev_sales": 1439720.4085639676,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2012,
+    "ev_sales": 200.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2013,
+    "ev_sales": 94.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2015,
+    "ev_sales": 32.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2017,
+    "ev_sales": 420.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2018,
+    "ev_sales": 210.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2019,
+    "ev_sales": 170.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2020,
+    "ev_sales": 630.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2021,
+    "ev_sales": 3100.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2022,
+    "ev_sales": 9800.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2023,
+    "ev_sales": 11000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2024,
+    "ev_sales": 17000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2025,
+    "ev_sales": 24000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2026,
+    "ev_sales": 28034.917877773834,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2027,
+    "ev_sales": 30886.662771199262,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2028,
+    "ev_sales": 32499.172867142992,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2029,
+    "ev_sales": 33348.40270253619,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2030,
+    "ev_sales": 33778.9469512838,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2031,
+    "ev_sales": 33993.014673007056,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2032,
+    "ev_sales": 34098.418910942855,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2033,
+    "ev_sales": 34150.06991143069,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2034,
+    "ev_sales": 34175.320752354826,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "United Arab Emirates",
+    "year": 2035,
+    "ev_sales": 34187.65101311355,
     "type": "Forecast"
   },
   {
@@ -7454,67 +8024,181 @@
   {
     "region_country": "United Kingdom",
     "year": 2025,
-    "ev_sales": 418069.09637643426,
-    "type": "Forecast"
+    "ev_sales": 470000.0,
+    "type": "Actual"
   },
   {
     "region_country": "United Kingdom",
     "year": 2026,
-    "ev_sales": 436686.3867594696,
+    "ev_sales": 501970.88024434116,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2027,
-    "ev_sales": 446376.2635096217,
+    "ev_sales": 527864.8843091931,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2028,
-    "ev_sales": 451257.40838679706,
+    "ev_sales": 543393.2043762716,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2029,
-    "ev_sales": 453675.73475095193,
+    "ev_sales": 552395.250239351,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2030,
-    "ev_sales": 454864.0205445682,
+    "ev_sales": 557511.7222787206,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2031,
-    "ev_sales": 455445.5350551705,
+    "ev_sales": 560387.1231514905,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2032,
-    "ev_sales": 455729.54589087446,
+    "ev_sales": 561992.8244213955,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2033,
-    "ev_sales": 455868.1213856247,
+    "ev_sales": 562886.3086114707,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2034,
-    "ev_sales": 455935.70347401977,
+    "ev_sales": 563382.4997884957,
     "type": "Forecast"
   },
   {
     "region_country": "United Kingdom",
     "year": 2035,
-    "ev_sales": 455968.65504518774,
+    "ev_sales": 563657.7536506602,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2017,
+    "ev_sales": 20.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2018,
+    "ev_sales": 5.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2019,
+    "ev_sales": 6.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2020,
+    "ev_sales": 67.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2021,
+    "ev_sales": 590.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2022,
+    "ev_sales": 1300.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2023,
+    "ev_sales": 2000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2024,
+    "ev_sales": 4000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2025,
+    "ev_sales": 11000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2026,
+    "ev_sales": 24070.161854086673,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2027,
+    "ev_sales": 45916.87927111293,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2028,
+    "ev_sales": 71169.58519547302,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2029,
+    "ev_sales": 90662.08658015104,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2030,
+    "ev_sales": 101533.57824079841,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2031,
+    "ev_sales": 106527.37614994815,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2032,
+    "ev_sales": 108615.80950436414,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2033,
+    "ev_sales": 109454.68995126904,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2034,
+    "ev_sales": 109786.17273695361,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uruguay",
+    "year": 2035,
+    "ev_sales": 109916.30801468008,
     "type": "Forecast"
   },
   {
@@ -7528,6 +8212,72 @@
     "year": 2024,
     "ev_sales": 5600.0,
     "type": "Actual"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2025,
+    "ev_sales": 10000.0,
+    "type": "Actual"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2026,
+    "ev_sales": 17018.66281856505,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2027,
+    "ev_sales": 22698.6953029846,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2028,
+    "ev_sales": 25875.74298115654,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2029,
+    "ev_sales": 27280.429992602985,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2030,
+    "ev_sales": 27836.339864562124,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2031,
+    "ev_sales": 28046.591207099256,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2032,
+    "ev_sales": 28124.739712633607,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2033,
+    "ev_sales": 28153.598629404143,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2034,
+    "ev_sales": 28164.230138530373,
+    "type": "Forecast"
+  },
+  {
+    "region_country": "Uzbekistan",
+    "year": 2035,
+    "ev_sales": 28168.143272716512,
+    "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
@@ -7562,67 +8312,67 @@
   {
     "region_country": "Viet Nam",
     "year": 2025,
-    "ev_sales": 143462.50179968134,
-    "type": "Forecast"
+    "ev_sales": 180000.0,
+    "type": "Actual"
   },
   {
     "region_country": "Viet Nam",
     "year": 2026,
-    "ev_sales": 236089.8384416417,
+    "ev_sales": 415345.71734286385,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2027,
-    "ev_sales": 309635.49622448237,
+    "ev_sales": 806080.7695914159,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2028,
-    "ev_sales": 349712.6219513611,
+    "ev_sales": 1236220.401487349,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2029,
-    "ev_sales": 367197.0118088543,
+    "ev_sales": 1540203.9217686506,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2030,
-    "ev_sales": 374077.29059975647,
+    "ev_sales": 1694297.570229638,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2031,
-    "ev_sales": 376673.72733895446,
+    "ev_sales": 1759402.3069116762,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2032,
-    "ev_sales": 377637.9950024119,
+    "ev_sales": 1784767.9320091151,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2033,
-    "ev_sales": 377993.97259874915,
+    "ev_sales": 1794336.0187495064,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2034,
-    "ev_sales": 378125.0983550605,
+    "ev_sales": 1797900.940698932,
     "type": "Forecast"
   },
   {
     "region_country": "Viet Nam",
     "year": 2035,
-    "ev_sales": 378173.3597178677,
+    "ev_sales": 1799223.0646629096,
     "type": "Forecast"
   },
   {
@@ -7640,7 +8390,7 @@
   {
     "region_country": "World",
     "year": 2012,
-    "ev_sales": 58000.0,
+    "ev_sales": 59000.0,
     "type": "Actual"
   },
   {
@@ -7718,67 +8468,67 @@
   {
     "region_country": "World",
     "year": 2025,
-    "ev_sales": 12303216.626684848,
-    "type": "Forecast"
+    "ev_sales": 14000000.0,
+    "type": "Actual"
   },
   {
     "region_country": "World",
     "year": 2026,
-    "ev_sales": 12952793.683102552,
+    "ev_sales": 15068359.99277728,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2027,
-    "ev_sales": 13295172.856226802,
+    "ev_sales": 15968008.090938432,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2028,
-    "ev_sales": 13468822.89216243,
+    "ev_sales": 16513020.21994899,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2029,
-    "ev_sales": 13555177.88552815,
+    "ev_sales": 16830581.48249711,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2030,
-    "ev_sales": 13597700.958665648,
+    "ev_sales": 17011429.93788749,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2031,
-    "ev_sales": 13618538.73043376,
+    "ev_sales": 17113082.164127763,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2032,
-    "ev_sales": 13628725.63844367,
+    "ev_sales": 17169799.296910483,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2033,
-    "ev_sales": 13633699.880880723,
+    "ev_sales": 17201314.53884509,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2034,
-    "ev_sales": 13636127.408022812,
+    "ev_sales": 17218786.06862824,
     "type": "Forecast"
   },
   {
     "region_country": "World",
     "year": 2035,
-    "ev_sales": 13637311.759151498,
+    "ev_sales": 17228459.681919485,
     "type": "Forecast"
   }
 ]

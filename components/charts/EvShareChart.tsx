@@ -52,7 +52,7 @@ function EvShareChart({ data, preview = false, hideStatsRow = false, onStatsChan
     setTooltipPos(null);
   }, [year, data, containerWidth]);
 
-  // AGGREGATES (EU27, World, Rest of the world, Central and South America) are excluded here —
+  // AGGREGATES (EU27, World) are excluded here —
   // this chart only ever shows individual countries, not regional aggregates.
   const filtered = useMemo(
     () => data

@@ -26,18 +26,18 @@ const dataSources = [
     title: "IEA Global EV Outlook",
     description: "Battery electric vehicle (BEV) sales by country and region, the basis for every EV chart and forecast on this site.",
     metaRows: [
-      { label: "Coverage", value: "2010–2024 recorded, extended through 2035" },
+      { label: "Coverage", value: "2010–2025 recorded, extended through 2035" },
       { label: "Unit", value: "Vehicles sold" },
-      { label: "Countries", value: "56, including 3 regional aggregates" },
+      { label: "Countries", value: "63, including 2 regional aggregates" },
       { label: "License", value: "IEA Terms of Use" },
     ],
     files: ["ev_sales.csv", "ev_data.json"],
   },
   {
     title: "Historical Oil Prices",
-    description: "Annual Brent and WTI crude prices, nominal and adjusted for inflation to 2024 dollars, used by the Historical Oil Prices chart and the EV Oil Savings calculator on the EV Impact page.",
+    description: "Annual Brent and WTI crude prices, nominal and adjusted for inflation to 2025 dollars, used by the Historical Oil Prices chart and the EV Oil Savings calculator on the EV Impact page.",
     metaRows: [
-      { label: "Coverage", value: "1986–2026, annual" },
+      { label: "Coverage", value: "1986–2025, annual" },
       { label: "Unit", value: "USD per barrel" },
       { label: "Source", value: "US Energy Information Administration (EIA), via FRED (Federal Reserve Economic Data)" },
       { label: "License", value: "Public domain" },
@@ -48,7 +48,7 @@ const dataSources = [
     title: "World Bank GDP",
     description: "Gross Domestic Product by country, used to turn estimated oil savings into a percentage of each country's economy. Only the 13 countries with GDP data can be selected in the EV Oil Savings calculator, fewer than the EV sales data alone covers.",
     metaRows: [
-      { label: "Coverage", value: "2023, nominal" },
+      { label: "Coverage", value: "2025, nominal" },
       { label: "Unit", value: "USD billions" },
       { label: "Countries", value: "13" },
       { label: "License", value: "Open" },

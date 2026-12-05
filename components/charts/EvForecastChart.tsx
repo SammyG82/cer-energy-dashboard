@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 import * as d3 from "d3";
 import type { EvRow } from "@/lib/data";
-import { EV_DISPLAY_NAMES, fmtEvSales, fmtEvSalesAxis, COUNTRY_COLORS, dn, TOP_5_MARKETS } from "@/lib/data";
+import { EV_DISPLAY_NAMES, fmtEvSales, fmtEvSalesAxis, COUNTRY_COLORS, dn, TOP_5_MARKETS, AGGREGATES } from "@/lib/data";
 import { tooltipStyle, useContainerSize, useReportValue, toggleSelection, drawHorizontalGridLines, drawForecastBoundary, drawCrosshair, drawTickDot, useEvForecastBoundary, FORECAST_DASH, useRankedLeader, useRankedLegendEntries, previewHeight, leftAlignYAxisLabels, drawLeaderCallout, DEFAULT_COUNTRY_COLOR, pointerToYear, toPanelEntries } from "@/lib/ui-utils";
 import RegionPicker from "@/components/ui/RegionPicker";
 import PreviewTooltip from "@/components/ui/PreviewTooltip";
@@ -42,6 +42,7 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
 
   const allRegions = useMemo(
     () => Array.from(new Set(data.map((d) => d.region_country)))
+      .filter((r) => !AGGREGATES.has(r))
       .sort((a, b) => (EV_DISPLAY_NAMES[a] ?? a).localeCompare(EV_DISPLAY_NAMES[b] ?? b)),
     [data]
   );
@@ -80,7 +81,7 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
   // year), not fixed per-country identity — matches the mock's right-edge visual ordering,
   // which is why the RankedLegend caption below names maxYear explicitly rather than implying
   // this is "who leads today". RegionPicker's picker-list swatches intentionally keep the
-  // separate, stable per-country `colorMap` below (browsing all ~54 regions by a changing rank
+  // separate, stable per-country `colorMap` below (browsing all ~61 regions by a changing rank
   // color would be confusing there), so this only touches the chart's own drawn output.
   // useCallback keeps these stable across renders - useRankedLeader memoizes its result on
   // these functions' identity, and that result feeds the draw effect's deps below, so fresh
@@ -97,7 +98,7 @@ function EvForecastChart({ data, preview = false, onYearChange, onSelectionChang
   const regionKeyFn = useCallback((r: { region: string }) => r.region, []);
   // Past RANK_COLORS' 10 entries, fall back to the stable per-region palette instead of
   // collapsing every remaining region into one gray — the default top-5 selection never
-  // hits this, but RegionPicker lets a user manually select more than 10 of the ~54
+  // hits this, but RegionPicker lets a user manually select more than 10 of the ~61
   // regions, and unlike EvShareChart's labeled bars this chart has no other way to tell
   // overflow lines apart.
   const regionOverflowColorFn = useCallback((r: { region: string }) => colorMap[r.region] ?? DEFAULT_COUNTRY_COLOR, [colorMap]);

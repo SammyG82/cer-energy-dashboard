@@ -1,8 +1,8 @@
 """
 EV data extraction script.
 Reads:  ../analysis/IEA_Global_EV_Data_2025.csv
-Writes: ev_sales.csv   (same directory as this script)
-        ev_data.json   (same directory as this script)
+Writes: ../public/data/ev_sales.csv
+        ../public/data/ev_data.json
 
 Run from eda/:  python ev_extract.py
 """
@@ -35,13 +35,17 @@ ev_hist = ev_hist[["region_country", "year", "ev_sales", "type"]]
 
 # ── Remove rogue "Actual" rows for future years ───────────────────────────────
 # Some IEA regions have a 2030 "Historical" row that is actually a policy target.
-ev_hist = ev_hist[ev_hist["year"] <= 2024]
+ev_hist = ev_hist[ev_hist["year"] <= 2025]
 
 # ── Exclude aggregate/regional groupings ─────────────────────────────────────
+# "Central and South America" (renamed "Latin America" in the 2026 edition) was
+# never in this set despite being an aggregate, not a country — it was leaking
+# into the per-country chart/S-curve fit. Fixed as part of the 2026 edition refresh.
 EXCLUDE_REGIONS = {
     "Africa", "Asia Pacific", "Europe",
-    "Middle East and Caspian", "North America",
-    "Rest of the world",
+    "Middle East and Caspian", "Latin America",
+    "Advanced Economies", "Developing Economies excl. China",
+    "Southeast Asia",
 }
 
 # Aggregates kept in the output but not fitted with an S-curve.
@@ -55,7 +59,9 @@ def logistic_model(t, K, r, t0):
     return K / (1 + np.exp(-r * (t - t0)))
 
 # setup years for projection
-future_years = np.arange(2025, 2036)
+# Starts the year after the last historical year above (2025) — if these drift apart,
+# forecast rows duplicate the final historical year's x-value instead of picking up after it.
+future_years = np.arange(2026, 2036)
 forecast_rows = []
 
 # iterate through each country to fit and forecast
@@ -102,21 +108,21 @@ ev_out = pd.concat([ev_hist, forecast_df], ignore_index=True)
 ev_out = ev_out.sort_values(["region_country", "year"]).reset_index(drop=True)
 
 # ── Write outputs ─────────────────────────────────────────────────────────────
-ev_out.to_csv("ev_sales.csv", index=False)
+ev_out.to_csv("../public/data/ev_sales.csv", index=False)
 print(f"ev_sales.csv written — {len(ev_out)} rows")
 
 ev_out["year"] = ev_out["year"].astype(int)
 records = ev_out.to_dict("records")
-with open("ev_data.json", "w") as f:
+with open("../public/data/ev_data.json", "w") as f:
     json.dump(records, f, indent=2)
 print(f"ev_data.json written — {len(records)} records")
 
 # ── Sanity checks ─────────────────────────────────────────────────────────────
 n_regions = ev_out["region_country"].nunique()
 n_forecast = ev_out[ev_out["type"] == "Forecast"]["region_country"].nunique()
-print(f"Distinct regions: {n_regions}  (expected: 56 — 55 countries + EU27 aggregate)")
-print(f"Regions with S-curve forecast: {n_forecast}  (expected: 55 — Uzbekistan has <3 data points)")
-if n_regions < 55:
+print(f"Distinct regions: {n_regions}  (expected: 63 — 61 countries + World + EU27 aggregates)")
+print(f"Regions with S-curve forecast: {n_forecast}  (expected: ~63 — World/EU27 are fitted too since SKIP_FORECAST is empty; some new, data-sparse countries may have <3 points)")
+if n_regions < 61:
     print("WARNING: fewer regions than expected — some may have LDV data only, not Cars.")
     print("Consider changing mode filter to 'LDV' or checking IEA data structure.")
 

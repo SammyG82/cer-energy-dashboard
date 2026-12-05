@@ -31,7 +31,16 @@ interface Props {
 
 const LINE_COLOR = SINGLE_SERIES_LINE_COLOR;
 
-function HistoricalOilPricesChart({ oilPrices, onStatsChange, onPinnedChange }: Props) {
+function HistoricalOilPricesChart({ oilPrices: rawOilPrices, onStatsChange, onPinnedChange }: Props) {
+  // Brent's series starts later than WTI's (1987 vs 1986 in the raw FRED data). Trimming both
+  // benchmarks to Brent's start keeps the x-axis, and the WTI/Brent average-price stats, synced
+  // to the same year range regardless of which benchmark is active — a deliberate design choice,
+  // not a workaround for missing data. See .claude/DECISIONS.md.
+  const oilPrices = useMemo(() => {
+    const firstBrentYear = rawOilPrices.find((d) => d.brent_nominal !== null)?.year;
+    return firstBrentYear !== undefined ? rawOilPrices.filter((d) => d.year >= firstBrentYear) : rawOilPrices;
+  }, [rawOilPrices]);
+
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { width: containerWidth } = useContainerSize(containerRef);
@@ -211,7 +220,7 @@ function HistoricalOilPricesChart({ oilPrices, onStatsChange, onPinnedChange }: 
 
       <div className="flex gap-5 text-xs text-muted">
         <span className="flex items-center gap-1.5"><span className="block w-3.5 h-0.5 bg-navy-600" aria-hidden="true" />Nominal</span>
-        <span className="flex items-center gap-1.5"><span className="block w-3.5 h-0.5 bg-navy-600 opacity-40" aria-hidden="true" />Adjusted (2024 dollars)</span>
+        <span className="flex items-center gap-1.5"><span className="block w-3.5 h-0.5 bg-navy-600 opacity-40" aria-hidden="true" />Adjusted (2025 dollars)</span>
       </div>
     </div>
   );

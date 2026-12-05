@@ -1,7 +1,9 @@
 """
 Extracts annual average WTI and Brent crude oil prices from the FRED Excel data,
-deflates them to real 2024 USD using US CPI from the IMF CPI CSV, and writes
-public/data/oil_prices.json.
+deflates them to real 2025 USD using US CPI from the IMF CPI CSV, and writes
+public/data/oil_prices.json. Drops any year after MAX_YEAR even if the FRED
+Excel export already has a partial row for it (project policy: don't publish
+a partial year's average as if it were a full one).
 
 Run this manually once a year when refreshing the data:
   1. Download updated Brent/WTI daily prices from FRED as an Excel file
@@ -22,7 +24,8 @@ EXCEL_PATH = Path(__file__).parent.parent / "analysis" / "fred-oil.xlsx"
 CPI_PATH   = Path(__file__).parent.parent / "analysis" / "imf-cpi.csv"
 OUT_PATH   = Path(__file__).parent.parent / "public" / "data" / "oil_prices.json"
 
-BASE_YEAR = 2024  # real prices expressed in 2024 USD
+BASE_YEAR = 2025  # real prices expressed in 2025 USD
+MAX_YEAR = 2025  # drop any later year even if FRED's Excel export already has partial data for it
 
 
 def load_oil_prices() -> pd.DataFrame:
@@ -48,7 +51,7 @@ def load_oil_prices() -> pd.DataFrame:
     brent_annual = df["DCOILBRENTEU"].resample("YE").mean()
     wti_annual   = df["DCOILWTICO"].resample("YE").mean()
 
-    all_years = sorted(set(brent_annual.index.year) | set(wti_annual.index.year))
+    all_years = sorted(y for y in set(brent_annual.index.year) | set(wti_annual.index.year) if y <= MAX_YEAR)
     rows = []
     for year in all_years:
         b = brent_annual[brent_annual.index.year == year].values

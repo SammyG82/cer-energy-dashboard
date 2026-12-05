@@ -63,8 +63,6 @@ analysis/oil_info/net_trade_forecast.csv
 analysis/oil_info/oil_imports_arima_forecast_fixed.csv
 
 # EDA notebook outputs (re-run notebooks to regenerate; public/data/ is source of truth)
-eda/ev_data.json
-eda/ev_sales.csv
 eda/merged_targets_clean.csv
 
 # Raw source data for oil price script (process manually, commit only oil_prices.json)

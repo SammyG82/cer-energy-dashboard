@@ -156,7 +156,7 @@ export default function EvGdpImpactClient() {
           id="ev-gdp-section"
           title="EV Oil Savings"
           subtitle="Pick a country and an adoption scenario, then hover to see displaced oil in barrels (bbl), cost savings, and the share of GDP those savings represent for any year. Prices use the Brent or WTI (West Texas Intermediate) crude benchmark."
-          source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve model, assuming 1,300 gallons displaced per EV each year, priced against EIA crude benchmarks and World Bank GDP, 2023."
+          source="IEA Global EV Outlook 2026 for recorded sales. The forecast is CER's own logistic S-curve model, assuming 1,300 gallons displaced per EV each year, priced against EIA crude benchmarks and World Bank GDP, 2025."
           statPanel={
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>
@@ -212,8 +212,8 @@ export default function EvGdpImpactClient() {
         <Section
           id="historical-oil-prices"
           title="Historical Oil Prices"
-          subtitle="Brent and WTI (West Texas Intermediate) crude prices since 1986, shown nominal and adjusted for inflation to 2024 dollars. Hover to see prices for any year."
-          source="Brent and WTI spot prices from the EIA, retrieved via FRED (Federal Reserve Economic Data) and averaged to annual figures. Dashed lines restate each year in 2024 dollars using International Monetary Fund (IMF) consumer price data, 1986 to 2026."
+          subtitle="Brent and WTI (West Texas Intermediate) crude prices since 1987, shown nominal and adjusted for inflation to 2025 dollars. Hover to see prices for any year."
+          source="Brent and WTI spot prices from the EIA, retrieved via FRED (Federal Reserve Economic Data) and averaged to annual figures. Dashed lines restate each year in 2025 dollars using International Monetary Fund (IMF) consumer price data, 1987 to 2025."
           statPanel={
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>
@@ -221,7 +221,7 @@ export default function EvGdpImpactClient() {
                   label={`${oilPriceStats ? benchmarkLabel(oilPriceStats.benchmark) : "Brent"} Annual Peak (${oilPriceStats?.peakYear ?? "—"})`}
                   value={oilPriceStats ? `$${oilPriceStats.peak.toFixed(2)}/bbl` : "—"} />
                 <StatCard variant="bare" size="xl"
-                  label={`${oilPriceStats ? benchmarkLabel(oilPriceStats.benchmark) : "Brent"} Average Price (2024 Dollars)`}
+                  label={`${oilPriceStats ? benchmarkLabel(oilPriceStats.benchmark) : "Brent"} Average Price (2025 Dollars)`}
                   value={oilPriceStats ? `$${oilPriceStats.avgReal.toFixed(2)}/bbl` : "—"} />
               </div>
               <PinnedPanel
@@ -238,7 +238,7 @@ export default function EvGdpImpactClient() {
                     },
                     {
                       key: "real",
-                      label: `${benchmarkLabel(oilPricePinned.benchmark)} adjusted (2024 dollars)`,
+                      label: `${benchmarkLabel(oilPricePinned.benchmark)} adjusted (2025 dollars)`,
                       value: oilPricePinned.real != null ? `$${oilPricePinned.real.toFixed(2)}` : "—",
                       color: SINGLE_SERIES_LINE_COLOR,
                       dotClassName: "w-2.5 h-2.5 opacity-40",

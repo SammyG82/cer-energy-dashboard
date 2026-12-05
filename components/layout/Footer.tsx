@@ -21,7 +21,7 @@ export default function Footer() {
           </p>
         </div>
         <p className="text-xs text-muted max-w-[62ch] mt-1">
-          <span className="font-bold text-neutral-900">Data sources.</span>{" "}International Energy Agency (IEA) {OIL_TRADE_DATABASE_NAME} (1971–2023) and Global EV Outlook 2025; crude oil prices from the US Energy Information Administration (EIA) via FRED (Federal Reserve Economic Data), inflation-adjusted using International Monetary Fund (IMF) consumer price data; World Bank GDP (2023).
+          <span className="font-bold text-neutral-900">Data sources.</span>{" "}International Energy Agency (IEA) {OIL_TRADE_DATABASE_NAME} (1971–2023) and Global EV Outlook 2026; crude oil prices from the US Energy Information Administration (EIA) via FRED (Federal Reserve Economic Data), inflation-adjusted using International Monetary Fund (IMF) consumer price data; World Bank GDP (2025).
         </p>
         <nav className="flex flex-col gap-0.5 mt-0.5" aria-label="Footer links">
           <Link href="/about/" className={footerLinkClasses}>

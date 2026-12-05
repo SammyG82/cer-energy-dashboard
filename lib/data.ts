@@ -64,7 +64,6 @@ export const EV_DISPLAY_NAMES: Record<string, string> = {
   "Korea": "South Korea",
   "Viet Nam": "Vietnam",
   "World": "Global Total",
-  "Rest of the world": "Other Countries",
   "United Kingdom": "UK",
   "EU27": "EU",
 };
@@ -72,7 +71,7 @@ export const EV_DISPLAY_NAMES: Record<string, string> = {
 export const dn = (r: string): string => EV_DISPLAY_NAMES[r] ?? r;
 
 // Raw region keys only — do not call AGGREGATES.has(dn(r))
-export const AGGREGATES = new Set(["World", "Rest of the world", "Central and South America", "EU27"]);
+export const AGGREGATES = new Set(["World", "EU27"]);
 
 // Muted from the original bright/saturated palette (proportional HSL scaling toward a shared
 // target, alpha≈0.55 — not clamping; see .claude/DECISIONS.md). Hue preserved per entry so the
@@ -101,8 +100,10 @@ export const COUNTRY_COLORS: Record<string, string> = {
   Iceland: "#5d9add", Latvia: "#9f2d50", Lithuania: "#94ca3c",
   Luxembourg: "#9047d5", Romania: "#443da8", Seychelles: "#3cbeae",
   Slovakia: "#3d6fb7", Slovenia: "#2b8d87", "South Africa": "#46c675",
-  Uzbekistan: "#4dceb9", "Central and South America": "#2db487",
-  "Rest of the world": "#6b88b1",
+  Uzbekistan: "#4dceb9",
+  // New in the 2026 IEA refresh — previously missing, fell back to DEFAULT_COUNTRY_COLOR
+  Cambodia: "#ad8f2e", Jordan: "#3f8f5e", "Lao PDR": "#7a4fae", Nepal: "#c2585f",
+  Philippines: "#1f7a9e", "United Arab Emirates": "#8a6d3f", Uruguay: "#5f9e8f",
   // Oil-only — no EV conflict
   UAE: "#355abf", Kuwait: "#c17b2a", Iran: "#9a482c", Qatar: "#2a9990",
   Nigeria: "#2f8f53", Algeria: "#a4592a", Angola: "#b8542b", Indonesia: "#6a9b2a",

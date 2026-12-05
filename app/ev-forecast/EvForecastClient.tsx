@@ -60,7 +60,7 @@ export default function EvForecastClient() {
   const effectiveYear = useMemo(() => {
     if (hoveredYear !== null) return hoveredYear;
     const maxActual = worldRows.filter((d) => d.type === "Actual").reduce((max, d) => Math.max(max, d.year), 0);
-    return maxActual || (isFinite(forecastBoundary) ? forecastBoundary - 1 : 2024);
+    return maxActual || (isFinite(forecastBoundary) ? forecastBoundary - 1 : 2025);
   }, [hoveredYear, worldRows, forecastBoundary]);
 
   const isProjected = effectiveYear >= forecastBoundary;
@@ -84,7 +84,7 @@ export default function EvForecastClient() {
           id="ev-sales-by-country"
           title="EV Sales Rankings (Top 20 Countries)"
           subtitle="Ranking reflects annual new EV registrations by country. Drag the slider to see how the top 20 reorders and rescales by year. Hover any bar for exact values."
-          source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
+          source="International Energy Agency (IEA) Global EV Outlook 2026 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
           statPanel={
             <div className={STAT_PANEL_CLASS}>
               <RankingsStatCells stats={rankingsStats} />
@@ -104,7 +104,7 @@ export default function EvForecastClient() {
           id="ev-sales-projections"
           title="EV Sales Projections"
           subtitle="Compare projected EV growth paths across markets. Hover to see values for any year."
-          source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve fit to historical battery electric vehicle (BEV) sales, constrained to 1.2–10× the observed peak."
+          source="IEA Global EV Outlook 2026 for recorded sales. The forecast is CER's own logistic S-curve fit to historical battery electric vehicle (BEV) sales, constrained to 1.2–10× the observed peak."
           statPanel={
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>
@@ -139,7 +139,7 @@ export default function EvForecastClient() {
           id="ev-sales-over-time"
           title="EV Sales Over Time"
           subtitle="Pick a country to see its EV sales history and projected growth through 2035."
-          source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
+          source="IEA Global EV Outlook 2026 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
           statPanel={
             <div className="flex flex-col gap-5">
               <div className={STAT_PANEL_CLASS}>

@@ -126,7 +126,7 @@ export default function HomeClient() {
             title="EV Sales Rankings (Top 10 Countries)"
             subtitle="Ranking reflects annual new EV registrations by country. Drag the slider to see how the top 10 reorders and rescales by year. Hover any bar for exact values."
             minHeightClassName="min-h-64 sm:min-h-125"
-            source="International Energy Agency (IEA) Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
+            source="International Energy Agency (IEA) Global EV Outlook 2026 for recorded sales. The forecast is CER's own logistic S-curve model, fit to historical sales."
             href="/ev-forecast/#ev-sales-by-country"
             linkText="Open the full ranking explorer"
             paddingClassName="pt-[26px] pb-10"
@@ -145,7 +145,7 @@ export default function HomeClient() {
             title="EV Sales Projections (Top 5 Markets)"
             subtitle="Projected growth paths through 2035. Hover to see values for any year."
             minHeightClassName="min-h-60"
-            source="IEA Global EV Outlook 2025 for recorded sales. The forecast is CER's own logistic S-curve fit to historical battery electric vehicle (BEV) sales, constrained to 1.2–10× the observed peak."
+            source="IEA Global EV Outlook 2026 for recorded sales. The forecast is CER's own logistic S-curve fit to historical battery electric vehicle (BEV) sales, constrained to 1.2–10× the observed peak."
             href="/ev-forecast/#ev-sales-projections"
             linkText="Open the full forecast explorer"
           >

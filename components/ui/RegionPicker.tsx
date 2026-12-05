@@ -44,13 +44,13 @@ const PRESETS: PresetItem[] = [
   {
     label: "Top 5 Markets",
     description: "The five largest EV markets by total sales volume",
-    detail: "China, USA, Germany, France, and the United Kingdom were the five largest EV markets in 2023 by total vehicles sold. China alone accounts for over half of all global EV sales.",
+    detail: "China, USA, Germany, France, and the United Kingdom were the five largest EV markets in 2025 by total vehicles sold. China alone accounts for over half of all global EV sales.",
     regions: TOP_5_MARKETS,
   },
   {
     label: "EV Pioneers",
     description: "Countries with the highest EV share of new car sales",
-    detail: "Norway, Iceland, Sweden, Denmark, Finland, and the Netherlands have some of the world's highest EV shares of new car sales. Norway leads at roughly 90%. These countries show what a near-fully transitioned market looks like.",
+    detail: "Norway, Iceland, Sweden, Denmark, Finland, and the Netherlands have some of the world's highest EV shares of new car sales. Norway leads at roughly 97%. These countries show what a near-fully transitioned market looks like.",
     regions: ["Norway", "Iceland", "Sweden", "Denmark", "Finland", "Netherlands"],
   },
   {
@@ -62,13 +62,13 @@ const PRESETS: PresetItem[] = [
   {
     label: "Europe",
     description: "All European countries in the dataset",
-    detail: "All 31 European countries in the IEA dataset. Norway stands out despite its small population of about 5 million. Nearly 90% of new cars sold there are electric, the highest share in the world.",
+    detail: "All 31 European countries in the IEA dataset. Norway stands out despite its small population of about 5 million. Nearly all new cars sold there are electric, the highest share in the world.",
     regions: EUROPE,
   },
   {
     label: "All Regions",
-    description: "Every country and region in the dataset",
-    detail: "All 56 countries and regional aggregates in the IEA dataset. Useful for a broad overview, though the chart will be busy.",
+    description: "Every country in the dataset",
+    detail: "All 61 countries in the IEA dataset. Useful for a broad overview, though the chart will be busy.",
     regions: null,
   },
 ];
